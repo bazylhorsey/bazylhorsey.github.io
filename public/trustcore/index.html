@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trustcore | Bazyl Horsey</title>
+<meta name="description" content="Trustcore is an AI operating system that runs on a box inside a law firm's or clinic's office, so client files never leave the network.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/bigshoulders.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<style>
+  /* Unlisted page: not in the sitemap and not linked from the home page.
+     Self-contained, using the portfolio's colors and display face. */
+  @font-face {
+    font-family: "Big Shoulders Display";
+    src: url("/fonts/bigshoulders.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+  }
+  :root {
+    --paper: #ebe8df; --paper-2: #dfdbd0; --ink: #121110; --muted: #55514a;
+    --accent: #e8501a; --accent-text: #a8350a; --line: #121110;
+    --display: "Big Shoulders Display", "Arial Narrow", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #141210; --paper-2: #1e1b18; --ink: #ece8df; --muted: #9a958b;
+      --accent: #ff5a1f; --accent-text: #ff5a1f; --line: #ece8df;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 44rem; margin: 0 auto; padding: 3rem 1rem 4rem; }
+  .eyebrow { font: 600 0.8rem/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); }
+  h1 { font-family: var(--display); font-weight: 800; font-size: clamp(3rem, 12vw, 5rem); line-height: 0.95; margin: 0.5rem 0 1rem; text-transform: uppercase; }
+  h2 { font-family: var(--display); font-weight: 700; font-size: 1.7rem; text-transform: uppercase; margin: 2.5rem 0 0.75rem; border-top: 2px solid var(--line); padding-top: 1rem; }
+  .lede { font-size: 1.25rem; line-height: 1.45; }
+  ul { padding-left: 1.2rem; }
+  li { margin: 0.4rem 0; }
+  li strong { color: var(--ink); }
+  .muted { color: var(--muted); }
+  a { color: var(--accent-text); }
+  .card { background: var(--paper-2); border: 2px solid var(--line); padding: 1rem 1.25rem; margin: 1rem 0; }
+  footer { margin-top: 3rem; font-size: 0.9rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Pre-seed · Chicago · 2026</div>
+  <h1>Trustcore</h1>
+  <p class="lede">An AI operating system that runs on a box inside a law firm's or clinic's office, so client files never leave the network.</p>
+
+  <h2>The problem</h2>
+  <p>The offices with the most sensitive files can't send them to cloud AI. A lawyer needs a client's informed consent before client data goes into a self-learning AI tool (ABA Formal Opinion 512). A clinic needs a signed business associate agreement with every vendor that touches patient records (HIPAA). Their staff want AI anyway, and use it without approval when the office doesn't provide it.</p>
+
+  <h2>What it does</h2>
+  <p>The office gets a small, desk-sized computer running Trustcore. Staff use it like any assistant: search their own files, ask questions and get answers that cite the page they came from, summarize documents, and pull key terms from leases and title work into tables. Nobody picks models or settings.</p>
+  <div class="card">
+    <ul>
+      <li><strong>In your office.</strong> The AI model and the files run on the box. Nothing is sent to a cloud model.</li>
+      <li><strong>Never leaves your network.</strong> The AI can't choose where data goes. Nothing goes out without a grant for that task.</li>
+      <li><strong>A person approves it.</strong> Anything outbound or irreversible waits for someone on the team to say yes.</li>
+      <li><strong>Every step is logged.</strong> Each action goes into a tamper-evident log the office can verify and export.</li>
+    </ul>
+  </div>
+  <p>The open-weight models that fit on one office machine are now close to the cloud frontier, so the AI can come to the data instead of the other way around.</p>
+
+  <h2>Who it's for</h2>
+  <p>Small law firms and medical practices first, where one partner or owner can say yes. They buy technology through the local IT providers who already run their computers, so that's our channel after founder-led sales in Chicago.</p>
+
+  <h2>Business model</h2>
+  <p>A yearly subscription per office, starting with a paid 90-day pilot that's credited to the first year. The model runs on the office's own hardware, so there's no per-question cloud cost.</p>
+
+  <h2>Where we are</h2>
+  <ul>
+    <li>Pilot software built: sign-in and roles, document upload and search with page citations, summaries, lease and title tables, admin approvals, and the activity log.</li>
+    <li>The permission layer is built and tested: in our demo, an email with hidden instructions takes over the model, and it still can't send a file out.</li>
+    <li>First pilot installs planned for early 2027.</li>
+  </ul>
+
+  <h2>Founder</h2>
+  <p>Bazyl Horsey, solo founder. Two-time venture-backed CTO who has spent his career putting AI on hardware inside customers' buildings and getting it through security reviews. <a href="/">More about Bazyl</a>.</p>
+
+  <footer>
+    <p>Contact: <a href="mailto:bhorsey16@gmail.com?subject=Trustcore">bhorsey16@gmail.com</a></p>
+  </footer>
+</main>
+</body>
+</html>
