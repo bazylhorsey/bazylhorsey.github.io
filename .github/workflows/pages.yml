@@ -32,12 +32,15 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install Elm
-        run: npm install --no-save elm@0.19.1-6
+      - name: Install Elm and terser
+        run: npm install --no-save elm@0.19.1-6 terser@5.31.6
 
       # jorn build finds the elm that npm just installed in node_modules.
       - name: Build
         run: node jorn/cli/jorn.mjs build
+
+      - name: Minify
+        run: node minify.mjs
 
       - name: Check
         run: node run.mjs

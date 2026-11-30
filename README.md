@@ -4,7 +4,8 @@ https://bazylhorsey.github.io/
 
 My portfolio. Written in Elm, rendered by [JORN](https://github.com/bazylhorsey/jorn).
 
-There is no HTML in here. `src/Main.elm` returns a `Jorn.Element`, Jorn sends
+There is no HTML in here. Each page is a small Elm program that returns a
+`Jorn.Element`, and `src/Main.elm` is the home page. Jorn sends
 that tree to the browser once to mount, and sends only the diff every time
 state changes. `src/Site.elm` describes the static site with `Jorn.Static`:
 every page is a whole document, `<head>` included, with the app's view already
@@ -17,13 +18,17 @@ inside it, and `jorn build` writes them all to `build/`.
 ├── elm.json          points at the JORN submodule in jorn/src
 ├── jorn/             JORN, as a git submodule pinned to one commit
 ├── src/
-│   ├── Main.elm      the app: model, update, view, content
+│   ├── Shell.elm     what every page shares: theme, top bar, footer
+│   ├── Main.elm      the home page: model, update, view, content
+│   ├── EssayPage.elm, StudyPage.elm, ZonePage.elm, WheelPage.elm
+│   │                 one program per piece of writing, each its own script
 │   ├── Site.elm      the static site: every page's head and HTML, the sitemap
 │   ├── Essay.elm     /writing/distracted-forward-deployed-officer/
 │   ├── CaseStudy.elm /writing/escapes-multiply/
 │   ├── PhantomZone.elm /writing/phantom-zone-for-ai/
 │   └── Wheel.elm     /writing/passion-of-the-wheel/
 ├── public/           the stylesheet, font, icons and crawler files, copied as is
+├── minify.mjs        minifies the scripts in build/ after jorn build
 ├── run.mjs           headless check: mounts, fires events, inspects patches
 ├── serve.command     rebuild and preview on http://127.0.0.1:8080
 ├── TESTIMONIALS.md   the original quotes the site cuts down from
@@ -54,7 +59,9 @@ That is `jorn build`, from the same JORN commit as the Elm side. It runs
 - each page, with the app's view already in its HTML, so crawlers and link
   previews that never run JavaScript get the whole page
 - everything in `public/`
-- the app, compiled with `elm make --optimize`, as `main.js`
+- each page's program, compiled with `elm make --optimize`: `main.js` for
+  the home page, and `essay.js`, `study.js`, `zone.js` and `wheel.js`. A
+  page loads only its own, so the home page doesn't download every essay
 - JORN's `client/jorn.js` as `jorn.js`, so the patcher and the Elm side always
   match
 - `sitemap.xml`, made from the same list as the pages
@@ -67,6 +74,13 @@ whole.
 
 It compiles with the `elm` that npm installed in `node_modules`, or else the
 one on your PATH.
+
+`jorn build` doesn't minify, so CI runs `node minify.mjs` after it, which runs
+terser over every script in `build/` and roughly quarters what a visitor
+downloads. To do the same locally, `npm install --no-save terser` once.
+
+In the browser, `start` adopts each page's HTML: every node of the prebuilt
+page stays and only gets its handlers, so nothing is rebuilt on load.
 
 ## Upgrade JORN
 
