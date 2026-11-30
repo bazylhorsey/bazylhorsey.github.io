@@ -1,0 +1,316 @@
+module Wheel exposing (date, dateLabel, slug, title, view)
+
+{-| "The Passion of the Wheel", as its own page.
+
+The words are mine. Only the layout lives here: the essay is data, the view
+turns it into an article. The one figure is the map of work from section 3,
+a two by two with the cell that hurts marked.
+
+-}
+
+import Jorn.Attribute as Attr
+import Jorn.Element as Element exposing (Element)
+import Jorn.Element.Html as Html
+
+
+title : String
+title =
+    "The Passion of the Wheel"
+
+
+slug : String
+slug =
+    "/writing/passion-of-the-wheel/"
+
+
+date : String
+date =
+    "2026-11-30"
+
+
+dateLabel : String
+dateLabel =
+    "2026.11"
+
+
+dek : String
+dek =
+    "On mathematicians, musicians and the machine that took the part we wanted to keep."
+
+
+type Block
+    = P String
+    | WorkMap
+
+
+{-| What comes before the first heading.
+-}
+opening : List Block
+opening =
+    [ P "On November 20, a mathematician at Anthropic named Levent Alpöge posted a proof of the Riemann hypothesis. He built it with Claude over six weeks. It runs about 250,000 pages, and independent mathematicians confirmed the machine-checked result the next day."
+    , P "The problem was posed in 1859 and was the most famous open question in math. No human fully understands the answer yet."
+    , P "It wasn't the first to fall this year. In May, an OpenAI model disproved an 80-year-old Erdős conjecture. Alpöge and Claude found a counterexample to the Jacobian conjecture in July, and that one had been open since 1939. By September OpenAI was saying about 10,000 of its agents had solved Navier-Stokes, a Millennium Prize problem, in 88 hours, and then on one night in October it posted 722 machine-written papers claiming results on hundreds of open problems at once."
+    , P "Mathematicians have met this with awe and with grief. Hugo Duminil-Copin, a Fields medalist, said he cried that night. \"They have annihilated my field of research,\" he said, as Le Monde reported it. The day before, Quanta had asked if this is the end of math as we know it, in a piece that described grief and anger and a talk at Berkeley that was scheduled for fifty minutes and ran past two hours, with students staying afterward to vent."
+    , P "*Passion* comes from the Latin *passio*, which means suffering, and that's why the last days of Christ are called the Passion. A passion in the original sense is the thing you're willing to suffer for. Mathematicians always had that kind, and this year they got the other kind too."
+    , P "This essay is my attempt to work out why this one feels different. Many people say it isn't, that this is the price of innovation and we don't think about the carriage driver after the car or the tractor shows up. I think that's mostly right. Where I think it goes wrong is that for about five thousand years nearly every wheel we built took a burden off somebody, and this is the first one that takes something we wanted to carry."
+    , P "I'm not a mathematician. I build software, AI software lately, so I'm one of the people turning the wheel, and I also write songs and front a band, so I was in one of the first rooms it rolled through."
+    , P "Some of what follows I'm sure of and some I'm not, and I'll try to say which is which. I don't think the wheel stops and I'm not sure it should, but I'd like us to be honest about what it's rolling over."
+    ]
+
+
+sections : List ( String, List Block )
+sections =
+    [ ( "1. Nobody blinked"
+      , [ P "For four years, the people most sure this wouldn't reach them were the ones working closest to it."
+        , P "Image models went mainstream in 2022. Illustrators said two things right away: you trained this on our work, and it's going to take our living. The answer from my side of the room was some version of \"adapt.\""
+        , P "Music followed, and so did copywriting, translation, customer support and the bottom rungs of law and finance. Each time, the people one step up the ladder didn't blink. They figured it would be okay, because the work below them was pattern matching and theirs was thinking."
+        , P "Mathematicians had the best version of that argument, since a language model guesses the next word and a proof has to be right. For a while that held. At the start of this year, by Quanta's account, the mood in math had settled into something like wonder."
+        , P "I've stood in both rooms, and the musicians were worried years before the engineers were. Most of us in tech ran the same calculation the mathematicians did, so I can't dunk on them for it. People tend to think their own work is the special kind until a model ships that does it."
+        , P "By now it seems like pretty much everything that isn't limited by the physical world is on the table. Physics is the only thing that has bought anyone time."
+        ]
+      )
+    , ( "2. The carriage driver"
+      , [ P "The strongest reply to all of this is that it's the price of innovation, and it deserves a fair hearing."
+        , P "Nobody mourns the carriage driver, or the rooms full of people who did arithmetic by hand and were called computers. Their grandchildren are richer and live longer, partly because those jobs ended, and if we had frozen the economy to protect them we'd have lost everything that came after."
+        , P "I buy that, and I'd bet the same thing happens here. Machines doing math probably means better physics and better drugs downstream."
+        , P "But the carriage-driver argument rests on two assumptions, and I don't think either one holds for math."
+        , P "The first assumption is that the work was a means. The driver was paid to get someone across town. I'm sure some drivers loved their horses, but the point of the job was the arrival and nobody thought the reins were sacred, so when the car got people there faster the purpose was served better. For a mathematician working on the Riemann hypothesis the proving is the point. It's what they'd do with a free afternoon, so taking the work away takes the purpose with it."
+        , P "The second assumption is that there was somewhere to go. Every earlier wheel pushed people up: off the farm and into the factory, then out of the factory and into the office, and lately away from routine work toward creative work. The deal was always that the machine takes the body's work and you get the mind's. Mathematics is the top of that staircase, the place we told people to climb to, and there's no next floor to retrain for."
+        , P "Craft has been automated before. The Luddites get remembered as fools who hated machines, but they were skilled textile workers defending a craft they were proud of, so this isn't the first time a machine has taken something people loved. It is the first time one has taken the top floor, and the first time one has come for every craft of the mind at once."
+        , P "I need a name for the kind of work I mean, and I've been calling it a \"passion of the mind\": work whose product is a thought, and that the person would do for free if they could afford to. In Latin that's *passio mentis*, and *passio* cuts both ways. There's a colder word for it too, *autotelic*, meaning an activity that is its own end."
+        , P "Max Weber described part of this in a 1917 lecture called *Science as a Vocation*. A scientist, he said, signs up to be surpassed, and your best work is supposed to be out of date in a few decades. It's a noble deal, but the understanding was that you'd be surpassed by your students, as one link in a chain of people. Nobody signed up to be surpassed by something outside the chain."
+        ]
+      )
+    , ( "3. A map of work"
+      , [ P "Sort work by two questions and the picture gets a lot clearer: why do people do it, and what stands between it and the machine?"
+        , P "On the first question I see three answers. Some work is done out of need, because the job pays the bills. Pew asked blue-collar workers in the US how they see their work, and 54% called it \"just a job to get you by,\" against 27% of everyone else. Some is done for status, the kind of job that pays well and sounds good at a wedding. With finance and general white-collar work the pride is often the accolade or, if we're being honest, the pay (finance bro), not necessarily that the work is seen as particularly special, and people put in the hours to maintain the status. And some is done for love, which is where I'd put the passions of the mind: art, music, math and science."
+        , P "On the second question there are also three. Atoms can stand in the way, because the work happens in the physical world and the physical world is slow. What I'll call the signature can stand in the way, when the buyer wants to know a person made it. Or nothing does."
+        , P "Cross those and you get four very different stories."
+        , WorkMap
+        , P "Trades and manual work are mostly done for need and are shielded by atoms, which puts the work people are least attached to behind the sturdiest shield. That doesn't mean welders hate welding (in that same survey 43% of blue-collar workers said they're extremely or very satisfied with their jobs), but this is the group most likely to call it just a job and, I think, the least likely to lose it soon."
+        , P "Finance and white-collar work is done for status and shielded by nothing. The loss there is real, because the mortgage still has to be paid, but what's lost is a paycheck and a place in the pecking order, and nobody grieves the pivot table."
+        , P "Art and music are done for love and shielded by the signature, at least for now. Math and science are done for love and shielded by nothing, which is why that cell hurts."
+        , P "The map is crude. Plenty of accountants love accounting and plenty of session players are in it for the rent, so treat it as a way of sorting kinds of work and don't apply it to any one person."
+        ]
+      )
+    , ( "4. The robots we were promised"
+      , [ P "The future we were sold had the machines taking the mines first, and that's the part running late."
+        , P "The robot future in shows like Fallout or Terminator had metal men doing the heavy, dangerous work, the construction and the coal mining, while people did the thinking. We got it backwards: the machine proves theorems, and a plumber's job is safe for now."
+        , P "Hans Moravec called this in the 1980s. The things people find hard, like chess and calculus, turn out to be easy for computers, and the things a toddler finds easy, like crossing a cluttered room and picking up a cup, turn out to be brutal."
+        , P "I spent years putting computer vision on warehouse floors, and the physical world fights you on everything, from the lighting to the camera angle that will never see the pallet."
+        , P "I think the deeper limit is material, though. You can copy a model, but a robot has to be mined. The whole world shipped about 19,100 humanoid robots in the first half of this year, and the same analysts expect close to 60,000 for all of 2026 and about half a million a year by 2030. Blue-collar workers are about 27% of the US workforce alone, which is tens of millions of people in one country."
+        , P "The movie version needs far more than that. Elon Musk has talked about 10 billion robots by 2040. Ryan Castilloux, an analyst at Adamas Intelligence, told S&P Global that would take more than 100 times the world's current output of rare earth magnets, more than 10 times its lithium, and four times its copper. Mines that opened between 2020 and 2024 took an average of 17.9 years to get there."
+        , P "This is the claim I'm least sure of. The same analysts expect a delay and stop short of calling it impossible, because money and governments will push supply, and plenty of physical work is already being automated without anything shaped like a person. Warehouses and highways are full of machines. Every one of those is a custom build for one job in one place, though, and none of it can be copied and pasted. Unless we learn alchemy, I don't see robotics scaling to full automation any faster than mining does."
+        , P "So the work people would walk away from turns out to be the hardest to automate, and the work people would do for free went first, because the mind turned out to be the cheap part."
+        ]
+      )
+    , ( "5. Does anyone still buy the human?"
+      , [ P "So far, yes, though the numbers point both ways."
+        , P "Deezer is the one big streaming service that publishes these numbers. It says fully AI-generated tracks went from about 10% of its daily uploads in January 2025 to more than half by June 2026, which is 90,000 machine-made tracks a day. As of this spring, though, those tracks drew 1 to 3% of streams, and Deezer flagged 85% of those streams as fraud. So AI is half of what gets uploaded and a sliver of what gets played, and people are still choosing people."
+        , P "They can't be choosing by ear. Ipsos tested 9,000 listeners in eight countries on whether they could tell fully AI-made music from the human kind, and 97% couldn't. Whatever premium human music has comes from knowing a person made it."
+        , P "That makes the premium fragile, because it only holds while someone tells you. A platform tags the track, or you were at the bar on a Thursday watching the singer sweat through the bridge. Take the label off and your ear can't defend it."
+        , P "The business has been heading this way for decades. Pop artists don't require paying a full band, a label can build the music around a vocalist, and now AI can even cut out the vocalist. In 2025, a project called Xania Monet, with a human writing the lyrics and Suno generating the music, reportedly signed a $3 million record deal. Labels are looking for ROI. If the machine's track costs nothing and the listener can't hear the difference, the only thing protecting the singer is that the listener cares."
+        , P "I write songs, so I have a stake in this. My guess is that the functional middle goes to the machine, things like coffee-shop playlists and ad beds, which is already where AI music is concentrated, and that the two ends stay human: stars people feel they know, and bands you can stand ten feet from."
+        , P "That's still a real loss, because a lot of working musicians paid rent with that middle. But I think the thing itself survives as long as audiences keep caring who made it, because what they're buying is a person."
+        ]
+      )
+    , ( "6. The solvable passion"
+      , [ P "Math hurts the way it does because it's the one passion on the map with no signature to hide behind."
+        , P "A song can't be correct and a proof can. Math and science take a huge amount of passion, but the problems are solvable and the maker takes pride in the output, so I'll call it a \"solvable passion.\" You love the work the way an artist does and get graded the way an accountant does. The love is in the hunt and the pride is in the answer, and anyone, or anything, can check the answer."
+        , P "When a machine makes a painting we get to argue about whether it's art. When a machine proves a theorem and the checker says yes, there isn't much left to debate about the humanness of it."
+        , P "Mathematicians have a serious reply, which is that the point of math was always the understanding more than the answer. In September, twenty-five Fields medalists signed a declaration warning of a \"severe misalignment\" between what the AI companies are after and what mathematics is for. The Riemann proof makes their case for them. It runs 250,000 pages and was verified by a machine, and the man who posted it says he doesn't understand it yet. The Association for Human Mathematics argues that no person can reasonably claim to be responsible for a document like that."
+        , P "I think they're right. I also think it doesn't save them, for two reasons."
+        , P "The first is that careers were scored on theorems. Hiring, tenure, grants and prizes all counted results, and Tasmin Chu of Caltech told Quanta the new situation \"breaks our system,\" because the incentives weren't built for a world where solving is easy and understanding is still hard. Understanding may be the real treasure, but nobody built a pay scale for it."
+        , P "The second is that you can't unhear a spoiler. That line is reportedly Terence Tao's, from the week OpenAI posted its 722 papers. By the same account, one mathematician who'd spent four years on a single conjecture compared it to a company dynamiting an archaeological dig and hauling off the bones, and another said the questions that had guided his 46-year career were suddenly answered. If the Riemann proof holds, and it looks like it does, nobody born this year gets to wonder whether it's true. It's like a summit that was reached by helicopter. You can still climb it, but people will ask why."
+        , P "The hopeful comparison is chess. A computer beat the world champion in 1997 and the game is doing fine, but chess survived as a sport, where we watch people play because we care who wins. Math got funded because the world wanted the theorems. If the world can get theorems somewhere else, math ends up where chess is, still human and paid like a hobby."
+        , P "The heartbreak, as I understand it, is that mathematicians can still do math but the world has stopped needing them to, so they keep the passion and lose the vocation."
+        , P "You can already see it in the pipeline. In July, Akhil Mathew of the University of Chicago told Fortune this was \"a very rapid and very unsettling change,\" especially for junior mathematicians. After the October release, junior researchers were reportedly redrafting research plans that had gone obsolete overnight. Not all of the squeeze is AI, since Fortune also reported federal funding for math research down roughly 72%, but picture being 22 and deciding whether to give six years to this."
+        , P "I could be wrong about where it lands. Some very good mathematicians think the field comes out changed but alive, and they know more math than I ever will, so I hope they're right."
+        ]
+      )
+    , ( "7. What the wheel can't take"
+      , [ P "I don't have a fix, but there are four things I believe."
+        , P "The first is that we should name the loss correctly. \"The price of innovation\" is true, and it's also a way of not looking. When the loss is a paycheck the remedy is money, whether that's retraining or a cushion until the next job. When the loss is a vocation, money doesn't reach it, and we keep offering money anyway."
+        , P "The second is that somebody should pay for the understanding. If theorems are cheap now, the scarce thing is a person who can say why one is true and teach it, and who can tell which questions were worth asking. Somebody still has to read 250,000 pages. Universities and funders will have to choose to pay for that, because the market won't."
+        , P "The third is about art. Since the premium comes from knowing who made something, the machine's work should be labeled everywhere so people can choose, and in that Ipsos survey 80% said they want AI music labeled."
+        , P "The fourth is that this won't stop at math. The medalists said so themselves when they treated math as a test case for other scientific and creative fields. It got here first because its answers are the easiest to check, and I assume the sciences and my own trade are on the same road."
+        , P "The optimists have an answer to all of this, and I half believe it. Dario Amodei runs the company whose model helped write that proof. Two years ago, in *Machines of Loving Grace*, he argued that meaning comes mostly from relationships and connection, not from economic labor, and that most people aren't the best in the world at anything and it doesn't wreck them. To his credit, he also said it was the question he was least sure about."
+        , P "I think he's right about most work. I'm less sure about a passion of the mind, where being the one who found it was the meaning. What's left when you take the finding away is the understanding, and the people in the room teaching it to each other. That's what the medalists are defending, and it's also more or less what a band is."
+        , P "The title also borrows from a saint. Catherine of Alexandria is the patron saint of philosophers and students, and in the legend she out-argued fifty of the emperor's scholars and ended up sentenced to die on a spiked wheel, which is where the firework gets its name. In the story the wheel breaks when she touches it, and they behead her anyway, which is about as honest as legends get."
+        , P "I don't expect this wheel to break. It'll keep turning, and I think most of what it carries will be good. But nearly every wheel before this one took a burden off somebody, and this one took something people loved. It will probably be worth it, and I still think it should cost us something to say so."
+        ]
+      )
+    ]
+
+
+{-| In the order the essay leans on them. The two without a link are a
+lecture and a book.
+-}
+sources : List ( String, String )
+sources =
+    [ ( "Science News, Nov 23, 2026: the Riemann proof, its length, and how it was checked", "https://www.sciencenews.org/article/riemann-hypothesis-solved-math-ai" )
+    , ( "Forbes, Nov 24, 2026: what the machine check does and doesn't establish", "https://www.forbes.com/sites/anishasircar/2026/11/24/did-ai-just-help-solve-a-167-year-old-math-problem-heres-what-we-know-so-far/" )
+    , ( "Fortune, Jul 21, 2026: the Jacobian conjecture, Akhil Mathew, math funding", "https://fortune.com/2026/07/21/ai-solves-jacobian-conjecture-levant-alpoge-claude-fable-5/" )
+    , ( "Live Science: the Erdős unit distance result", "https://www.livescience.com/technology/artificial-intelligence/openais-internal-ai-model-just-solved-an-80-year-old-math-problem-and-mathematicians-verified-it" )
+    , ( "NPR, Sep 2026: Navier-Stokes", "https://www.npr.org/2026/09/22/nx-s1-5968588/openai-navier-stokes-problem-mathematicians-learn-little" )
+    , ( "Wikipedia, \"OpenAI bulk release of mathematical papers\": the 722 papers, and the Duminil-Copin quote, which it credits to Le Monde", "https://en.wikipedia.org/wiki/OpenAI_bulk_release_of_mathematical_papers" )
+    , ( "Daily Maverick, Oct 18, 2026: reactions to the release (opinion column)", "https://www.dailymaverick.co.za/article/2026-10-18-crossed-wires-ai-smashes-the-foundations-of-the-global-kingdom-of-mathematics/" )
+    , ( "Quanta, Oct 5, 2026: the mood in the field", "https://www.quantamagazine.org/is-ai-the-end-of-math-as-we-know-it-20261005/" )
+    , ( "Quanta, Apr 13, 2026: the mood at the start of the year", "https://quantamagazine.org/the-ai-revolution-in-math-has-arrived-20260413/" )
+    , ( "Scientific American: the Fields medalists' declaration", "https://www.scientificamerican.com/article/25-winners-of-maths-nobel-prize-decry-the-ai-invasion-of-their-discipline/" )
+    , ( "TechCrunch, Jul 21, 2026: Deezer's upload figures", "https://techcrunch.com/2026/07/21/music-streamer-deezer-says-more-than-50-of-daily-uploads-are-ai-generated/" )
+    , ( "TechCrunch, Apr 20, 2026: Deezer's stream and fraud figures", "https://www.techcrunch.com/2026/04/20/deezer-says-44-of-songs-uploaded-to-its-platform-daily-are-ai-generated/" )
+    , ( "RTÉ / AFP, Nov 12, 2025: the Deezer-Ipsos listening survey", "https://www.rte.ie/entertainment/2025/1112/1543605-listeners-cant-spot-ai-generated-music-survey-finds" )
+    , ( "The Decoder, Sep 20, 2025: the Xania Monet deal", "https://the-decoder.com/ai-artist-xania-monet-signs-3-million-record-deal-with-hallwood-media/" )
+    , ( "Advanced Television, Feb 12, 2026: the OC&C report on where AI music gets used", "https://www.advanced-television.com/2026/02/12/report-how-the-music-industry-is-battling-ai-music-flood/" )
+    , ( "Pew Research Center, Mar 31, 2025: how blue-collar workers see their jobs", "https://www.pewresearch.org/short-reads/2025/03/31/blue-collar-workers-are-less-satisfied-at-work-less-attached-to-their-jobs-than-other-us-workers/" )
+    , ( "S&P Global, Feb 19, 2026: the metals humanoid robots need", "https://www.spglobal.com/energy/en/news-research/latest-news/metals/021926-robot-rise-could-be-slowed-by-metals-shortage-analysts" )
+    , ( "TechRepublic, Aug 11, 2026: humanoid robot shipments", "https://techrepublic.com/article/news-humanoid-robot-shipments-chinese-vendors" )
+    , ( "Max Weber, Science as a Vocation (lecture, 1917)", "" )
+    , ( "Hans Moravec, Mind Children (1988)", "" )
+    , ( "Dario Amodei, \"Machines of Loving Grace\" (2024)", "https://www.darioamodei.com/essay/machines-of-loving-grace" )
+    ]
+
+
+
+-- THE MAP
+-- The figure: why people do the work, crossed with what stands in the way.
+
+
+type alias Cell =
+    { name : String
+    , shield : String
+    , note : String
+    , hot : Bool
+    }
+
+
+{-| Row by row. In each row the first cell has no shield and the second has
+one.
+-}
+rows : List ( String, List Cell )
+rows =
+    [ ( "done for love"
+      , [ Cell "Math and science" "Nothing to hide behind" "The cell that hurts" True
+        , Cell "Art and music" "Shielded by the signature" "for as long as we read it" False
+        ]
+      )
+    , ( "done for pay or status"
+      , [ Cell "Finance, white collar" "Nothing to hide behind" "Mourned for the paycheck" False
+        , Cell "Trades and manual work" "Shielded by atoms" "Safest for now" False
+        ]
+      )
+    ]
+
+
+
+-- VIEW
+
+
+view : Element msg
+view =
+    Html.article
+        [ Attr.class "essay wheel wrap" ]
+        [ Html.header [ Attr.class "essay-head" ]
+            [ Html.p [ Attr.class "eyebrow" ]
+                [ Element.text ("essay / " ++ dateLabel) ]
+            , Html.h1 [ Attr.class "essay-title" ] [ Element.text title ]
+            , Html.p [ Attr.class "study-dek" ] [ Element.text dek ]
+            , Html.p [ Attr.class "essay-byline" ]
+                [ Html.b [] [ Element.text "Bazyl Horsey" ]
+                , Html.span [] [ Element.text "Chicago, IL" ]
+                ]
+            ]
+        , Html.div [ Attr.class "essay-body" ]
+            (List.map viewBlock opening
+                ++ List.concatMap viewSection sections
+                ++ [ Html.h2 [] [ Element.text "Sources" ]
+                   , Html.ol [ Attr.class "study-sources" ] (List.map source sources)
+                   ]
+            )
+        , Html.footer [ Attr.class "essay-end" ]
+            [ Html.a [ Attr.class "btn", Attr.href "/" ] [ Element.text "Back to the portfolio" ]
+            , Html.a [ Attr.class "btn", Attr.href "mailto:bhorsey16@gmail.com" ]
+                [ Element.text "bhorsey16@gmail.com" ]
+            ]
+        ]
+
+
+viewSection : ( String, List Block ) -> List (Element msg)
+viewSection ( heading, blocks ) =
+    Html.h2 [] [ Element.text heading ] :: List.map viewBlock blocks
+
+
+viewBlock : Block -> Element msg
+viewBlock block =
+    case block of
+        P text ->
+            Html.p [] (inline text)
+
+        WorkMap ->
+            workMap
+
+
+workMap : Element msg
+workMap =
+    Html.figure [ Attr.class "study-fig wheel-fig" ]
+        [ Html.figcaption [ Attr.class "study-fig-cap" ]
+            [ Element.text "fig 01 / loved work with no shield is where it hurts" ]
+        , Html.div [ Attr.class "wheel-map" ]
+            (List.concatMap mapRow rows
+                ++ [ Html.div [ Attr.class "wheel-col" ] [ Element.text "no shield" ]
+                   , Html.div [ Attr.class "wheel-col" ] [ Element.text "shielded" ]
+                   ]
+            )
+        , Html.p [ Attr.class "study-caption" ]
+            [ Element.text "The top row is work people love. The left column is work with nothing in the way." ]
+        ]
+
+
+mapRow : ( String, List Cell ) -> List (Element msg)
+mapRow ( why, cells ) =
+    Html.div [ Attr.class "wheel-row" ] [ Element.text why ] :: List.map mapCell cells
+
+
+mapCell : Cell -> Element msg
+mapCell cell =
+    Html.div
+        [ Attr.class
+            (if cell.hot then
+                "wheel-cell is-hot"
+
+             else
+                "wheel-cell"
+            )
+        ]
+        [ Html.b [ Attr.class "wheel-k" ] [ Element.text cell.name ]
+        , Html.span [ Attr.class "wheel-d" ] [ Element.text cell.shield ]
+        , Html.span [ Attr.class "wheel-d" ] [ Element.text cell.note ]
+        ]
+
+
+{-| Words wrapped in asterisks are italic. Splitting on "*" puts every odd
+piece inside the asterisks.
+-}
+inline : String -> List (Element msg)
+inline text =
+    String.split "*" text
+        |> List.indexedMap Tuple.pair
+        |> List.filter (\( _, piece ) -> piece /= "")
+        |> List.map
+            (\( i, piece ) ->
+                if modBy 2 i == 1 then
+                    Html.em [] [ Element.text piece ]
+
+                else
+                    Element.text piece
+            )
+
+
+source : ( String, String ) -> Element msg
+source ( label, href ) =
+    if href == "" then
+        Html.li [] [ Element.text label ]
+
+    else
+        Html.li [] [ Html.a [ Attr.href href ] [ Element.text label ] ]

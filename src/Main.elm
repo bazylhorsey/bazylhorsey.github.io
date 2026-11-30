@@ -28,6 +28,7 @@ import Jorn.Element.Html as Html
 import Jorn.Element.Svg as Svg
 import Jorn.Event as Events
 import PhantomZone
+import Wheel
 
 
 
@@ -66,6 +67,7 @@ type Page
     | EssayPage
     | StudyPage
     | ZonePage
+    | WheelPage
 
 
 type alias Model =
@@ -111,6 +113,9 @@ init flags =
             Ok "zone" ->
                 ZonePage
 
+            Ok "wheel" ->
+                WheelPage
+
             _ ->
                 Home
     , study = CaseStudy.init
@@ -134,6 +139,9 @@ pageName page =
 
         ZonePage ->
             "zone"
+
+        WheelPage ->
+            "wheel"
 
 
 {-| Two things on this page belong to the browser, not the tree: the theme
@@ -455,7 +463,15 @@ podcasts =
 {-| Blog posts under my own byline, newest first. -}
 posts : List Post
 posts =
-    [ { date = PhantomZone.dateLabel
+    [ { date = Wheel.dateLabel
+      , outlet = "essay"
+      , title = Wheel.title
+      , gist =
+            "Nearly every wheel we built took a burden off somebody. This is "
+                ++ "the first one that takes something we wanted to carry."
+      , href = Wheel.slug
+      }
+    , { date = PhantomZone.dateLabel
       , outlet = "deep dive"
       , title = PhantomZone.title
       , gist =
@@ -557,6 +573,9 @@ view model =
 
                 ZonePage ->
                     [ Element.map ZoneMsg (PhantomZone.view model.zone) ]
+
+                WheelPage ->
+                    [ Wheel.view ]
             )
         , foot
         ]

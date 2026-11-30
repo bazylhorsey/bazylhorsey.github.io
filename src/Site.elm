@@ -28,6 +28,7 @@ import Json.Encode as Encode exposing (Value)
 import Main
 import PhantomZone
 import Url
+import Wheel
 
 
 port toJorn : Value -> Cmd msg
@@ -107,6 +108,18 @@ pages =
             "How to boot an air-gapped GPU node so the model and the customer's "
                 ++ "data never touch memory until the machine proves what it is."
         }
+    , article Main.WheelPage
+        { title = Wheel.title
+        , path = Wheel.slug
+        , published = Wheel.date
+        , updated = "2026-11-30"
+
+        -- Words from the essay itself.
+        , description =
+            "For about five thousand years nearly every wheel we built took a "
+                ++ "burden off somebody, and this is the first one that takes "
+                ++ "something we wanted to carry."
+        }
     ]
 
 
@@ -127,7 +140,7 @@ home =
             ++ "Applied AI, agentic systems, edge inference."
     , kind = "website"
     , schema = \_ -> [ website, person ]
-    , updated = "2026-11-05"
+    , updated = "2026-11-30"
     }
 
 
