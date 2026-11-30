@@ -13,8 +13,10 @@ port module Site exposing (main)
 refer to it, so a returning visitor never gets new HTML with an old script.
 
 In the browser, each page starts the app with the same flags its HTML was
-built from, and Jorn mounts the same view over it, so nothing changes on
-screen.
+built from, and Jorn adopts the page's HTML: every node that fits the first
+view stays and gets its handlers, so nothing on screen is rebuilt. The theme
+is the one flag the HTML can't know, so only the nodes that show it change
+for a night-mode visitor.
 
 -}
 
