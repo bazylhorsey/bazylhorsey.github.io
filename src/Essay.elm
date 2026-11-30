@@ -64,7 +64,7 @@ sections =
     , ( "A hundred pounds of sand"
       , [ P "One government-adjacent project needed us to detect sensitive powders on a facility floor. Explosive ones. The kind you don't spill for practice. I had no business being anywhere near them."
         , P "So I bought 100 pounds of colored sand and poured it across the floor. My team watched the cameras, recording the RTSP streams through VLC. I swept the sand around. All day."
-        , P "You could read the question on their faces: what the hell is he doing? To their credit, they stayed along for the ride. I didn't fully know what I was doing either. I was distracted."
+        , P "You could read the question on their faces: what the hell is he doing? To their credit, they came along for the ride. I didn't fully know what I was doing either. I was distracted."
         , P "By the end of the day, we had training data. That's forward deployment in miniature: the customer's problem, a bag of sand, and whatever gets you to a working model."
         , P "I wasn't the guy with the Gantt chart. I was the guy with the sand."
         , P "Another time, we needed a safety incident on camera. A real-looking one. So I played the distracted, unsafe worker. Headphones on. Arms full of stacked boxes I couldn't see over. I walked straight into another pile of boxes and went down. On purpose. I landed on a box corner and bruised a rib."
