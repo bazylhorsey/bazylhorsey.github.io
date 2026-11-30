@@ -6,7 +6,8 @@ port module Site exposing (main)
     document with the app's view already inside `#app`, so crawlers and link
     previews that never run JavaScript still get the whole page
   - the stylesheet, font, icons and crawler files from `public/`
-  - the app, compiled to `/main.js`, next to Jorn's patcher at `/jorn.js`
+  - each page's program, compiled to a script of its own (`/main.js` for
+    the home page), next to Jorn's patcher at `/jorn.js`
   - a sitemap, made from the same list as the pages
 
 `jorn build` adds a hash of each script and stylesheet to the URLs that
@@ -22,6 +23,7 @@ for a night-mode visitor.
 
 import CaseStudy
 import Essay
+import EssayPage
 import Jorn.Attribute as Attr
 import Jorn.Element as Element exposing (Element)
 import Jorn.Element.Html as Html
@@ -29,8 +31,12 @@ import Jorn.Static as Static
 import Json.Encode as Encode exposing (Value)
 import Main
 import PhantomZone
+import Shell
+import StudyPage
 import Url
 import Wheel
+import WheelPage
+import ZonePage
 
 
 port toJorn : Value -> Cmd msg
@@ -52,6 +58,10 @@ main =
             -- Older iOS asks for the -precomposed name first. Same image.
             , Static.copy "public/apple-touch-icon.png" "/apple-touch-icon-precomposed.png"
             , Static.compile "src/Main.elm" "/main.js"
+            , Static.compile "src/EssayPage.elm" "/essay.js"
+            , Static.compile "src/StudyPage.elm" "/study.js"
+            , Static.compile "src/ZonePage.elm" "/zone.js"
+            , Static.compile "src/WheelPage.elm" "/wheel.js"
             , Static.file "/sitemap.xml" sitemap
             ]
         }
@@ -61,12 +71,12 @@ main =
 -- PAGES
 
 
-{-| One page: which page of the app it holds, and what its head tells search
+{-| One page: which program it holds, and what its head tells search
 engines and link previews. `updated` is the last time its content changed,
 for the sitemap.
 -}
 type alias Page =
-    { app : Main.Page
+    { app : App
     , path : String
     , title : String
     , description : String
@@ -78,10 +88,28 @@ type alias Page =
     }
 
 
+{-| A page's program: what Elm calls it, the script it's compiled to, and
+its first view with the given flags, which is the page's HTML.
+-}
+type alias App =
+    { program : String
+    , script : String
+    , view : Value -> Element ()
+    }
+
+
+app : String -> String -> Shell.Page page msg -> App
+app program script page =
+    { program = program
+    , script = script
+    , view = \appFlags -> Element.map (\_ -> ()) (Shell.view page (Shell.init page appFlags))
+    }
+
+
 pages : List Page
 pages =
     [ home
-    , article Main.EssayPage
+    , article (app "EssayPage" "/essay.js" EssayPage.page)
         { title = Essay.title
         , path = Essay.slug
         , published = Essay.date
@@ -92,7 +120,7 @@ pages =
             "A forward deployed engineer isn't defined by where they sit. They're "
                 ++ "defined by where their attention goes when nobody is directing it."
         }
-    , article Main.StudyPage
+    , article (app "StudyPage" "/study.js" StudyPage.page)
         { title = CaseStudy.title
         , path = CaseStudy.slug
         , published = CaseStudy.date
@@ -101,7 +129,7 @@ pages =
             "How to analyze the ROI of computer vision working next to human "
                 ++ "inspectors in industrial quality control. With a model you can push on."
         }
-    , article Main.ZonePage
+    , article (app "ZonePage" "/zone.js" ZonePage.page)
         { title = PhantomZone.title
         , path = PhantomZone.slug
         , published = PhantomZone.date
@@ -110,7 +138,7 @@ pages =
             "How to boot an air-gapped GPU node so the model and the customer's "
                 ++ "data never touch memory until the machine proves what it is."
         }
-    , article Main.WheelPage
+    , article (app "WheelPage" "/wheel.js" WheelPage.page)
         { title = Wheel.title
         , path = Wheel.slug
         , published = Wheel.date
@@ -127,7 +155,7 @@ pages =
 
 home : Page
 home =
-    { app = Main.Home
+    { app = app "Main" "/main.js" Main.page
     , path = "/"
     , title = "Bazyl Horsey: applied AI, agentic systems, edge inference"
     , description =
@@ -150,15 +178,15 @@ home =
 the description, and one Article block in JSON-LD.
 -}
 article :
-    Main.Page
+    App
     -> { title : String, path : String, published : String, updated : String, description : String }
     -> Page
-article app piece =
+article program piece =
     let
         full =
             piece.title ++ " | Bazyl Horsey"
     in
-    { app = app
+    { app = program
     , path = piece.path
     , title = full
     , description = piece.description
@@ -269,13 +297,13 @@ render page =
     Static.page page.path (\url -> document page (Url.toString url))
 
 
-document : Page -> String -> Element Main.Msg
+document : Page -> String -> Element ()
 document page address =
     Html.html [ Attr.lang "en" ]
         [ Html.head [] (head page address)
         , Html.body []
-            [ Html.div [ Attr.id "app" ] [ Main.view (Main.init (flags page)) ]
-            , Html.script [ Attr.src "/main.js" ] []
+            [ Html.div [ Attr.id "app" ] [ page.app.view flags ]
+            , Html.script [ Attr.src page.app.script ] []
             , Html.script [ Attr.type_ "module" ] [ Element.text (startScript page) ]
             ]
         ]
@@ -335,12 +363,12 @@ jsonLd value =
     Html.script [ Attr.type_ "application/ld+json" ] [ Element.text (Encode.encode 2 value) ]
 
 
-{-| What the page starts the app with, apart from the theme, which only the
-visitor's browser knows. Each page's HTML is built from these too, on paper.
+{-| What each page's HTML is built from. The only flag is the theme, which
+only the visitor's browser knows, so the HTML is on paper.
 -}
-flags : Page -> Value
-flags page =
-    Encode.object [ ( "page", Encode.string (Main.pageName page.app) ) ]
+flags : Value
+flags =
+    Encode.object []
 
 
 {-| Runs in the head, before anything paints, so the page is already in the
@@ -367,7 +395,8 @@ themeScript =
 
 
 {-| Starts the app over the page, and registers the two client effects
-`Main.update` sends: the theme on `<html>`, and scrolling the testimonials.
+`Shell.update` and `Main.update` send: the theme on `<html>`, and scrolling
+the testimonials.
 -}
 startScript : Page -> String
 startScript page =
@@ -385,10 +414,10 @@ const paintChrome = (theme) => {
 };
 paintChrome(root.dataset.theme === "night" ? "night" : "paper");
 
-start(Elm.Main, document.getElementById("app"), {
-  flags: { dark: root.dataset.theme === "night", page: """
-        ++ Encode.encode 0 (Encode.string (Main.pageName page.app))
-        ++ """ },
+start(Elm."""
+        ++ page.app.program
+        ++ """, document.getElementById("app"), {
+  flags: { dark: root.dataset.theme === "night" },
   effects: {
     // The theme lives in Elm. Mirror it onto <html> so the body
     // background, overscroll and browser chrome match, and remember

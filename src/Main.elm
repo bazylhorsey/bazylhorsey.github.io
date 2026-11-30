@@ -1,4 +1,4 @@
-port module Main exposing (Model, Msg, Page(..), init, main, pageName, view)
+port module Main exposing (Model, Msg, main, page)
 
 {-| My portfolio.
 
@@ -10,13 +10,14 @@ what changed.
 Two pieces of real state so the patch pipeline has something to do: the theme,
 and the filter on the work list. Both are plain Elm values.
 
-`src/Site.elm` builds each page's HTML from `init` and `view`, with the same
+This is the home page. The theme, the top bar and the footer are in
+`Shell`, which every page shares, and each piece of writing is a program of
+its own, so this page's script carries none of their text.
+
+`src/Site.elm` builds each page's HTML from `page`, with the same
 flags the page later starts this program with.
 
 -}
-
-import Json.Decode as Decode
-import Json.Encode as Encode exposing (Value)
 
 import CaseStudy
 import Essay
@@ -27,7 +28,9 @@ import Jorn.Element as Element exposing (Element)
 import Jorn.Element.Html as Html
 import Jorn.Element.Svg as Svg
 import Jorn.Event as Events
+import Json.Encode as Encode exposing (Value)
 import PhantomZone
+import Shell
 import Wheel
 
 
@@ -45,11 +48,6 @@ port fromJorn : (Value -> msg) -> Sub msg
 -- MODEL
 
 
-type Theme
-    = Paper
-    | Night
-
-
 type Category
     = Framework
     | Tool
@@ -62,120 +60,31 @@ type Filter
     | Only Category
 
 
-type Page
-    = Home
-    | EssayPage
-    | StudyPage
-    | ZonePage
-    | WheelPage
-
-
 type alias Model =
-    { theme : Theme
-    , filter : Filter
-    , page : Page
-    , study : CaseStudy.Model
-    , zone : PhantomZone.Model
-    }
+    { filter : Filter }
 
 
 type Msg
-    = ToggleTheme
-    | PickFilter Filter
+    = PickFilter Filter
     | NudgeSaid Int
-    | StudyMsg CaseStudy.Msg
-    | ZoneMsg PhantomZone.Msg
 
 
-{-| The page passes `{ "dark": true }` when the visitor picked night last
-time, or has never picked and their OS is in dark mode. Anything else, or no
-flags at all (the headless check), starts on paper. `"page"` says which page
-this is, by its `pageName`, and anything else starts on the home page.
--}
-init : Value -> Model
-init flags =
-    { theme =
-        case Decode.decodeValue (Decode.field "dark" Decode.bool) flags of
-            Ok True ->
-                Night
-
-            _ ->
-                Paper
-    , filter = Everything
-    , page =
-        case Decode.decodeValue (Decode.field "page" Decode.string) flags of
-            Ok "essay" ->
-                EssayPage
-
-            Ok "study" ->
-                StudyPage
-
-            Ok "zone" ->
-                ZonePage
-
-            Ok "wheel" ->
-                WheelPage
-
-            _ ->
-                Home
-    , study = CaseStudy.init
-    , zone = PhantomZone.init
-    }
+init : Model
+init =
+    { filter = Everything }
 
 
-{-| The `"page"` flag for each page, the way `init` reads it.
--}
-pageName : Page -> String
-pageName page =
-    case page of
-        Home ->
-            "home"
-
-        EssayPage ->
-            "essay"
-
-        StudyPage ->
-            "study"
-
-        ZonePage ->
-            "zone"
-
-        WheelPage ->
-            "wheel"
-
-
-{-| Two things on this page belong to the browser, not the tree: the theme
-on `<html>` (body background, browser chrome, the stored choice) and
-scrolling the testimonial strip. Both go out as client effects the shell
-registers.
+{-| Scrolling the testimonial strip belongs to the browser, not the tree, so
+it goes out as a client effect the page registers.
 -}
 update : Msg -> Model -> ( Model, Effect Msg )
 update msg model =
     case msg of
-        ToggleTheme ->
-            let
-                theme =
-                    if model.theme == Paper then
-                        Night
-
-                    else
-                        Paper
-            in
-            ( { model | theme = theme }
-            , Effect.client "theme" (Encode.string (themeName theme))
-            )
-
         PickFilter filter ->
             ( { model | filter = filter }, Effect.none )
 
         NudgeSaid direction ->
             ( model, Effect.client "nudgeSaid" (Encode.int direction) )
-
-        StudyMsg studyMsg ->
-            ( { model | study = CaseStudy.update studyMsg model.study }, Effect.none )
-
-        ZoneMsg zoneMsg ->
-            ( { model | zone = PhantomZone.update zoneMsg model.zone }, Effect.none )
 
 
 
@@ -248,8 +157,8 @@ jornStages =
     , { number = "v0.2.1", description = "MathML, raw HTML, HTML strings, form submits", status = Done }
     , { number = "v0.3", description = "The rest of the view layer: memoized subtrees, per-event preventDefault", status = Done }
     , { number = "v0.4", description = "URL routing, static site builds, messaging a running app", status = Done }
-    , { number = "v0.5", description = "Custom elements, server-side rendering with hydration, server calls", status = Next }
-    , { number = "v0.6", description = "A dev server, test utilities, the JavaScript in TypeScript", status = Planned }
+    , { number = "v0.5", description = "Static sites: hydration, minified builds, a live-reload dev server, tests without a browser", status = Done }
+    , { number = "v0.6", description = "Custom elements, server calls from update, the JavaScript in TypeScript", status = Next }
     , { number = "v1.0", description = "The full feature set, on the Elm package registry", status = Planned }
     ]
 
@@ -270,7 +179,7 @@ metrics =
 work : List Item
 work =
     [ { name = "Jorn"
-      , tags = [ "elm", "v0.4" ]
+      , tags = [ "elm", "v0.5" ]
       , blurb =
             "Write your UI once in Elm and decide at deploy time where each "
                 ++ "piece runs: browser, server, or both. Pure Elm virtual DOM, a "
@@ -460,7 +369,8 @@ podcasts =
     ]
 
 
-{-| Blog posts under my own byline, newest first. -}
+{-| Blog posts under my own byline, newest first.
+-}
 posts : List Post
 posts =
     [ { date = Wheel.dateLabel
@@ -544,97 +454,20 @@ tracks =
 -- VIEW
 
 
-view : Model -> Element Msg
+view : Model -> List (Element Msg)
 view model =
-    Html.div
-        [ Attr.class ("page page--" ++ themeName model.theme) ]
-        [ topbar model
-        , Html.main_ []
-            (case model.page of
-                Home ->
-                    [ hero
-                    , claim
-                    , said
-                    , shipped model
-                    , path
-                    , writing
+    [ hero
+    , claim
+    , said
+    , shipped model
+    , path
+    , writing
 
-                    -- Off hours is hidden for now. To bring it back, uncomment
-                    -- this and its link in the topbar, and number contact 06.
-                    -- , band
-                    , contact
-                    ]
-
-                EssayPage ->
-                    [ Essay.view ]
-
-                StudyPage ->
-                    [ Element.map StudyMsg (CaseStudy.view model.study) ]
-
-                ZonePage ->
-                    [ Element.map ZoneMsg (PhantomZone.view model.zone) ]
-
-                WheelPage ->
-                    [ Wheel.view ]
-            )
-        , foot
-        ]
-
-
-themeName : Theme -> String
-themeName theme =
-    case theme of
-        Paper ->
-            "paper"
-
-        Night ->
-            "night"
-
-
-topbar : Model -> Element Msg
-topbar model =
-    Html.header [ Attr.class "topbar" ]
-        [ Html.div [ Attr.class "wrap topbar-in" ]
-            [ Html.a [ Attr.class "mark", Attr.href "/" ] [ Element.text "Bazyl Horsey" ]
-            , Html.nav [ Attr.class "topnav" ]
-                (List.map
-                    (navLink
-                        (if model.page == Home then
-                            ""
-
-                         else
-                            "/"
-                        )
-                    )
-                    [ ( "#claim", "claim" )
-                    , ( "#work", "work" )
-                    , ( "#path", "path" )
-                    , ( "#writing", "writing" )
-
-                    -- , ( "#band", "off hours" )
-                    , ( "#contact", "contact" )
-                    ]
-                )
-            , Html.button
-                [ Attr.class "theme"
-                , Attr.type_ "button"
-                , Events.onClick ToggleTheme
-                ]
-                [ Element.text
-                    (if model.theme == Paper then
-                        "night"
-
-                     else
-                        "day"
-                    )
-                ]
-            ]
-        ]
-
-
-navLink : String -> ( String, String ) -> Element msg
-navLink base ( anchor, label ) =
-    Html.a [ Attr.href (base ++ anchor) ] [ Element.text label ]
+    -- Off hours is hidden for now. To bring it back, uncomment this and its
+    -- link in the top bar (in Shell), and number contact 06.
+    -- , band
+    , contact
+    ]
 
 
 hero : Element msg
@@ -647,46 +480,46 @@ hero =
 
 heroCopy : List (Element msg)
 heroCopy =
-        [ Html.div [ Attr.class "byline" ]
-            [ Html.img
-                [ Attr.class "portrait"
-                , Attr.src "/img/headshot.webp"
-                , Attr.alt "Bazyl Horsey"
-                , Attr.width 100
-                , Attr.height 100
-                , Attr.attribute "decoding" "async"
-                ]
-            , Html.p [ Attr.class "status" ]
-                [ Html.span [ Attr.class "dot" ] []
-                , Element.text "Chicago, IL"
-                ]
+    [ Html.div [ Attr.class "byline" ]
+        [ Html.img
+            [ Attr.class "portrait"
+            , Attr.src "/img/headshot.webp"
+            , Attr.alt "Bazyl Horsey"
+            , Attr.width 100
+            , Attr.height 100
+            , Attr.attribute "decoding" "async"
             ]
-        , Html.h1 [ Attr.class "name" ]
-            [ Element.text "Bazyl "
-            , Html.br []
-            , Element.text "Horsey"
-            , Html.span [ Attr.class "caret" ] []
-            ]
-        , Html.p [ Attr.class "lede" ]
-            [ Element.text
-                ("Serial startup executive and two-time VC-backed CTO. Applied AI: agentic "
-                    ++ "systems and edge inference."
-                )
-            ]
-        , Html.p [ Attr.class "claim-line" ]
-            [ Element.text
-                "I build AI that has to work in production, not in a notebook."
-            ]
-        , Html.div [ Attr.class "hero-actions" ]
-            [ Html.a [ Attr.class "btn btn-solid", Attr.href "#work" ]
-                [ Element.text "What I've shipped" ]
-            , Html.a
-                [ Attr.class "btn"
-                , Attr.href "mailto:bhorsey16@gmail.com"
-                ]
-                [ Element.text "bhorsey16@gmail.com" ]
+        , Html.p [ Attr.class "status" ]
+            [ Html.span [ Attr.class "dot" ] []
+            , Element.text "Chicago, IL"
             ]
         ]
+    , Html.h1 [ Attr.class "name" ]
+        [ Element.text "Bazyl "
+        , Html.br []
+        , Element.text "Horsey"
+        , Html.span [ Attr.class "caret" ] []
+        ]
+    , Html.p [ Attr.class "lede" ]
+        [ Element.text
+            ("Serial startup executive and two-time VC-backed CTO. Applied AI: agentic "
+                ++ "systems and edge inference."
+            )
+        ]
+    , Html.p [ Attr.class "claim-line" ]
+        [ Element.text
+            "I build AI that has to work in production, not in a notebook."
+        ]
+    , Html.div [ Attr.class "hero-actions" ]
+        [ Html.a [ Attr.class "btn btn-solid", Attr.href "#work" ]
+            [ Element.text "What I've shipped" ]
+        , Html.a
+            [ Attr.class "btn"
+            , Attr.href "mailto:bhorsey16@gmail.com"
+            ]
+            [ Element.text "bhorsey16@gmail.com" ]
+        ]
+    ]
 
 
 {-| Fig. 1 in the hero: the general architecture playbook, the one that
@@ -760,7 +593,8 @@ span part =
             Svg.tspan [ Attr.class "dg-hot" ] [ Element.text t ]
 
 
-{-| A box with a hard offset shadow, the same move as the work cards. -}
+{-| A box with a hard offset shadow, the same move as the work cards.
+-}
 dgNode : Float -> String -> List Span -> List (Element msg)
 dgNode y title sub =
     [ Svg.rect
@@ -794,7 +628,8 @@ dgNode y title sub =
     ]
 
 
-{-| A down arrow between two boxes, with what flows along it. -}
+{-| A down arrow between two boxes, with what flows along it.
+-}
 dgEdge : Float -> String -> List (Element msg)
 dgEdge y label =
     [ Svg.line
@@ -815,7 +650,8 @@ dgEdge y label =
 
 
 {-| Misses go back into training and come out as a new model, pinned per
-customer. Dashed and orange: the part that keeps it working. -}
+customer. Dashed and orange: the part that keeps it working.
+-}
 dgLoop : List (Element msg)
 dgLoop =
     [ Svg.path
@@ -896,19 +732,19 @@ type alias Testimonial =
 testimonials : List Testimonial
 testimonials =
     [ { quote =
-            "He helped me design critical parts of Arvist\u{2019}s MLOps pipeline. "
-                ++ "\u{2026} A single engineer can now keep the whole ML lifecycle "
+            "He helped me design critical parts of Arvist’s MLOps pipeline. "
+                ++ "… A single engineer can now keep the whole ML lifecycle "
                 ++ "running across hundreds of clients and models with minimal "
                 ++ "maintenance, where a less careful design would have needed a team."
-      , name = "Lu\u{00ED}s Condados"
+      , name = "Luís Condados"
       , role = "ML Engineer"
       , href = Just "https://www.linkedin.com/in/luis-condados/"
       }
     , { quote =
             "Bazyl has a habit of making complicated things look suspiciously "
                 ++ "easy. The kind of person you want around when things break, "
-                ++ "ideas get weird, or someone says, \u{201C}That\u{2019}s probably "
-                ++ "impossible.\u{201D} He\u{2019}ll either find a solution or make "
+                ++ "ideas get weird, or someone says, “That’s probably "
+                ++ "impossible.” He’ll either find a solution or make "
                 ++ "the problem regret showing up."
       , name = "Sherif Okunade"
       , role = "Web Developer"
@@ -932,7 +768,7 @@ testimonials =
       }
     , { quote =
             "His depth of knowledge, resourcefulness, and unwavering "
-                ++ "commitment to excellence make him \u{2026} someone you can "
+                ++ "commitment to excellence make him … someone you can "
                 ++ "always count on."
       , name = "Oshoke Oyati"
       , role = "Web Development Lead"
@@ -1338,30 +1174,6 @@ contactLine key label href =
         ]
 
 
-foot : Element msg
-foot =
-    Html.footer [ Attr.class "foot" ]
-        [ Html.div [ Attr.class "wrap foot-in" ]
-            [ Html.p [ Attr.class "foot-line" ]
-                [ Element.text "Upkeep is hard. I do it anyway." ]
-            , Html.p [ Attr.class "foot-sub" ]
-                [ Element.text
-                    ("Every element on this page is a value in an Elm program. "
-                        ++ "Jorn diffs the view and ships only what changed, so "
-                        ++ "there is no hand-written markup and no framework."
-                    )
-                ]
-            , Html.p [ Attr.class "foot-sub foot-fine" ]
-                [ Element.text
-                    ("Written in Elm against github.com/bazylhorsey/jorn. "
-                        ++ "One stylesheet, one compiled script, zero "
-                        ++ "dependencies."
-                    )
-                ]
-            ]
-        ]
-
-
 section : String -> String -> String -> List (Element msg) -> Element msg
 section anchor eyebrow heading children =
     Html.section [ Attr.class "section wrap", Attr.id anchor ]
@@ -1375,12 +1187,15 @@ section anchor eyebrow heading children =
 -- MAIN
 
 
-main : Jorn.Program Value Model Msg
+page : Shell.Page Model Msg
+page =
+    { home = True
+    , init = init
+    , update = update
+    , view = view
+    }
+
+
+main : Jorn.Program Value (Shell.Model Model) (Shell.Msg Msg)
 main =
-    Jorn.application
-        { init = \flags -> ( init flags, Effect.none )
-        , update = update
-        , view = view
-        , subscriptions = \_ -> Sub.none
-        , ports = { toJorn = toJorn, fromJorn = fromJorn }
-        }
+    Shell.program page { toJorn = toJorn, fromJorn = fromJorn }
