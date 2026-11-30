@@ -94,7 +94,7 @@ pages =
         { title = CaseStudy.title
         , path = CaseStudy.slug
         , published = CaseStudy.date
-        , updated = "2026-10-19"
+        , updated = "2026-11-30"
         , description =
             "How to analyze the ROI of computer vision working next to human "
                 ++ "inspectors in industrial quality control. With a model you can push on."
@@ -103,7 +103,7 @@ pages =
         { title = PhantomZone.title
         , path = PhantomZone.slug
         , published = PhantomZone.date
-        , updated = "2026-10-19"
+        , updated = "2026-11-30"
         , description =
             "How to boot an air-gapped GPU node so the model and the customer's "
                 ++ "data never touch memory until the machine proves what it is."
