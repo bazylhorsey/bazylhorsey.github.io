@@ -190,7 +190,7 @@ person =
         , ( "@type", Encode.string "Person" )
         , ( "name", Encode.string "Bazyl Horsey" )
         , ( "url", Encode.string (site ++ "/") )
-        , ( "image", Encode.string (site ++ "/og.png") )
+        , ( "image", Encode.string (site ++ "/img/headshot.jpg") )
         , ( "jobTitle", Encode.string "Startup CTO" )
         , ( "description"
           , Encode.string
