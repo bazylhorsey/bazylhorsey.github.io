@@ -1528,6 +1528,70 @@ html[data-theme="night"] .diagram .dg-shadow {
   color: var(--accent-text);
 }
 
+/* passion of the wheel page ----------------------------------------
+   Same column as the essay, plus one figure: the map of work, a two by
+   two. Rows are why people do the work, columns are whether anything
+   stands between it and the machine. The cell that hurts gets the bar. */
+
+.wheel-map {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+}
+
+.wheel-row,
+.wheel-col {
+  font: 600 0.72rem/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.wheel-row {
+  grid-column: 1 / -1;
+}
+
+.wheel-cell ~ .wheel-row {
+  margin-top: 0.5rem;
+}
+
+.wheel-col {
+  text-align: center;
+}
+
+.wheel-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 0.8rem 0.85rem;
+  border: var(--gap) solid var(--line);
+}
+
+.wheel-cell.is-hot {
+  background: var(--paper-2);
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+.wheel-k {
+  margin-bottom: 0.15rem;
+  font: 700 0.76rem/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.wheel-cell.is-hot .wheel-k {
+  color: var(--accent-text);
+}
+
+.wheel-d {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
 @media (max-width: 700px) {
   .study-fig {
     padding: 1rem 0.9rem 1.1rem;

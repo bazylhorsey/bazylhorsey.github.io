@@ -21,7 +21,8 @@ inside it, and `jorn build` writes them all to `build/`.
 │   ├── Site.elm      the static site: every page's head and HTML, the sitemap
 │   ├── Essay.elm     /writing/distracted-forward-deployed-officer/
 │   ├── CaseStudy.elm /writing/escapes-multiply/
-│   └── PhantomZone.elm /writing/phantom-zone-for-ai/
+│   ├── PhantomZone.elm /writing/phantom-zone-for-ai/
+│   └── Wheel.elm     /writing/passion-of-the-wheel/
 ├── public/           the stylesheet, font, icons and crawler files, copied as is
 ├── run.mjs           headless check: mounts, fires events, inspects patches
 ├── serve.command     rebuild and preview on http://127.0.0.1:8080

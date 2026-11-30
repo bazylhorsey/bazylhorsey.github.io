@@ -28,6 +28,7 @@ Contact: bhorsey16@gmail.com
 
 ## Writing and talks
 
+- [The Passion of the Wheel](https://bazylhorsey.github.io/writing/passion-of-the-wheel/): essay, 2026, on mathematicians, musicians and AI taking the work people do for love. Covers why the price of innovation argument doesn't fit, a map of work by why people do it and what shields it, the material limits on robots, and what the numbers say about human-made music.
 - [A Phantom Zone for AI](https://bazylhorsey.github.io/writing/phantom-zone-for-ai/): deep dive, 2026, on booting an air-gapped GPU node so the model and the customer's data never touch memory until the machine proves itself. Covers TPM measured boot and remote attestation, a signed unified kernel image, an initramfs gate for eBPF hooks and VFIO bindings, and key release.
 - [Escapes Multiply](https://bazylhorsey.github.io/writing/escapes-multiply/): interactive analysis, 2026, on how to analyze the ROI of computer vision working alongside human inspectors in industrial quality control. Covers the low prevalence effect, miss overlap, review burden and pricing an escape.
 - [The Distracted Forward Deployed Officer](https://bazylhorsey.github.io/writing/distracted-forward-deployed-officer/): essay, 2026, on four years at Arvist and what forward deployed engineering looks like from the floor. Includes a nine-point playbook.
