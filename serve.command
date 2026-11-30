@@ -8,7 +8,6 @@ if [ ! -f jorn/cli/jorn.mjs ]; then
   echo "serving the existing build/ without rebuilding"
 elif command -v elm >/dev/null 2>&1 || [ -x node_modules/.bin/elm ]; then
   node jorn/cli/jorn.mjs build || { echo "build failed, serving the last good build/"; }
-  [ -d node_modules/terser ] && node minify.mjs
 else
   echo "elm is not on PATH here, serving the existing build/ without rebuilding"
 fi

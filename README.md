@@ -28,7 +28,6 @@ inside it, and `jorn build` writes them all to `build/`.
 │   ├── PhantomZone.elm /writing/phantom-zone-for-ai/
 │   └── Wheel.elm     /writing/passion-of-the-wheel/
 ├── public/           the stylesheet, font, icons and crawler files, copied as is
-├── minify.mjs        minifies the scripts in build/ after jorn build
 ├── run.mjs           headless check: mounts, fires events, inspects patches
 ├── serve.command     rebuild and preview on http://127.0.0.1:8080
 ├── TESTIMONIALS.md   the original quotes the site cuts down from
@@ -74,10 +73,6 @@ whole.
 
 It compiles with the `elm` that npm installed in `node_modules`, or else the
 one on your PATH.
-
-`jorn build` doesn't minify, so CI runs `node minify.mjs` after it, which runs
-terser over every script in `build/` and roughly quarters what a visitor
-downloads. To do the same locally, `npm install --no-save terser` once.
 
 In the browser, `start` adopts each page's HTML: every node of the prebuilt
 page stays and only gets its handlers, so nothing is rebuilt on load.
