@@ -1,4 +1,4 @@
-port module Main exposing (Model, Msg, init, main, update, view)
+port module Main exposing (Model, Msg, main, page)
 
 {-| My portfolio.
 
@@ -14,7 +14,7 @@ This is the home page. The theme, the top bar and the footer are in
 `Shell`, which every page shares, and each piece of writing is a program of
 its own, so this page's script carries none of their text.
 
-`src/Site.elm` builds each page's HTML from `init` and `view`, with the same
+`src/Site.elm` builds each page's HTML from `page`, with the same
 flags the page later starts this program with.
 
 -}
@@ -58,14 +58,6 @@ type Category
 type Filter
     = Everything
     | Only Category
-
-
-type Page
-    = Home
-    | EssayPage
-    | StudyPage
-    | ZonePage
-    | WheelPage
 
 
 type alias Model =
@@ -165,8 +157,8 @@ jornStages =
     , { number = "v0.2.1", description = "MathML, raw HTML, HTML strings, form submits", status = Done }
     , { number = "v0.3", description = "The rest of the view layer: memoized subtrees, per-event preventDefault", status = Done }
     , { number = "v0.4", description = "URL routing, static site builds, messaging a running app", status = Done }
-    , { number = "v0.5", description = "Custom elements, server-side rendering with hydration, server calls", status = Next }
-    , { number = "v0.6", description = "A dev server, test utilities, the JavaScript in TypeScript", status = Planned }
+    , { number = "v0.5", description = "Static sites: hydration, minified builds, a live-reload dev server, tests without a browser", status = Done }
+    , { number = "v0.6", description = "Custom elements, server calls from update, the JavaScript in TypeScript", status = Next }
     , { number = "v1.0", description = "The full feature set, on the Elm package registry", status = Planned }
     ]
 
@@ -187,7 +179,7 @@ metrics =
 work : List Item
 work =
     [ { name = "Jorn"
-      , tags = [ "elm", "v0.4" ]
+      , tags = [ "elm", "v0.5" ]
       , blurb =
             "Write your UI once in Elm and decide at deploy time where each "
                 ++ "piece runs: browser, server, or both. Pure Elm virtual DOM, a "
@@ -1195,12 +1187,15 @@ section anchor eyebrow heading children =
 -- MAIN
 
 
+page : Shell.Page Model Msg
+page =
+    { home = True
+    , init = init
+    , update = update
+    , view = view
+    }
+
+
 main : Jorn.Program Value (Shell.Model Model) (Shell.Msg Msg)
 main =
-    Shell.program
-        { home = True
-        , init = init
-        , update = update
-        , view = view
-        , ports = { toJorn = toJorn, fromJorn = fromJorn }
-        }
+    Shell.program page { toJorn = toJorn, fromJorn = fromJorn }

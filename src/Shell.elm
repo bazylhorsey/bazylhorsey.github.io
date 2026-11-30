@@ -1,6 +1,7 @@
 module Shell exposing
     ( Model
     , Msg(..)
+    , Page
     , Theme(..)
     , init
     , program
@@ -14,8 +15,9 @@ theme button, and the footer.
 Each page is its own small program, compiled to its own script, so a page
 only downloads the code and text it shows. The home page is `Main`, and the
 pieces of writing are `EssayPage`, `StudyPage`, `ZonePage` and `WheelPage`.
-A page gives `program` its own state, messages and content, and the shell
-wraps them in the same frame on every page.
+Each page module has a `Page` with its own state, messages and content, and
+the shell wraps them in the same frame on every page. The same `Page` runs as
+the page's program, renders its HTML in `Site`, and runs in the tests.
 
 -}
 
@@ -42,14 +44,25 @@ type alias Model page =
 
 type Msg msg
     = ToggleTheme
-    | Page msg
+    | PageMsg msg
+
+
+{-| What a page adds to the shell. `home` says whether it's the home page,
+whose top bar links to its own sections in place.
+-}
+type alias Page page msg =
+    { home : Bool
+    , init : page
+    , update : msg -> page -> ( page, Effect msg )
+    , view : page -> List (Element msg)
+    }
 
 
 {-| The page passes `{ "dark": true }` when the visitor picked night last
 time, or has never picked and their OS is in dark mode. Anything else, or no
 flags at all (the headless check), starts on paper.
 -}
-init : page -> Value -> Model page
+init : Page page msg -> Value -> Model page
 init page flags =
     { theme =
         case Decode.decodeValue (Decode.field "dark" Decode.bool) flags of
@@ -58,15 +71,15 @@ init page flags =
 
             _ ->
                 Paper
-    , page = page
+    , page = page.init
     }
 
 
 {-| The theme also lives on `<html>` (body background, browser chrome, the
 stored choice), so toggling it goes out as a client effect the page registers.
 -}
-update : (msg -> page -> ( page, Effect msg )) -> Msg msg -> Model page -> ( Model page, Effect (Msg msg) )
-update updatePage msg model =
+update : Page page msg -> Msg msg -> Model page -> ( Model page, Effect (Msg msg) )
+update page msg model =
     case msg of
         ToggleTheme ->
             let
@@ -81,44 +94,34 @@ update updatePage msg model =
             , Effect.client "theme" (Encode.string (themeName theme))
             )
 
-        Page pageMsg ->
+        PageMsg pageMsg ->
             let
-                ( page, effect ) =
-                    updatePage pageMsg model.page
+                ( next, effect ) =
+                    page.update pageMsg model.page
             in
-            ( { model | page = page }, Effect.map Page effect )
+            ( { model | page = next }, Effect.map PageMsg effect )
 
 
-{-| `home` says whether this is the home page, whose top bar links to its own
-sections in place.
--}
-view : { home : Bool } -> (page -> List (Element msg)) -> Model page -> Element (Msg msg)
-view { home } viewPage model =
+view : Page page msg -> Model page -> Element (Msg msg)
+view page model =
     Html.div
         [ Attr.class ("page page--" ++ themeName model.theme) ]
-        [ topbar home model.theme
-        , Html.main_ [] (List.map (Element.map Page) (viewPage model.page))
+        [ topbar page.home model.theme
+        , Html.main_ [] (List.map (Element.map PageMsg) (page.view model.page))
         , foot
         ]
 
 
 {-| A page as a program, given its ports.
 -}
-program :
-    { home : Bool
-    , init : page
-    , update : msg -> page -> ( page, Effect msg )
-    , view : page -> List (Element msg)
-    , ports : Jorn.Ports (Msg msg)
-    }
-    -> Jorn.Program Value (Model page) (Msg msg)
-program page =
+program : Page page msg -> Jorn.Ports (Msg msg) -> Jorn.Program Value (Model page) (Msg msg)
+program page ports =
     Jorn.application
-        { init = \flags -> ( init page.init flags, Effect.none )
-        , update = update page.update
-        , view = view { home = page.home } page.view
+        { init = \flags -> ( init page flags, Effect.none )
+        , update = update page
+        , view = view page
         , subscriptions = \_ -> Sub.none
-        , ports = page.ports
+        , ports = ports
         }
 
 

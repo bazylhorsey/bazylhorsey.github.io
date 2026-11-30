@@ -28,11 +28,10 @@ inside it, and `jorn build` writes them all to `build/`.
 │   ├── PhantomZone.elm /writing/phantom-zone-for-ai/
 │   └── Wheel.elm     /writing/passion-of-the-wheel/
 ├── public/           the stylesheet, font, icons and crawler files, copied as is
-├── run.mjs           headless check: mounts, fires events, inspects patches
-├── serve.command     rebuild and preview on http://127.0.0.1:8080
+├── tests/            every page, started and clicked in elm-test
 ├── TESTIMONIALS.md   the original quotes the site cuts down from
 ├── build/            the deployable folder (generated, not committed)
-└── .github/workflows/pages.yml   builds, checks and deploys on push to main
+└── .github/workflows/pages.yml   builds, tests and deploys on push to main
 ```
 
 ## Build
@@ -49,7 +48,8 @@ git submodule update --init
 Then:
 
 ```bash
-node jorn/cli/jorn.mjs build
+npm install --no-save elm elm-test terser
+node jorn/cli/jorn.mjs build --minify
 ```
 
 That is `jorn build`, from the same JORN commit as the Elm side. It runs
@@ -63,6 +63,8 @@ That is `jorn build`, from the same JORN commit as the Elm side. It runs
   page loads only its own, so the home page doesn't download every essay
 - JORN's `client/jorn.js` as `jorn.js`, so the patcher and the Elm side always
   match
+- with `--minify`, every one of those scripts minified with terser, to about
+  a quarter of its size
 - `sitemap.xml`, made from the same list as the pages
 
 Every URL a page loads a script or the stylesheet from gets a hash of that
@@ -71,8 +73,8 @@ returning visitor could get new HTML with an old `main.js`. It checks every
 path before it writes anything, and only replaces `build/` once the new one is
 whole.
 
-It compiles with the `elm` that npm installed in `node_modules`, or else the
-one on your PATH.
+It compiles with the `elm` and `terser` that npm installed in `node_modules`,
+or else the ones on your PATH.
 
 In the browser, `start` adopts each page's HTML: every node of the prebuilt
 page stays and only gets its handlers, so nothing is rebuilt on load.
@@ -84,39 +86,39 @@ The submodule is pinned, so a new JORN release only lands when you move it:
 ```bash
 git -C jorn fetch origin
 git -C jorn checkout <tag or commit>
-node jorn/cli/jorn.mjs build && node run.mjs
+npx elm-test && node jorn/cli/jorn.mjs build
 git add jorn && git commit -m "Bump Jorn"
 ```
 
 ## Check it still works
 
 ```bash
-node run.mjs
+npx elm-test
 ```
 
-Runs the compiled program headless, the way a server component would: it
-mounts the view, works out each filter button's path the same way the browser
-patcher does, fires clicks at them, and reads the patches that come back. It
-also clicks the theme toggle and checks the root class actually changed, and
-clicks the active filter twice to confirm a no-op change sends zero patches.
-
-If a path or a diff breaks, it says so here instead of the page quietly doing
-nothing.
+Runs every page in `tests/PagesTest.elm` with `Jorn.Dev.Simulate`, without a
+browser or a build. Each page starts in both themes and switches between
+them. On the home page it clicks every filter and checks that only that
+button is on and the work list narrows, and clicks the testimonial arrows,
+which have to have handlers. `Jorn.Dev.Query` finds what to click and what to
+check, by class, text and `aria-label`.
 
 ## Preview
 
 ```bash
-./serve.command
+node jorn/cli/jorn.mjs dev
 ```
 
-Rebuilds when `elm` is on your PATH or in `node_modules`, then serves `build/`
-on http://127.0.0.1:8080. Double-clicking it in Finder does the same.
+Builds the site, serves `build/` on http://localhost:1234, and builds it
+again and reloads the page whenever a file in the project or in JORN changes.
+A change that doesn't compile is reported there, and the last good build
+stays up.
 
 ## Deploy
 
-Push to `main`. The `pages` workflow checks out the JORN submodule, runs
-`jorn build` and `node run.mjs`, and deploys `build/` to GitHub Pages. Pull
-requests get the same build and check, without the deploy.
+Push to `main`. The `pages` workflow checks out the JORN submodule, runs the
+tests and `jorn build --minify`, and deploys `build/` to GitHub Pages. Pull
+requests get the same tests and build, without the deploy.
 
 `build/` is a static folder with no server requirements, so it can also be
 uploaded anywhere by hand. Nothing in it needs API keys or fetches fonts from
@@ -130,7 +132,9 @@ anywhere.
    building nodes by hand.
 2. **Pages live in `src/Site.elm`.** Each page's title, description, Open Graph
    tags and JSON-LD are in `pages` there, and the sitemap is made from the same
-   list. A new page is a new entry in `pages` and a new `Main.Page`.
+   list. A new page is a module with its own `page` and `main`, like
+   `src/WheelPage.elm`, an entry in `pages`, and a `Static.compile` for its
+   script.
 3. **One font file, the rest system.** Big Shoulders Display (OFL, self-hosted,
    29 KB) for headlines and big figures only. `system-ui` for prose,
    `ui-monospace` for metadata, dates, statuses and labels.

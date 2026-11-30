@@ -1,0 +1,203 @@
+module PagesTest exposing (suite)
+
+{-| Every page runs the way it does in the browser, without one: start it,
+click things, and check what it shows. `npx elm-test` runs these.
+-}
+
+import EssayPage
+import Expect
+import Jorn.Dev.Query as Query exposing (Query)
+import Jorn.Dev.Simulate as Simulate exposing (Simulation)
+import Jorn.Effect as Effect
+import Jorn.Element as Element
+import Json.Encode as Encode exposing (Value)
+import Main
+import Shell
+import StudyPage
+import Test exposing (Test, describe, test)
+import WheelPage
+import ZonePage
+
+
+start : Value -> Shell.Page page msg -> Simulation (Shell.Model page) (Shell.Msg msg)
+start flags page =
+    Simulate.application
+        { init = \given -> ( Shell.init page given, Effect.none )
+        , update = Shell.update page
+        , view = Shell.view page
+        }
+        |> Simulate.start flags
+
+
+paper : Value
+paper =
+    Encode.object []
+
+
+night : Value
+night =
+    Encode.object [ ( "dark", Encode.bool True ) ]
+
+
+theme : Query
+theme =
+    Query.element (Query.tag "button" |> Query.and (Query.class "theme"))
+
+
+filter : String -> Query
+filter label =
+    Query.element (Query.class "filters")
+        |> Query.child (Query.tag "button" |> Query.and (Query.text label))
+
+
+{-| The text of every filter button marked on.
+-}
+filtersOn : Simulation model msg -> List String
+filtersOn simulation =
+    Simulate.view simulation
+        |> Query.findAll (Query.element (Query.class "filter is-on"))
+        |> List.map Element.toString
+
+
+workCards : Simulation model msg -> Int
+workCards simulation =
+    Simulate.view simulation
+        |> Query.findAll (Query.element (Query.class "work") |> Query.child (Query.class "card"))
+        |> List.length
+
+
+noProblems : Simulation model msg -> Expect.Expectation
+noProblems simulation =
+    Simulate.history simulation
+        |> List.filterMap
+            (\happened ->
+                case happened of
+                    Simulate.Problem problem ->
+                        Just problem.message
+
+                    _ ->
+                        Nothing
+            )
+        |> Expect.equal []
+
+
+suite : Test
+suite =
+    describe "pages"
+        [ describe "home"
+            [ test "starts with every piece of work showing" <|
+                \_ ->
+                    start paper Main.page
+                        |> filtersOn
+                        |> Expect.equal [ "<button class=\"filter is-on\" type=\"button\">everything</button>" ]
+            , test "each filter marks itself and narrows the list" <|
+                \_ ->
+                    let
+                        everything =
+                            workCards (start paper Main.page)
+                    in
+                    [ "frameworks", "tools", "upstream", "experiments" ]
+                        |> List.map
+                            (\label ->
+                                let
+                                    filtered =
+                                        start paper Main.page |> Simulate.click (filter label)
+                                in
+                                ( filtersOn filtered, workCards filtered > 0 && workCards filtered < everything )
+                            )
+                        |> Expect.equal
+                            (List.map
+                                (\label -> ( [ "<button class=\"filter is-on\" type=\"button\">" ++ label ++ "</button>" ], True ))
+                                [ "frameworks", "tools", "upstream", "experiments" ]
+                            )
+            , test "everything brings the whole list back" <|
+                \_ ->
+                    start paper Main.page
+                        |> Simulate.click (filter "tools")
+                        |> Simulate.click (filter "everything")
+                        |> workCards
+                        |> Expect.equal (workCards (start paper Main.page))
+            , test "the testimonial arrows have handlers" <|
+                \_ ->
+                    start paper Main.page
+                        |> Simulate.click (Query.element (Query.aria "label" "Next"))
+                        |> Simulate.click (Query.element (Query.aria "label" "Previous"))
+                        |> noProblems
+            , test "the top bar links to the sections in place" <|
+                \_ ->
+                    start paper Main.page
+                        |> Simulate.view
+                        |> Query.has (Query.tag "a" |> Query.and (Query.attribute "href" "#work"))
+                        |> Expect.equal True
+            ]
+        , describe "every page"
+            (List.concat
+                [ everyPage "home" Main.page
+                , everyPage "essay" EssayPage.page
+                , everyPage "case study" StudyPage.page
+                , everyPage "phantom zone" ZonePage.page
+                , everyPage "wheel" WheelPage.page
+                ]
+            )
+        , test "a piece of writing links back to the home page's sections" <|
+            \_ ->
+                start paper EssayPage.page
+                    |> Simulate.view
+                    |> Query.has (Query.tag "a" |> Query.and (Query.attribute "href" "/#work"))
+                    |> Expect.equal True
+        ]
+
+
+{-| What the shell gives every page: the theme it starts in, and the button
+that switches it.
+-}
+everyPage : String -> Shell.Page page msg -> List Test
+everyPage name page =
+    [ test (name ++ " starts on paper") <|
+        \_ ->
+            start paper page
+                |> showsTheme
+                |> Expect.equal ( "paper", "night" )
+    , test (name ++ " starts at night for a visitor who picked it") <|
+        \_ ->
+            start night page
+                |> showsTheme
+                |> Expect.equal ( "night", "day" )
+    , test (name ++ " switches the theme and back") <|
+        \_ ->
+            start paper page
+                |> Simulate.click theme
+                |> (\switched -> ( showsTheme switched, showsTheme (Simulate.click theme switched) ))
+                |> Expect.equal ( ( "night", "day" ), ( "paper", "night" ) )
+    ]
+
+
+{-| The theme the page shows, and what its button offers.
+-}
+showsTheme : Simulation model msg -> ( String, String )
+showsTheme simulation =
+    let
+        view =
+            Simulate.view simulation
+
+        shown =
+            if Query.matches (Query.class "page--night") view then
+                "night"
+
+            else if Query.matches (Query.class "page--paper") view then
+                "paper"
+
+            else
+                "neither"
+
+        offered =
+            if Query.has (Query.class "theme" |> Query.and (Query.text "day")) view then
+                "day"
+
+            else if Query.has (Query.class "theme" |> Query.and (Query.text "night")) view then
+                "night"
+
+            else
+                "no button"
+    in
+    ( shown, offered )

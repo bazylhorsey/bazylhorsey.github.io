@@ -1,4 +1,4 @@
-port module WheelPage exposing (main)
+port module WheelPage exposing (main, page)
 
 {-| The Passion of the Wheel, as a page of its own. Its script carries only
 this piece and the shell, not the rest of the site.
@@ -17,12 +17,15 @@ port toJorn : Value -> Cmd msg
 port fromJorn : (Value -> msg) -> Sub msg
 
 
+page : Shell.Page () Never
+page =
+    { home = False
+    , init = ()
+    , update = \_ model -> ( model, Effect.none )
+    , view = \_ -> [ Wheel.view ]
+    }
+
+
 main : Jorn.Program Value (Shell.Model ()) (Shell.Msg Never)
 main =
-    Shell.program
-        { home = False
-        , init = ()
-        , update = \_ model -> ( model, Effect.none )
-        , view = \_ -> [ Wheel.view ]
-        , ports = { toJorn = toJorn, fromJorn = fromJorn }
-        }
+    Shell.program page { toJorn = toJorn, fromJorn = fromJorn }

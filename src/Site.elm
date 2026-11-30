@@ -23,6 +23,7 @@ for a night-mode visitor.
 
 import CaseStudy
 import Essay
+import EssayPage
 import Jorn.Attribute as Attr
 import Jorn.Element as Element exposing (Element)
 import Jorn.Element.Html as Html
@@ -31,8 +32,11 @@ import Json.Encode as Encode exposing (Value)
 import Main
 import PhantomZone
 import Shell
+import StudyPage
 import Url
 import Wheel
+import WheelPage
+import ZonePage
 
 
 port toJorn : Value -> Cmd msg
@@ -94,18 +98,18 @@ type alias App =
     }
 
 
-app : String -> String -> Bool -> page -> (page -> List (Element msg)) -> App
-app program script isHome init view =
+app : String -> String -> Shell.Page page msg -> App
+app program script page =
     { program = program
     , script = script
-    , view = \appFlags -> Element.map (\_ -> ()) (Shell.view { home = isHome } view (Shell.init init appFlags))
+    , view = \appFlags -> Element.map (\_ -> ()) (Shell.view page (Shell.init page appFlags))
     }
 
 
 pages : List Page
 pages =
     [ home
-    , article (app "EssayPage" "/essay.js" False () (\_ -> [ Essay.view ]))
+    , article (app "EssayPage" "/essay.js" EssayPage.page)
         { title = Essay.title
         , path = Essay.slug
         , published = Essay.date
@@ -116,7 +120,7 @@ pages =
             "A forward deployed engineer isn't defined by where they sit. They're "
                 ++ "defined by where their attention goes when nobody is directing it."
         }
-    , article (app "StudyPage" "/study.js" False CaseStudy.init (\model -> [ CaseStudy.view model ]))
+    , article (app "StudyPage" "/study.js" StudyPage.page)
         { title = CaseStudy.title
         , path = CaseStudy.slug
         , published = CaseStudy.date
@@ -125,7 +129,7 @@ pages =
             "How to analyze the ROI of computer vision working next to human "
                 ++ "inspectors in industrial quality control. With a model you can push on."
         }
-    , article (app "ZonePage" "/zone.js" False PhantomZone.init (\model -> [ PhantomZone.view model ]))
+    , article (app "ZonePage" "/zone.js" ZonePage.page)
         { title = PhantomZone.title
         , path = PhantomZone.slug
         , published = PhantomZone.date
@@ -134,7 +138,7 @@ pages =
             "How to boot an air-gapped GPU node so the model and the customer's "
                 ++ "data never touch memory until the machine proves what it is."
         }
-    , article (app "WheelPage" "/wheel.js" False () (\_ -> [ Wheel.view ]))
+    , article (app "WheelPage" "/wheel.js" WheelPage.page)
         { title = Wheel.title
         , path = Wheel.slug
         , published = Wheel.date
@@ -151,7 +155,7 @@ pages =
 
 home : Page
 home =
-    { app = app "Main" "/main.js" True Main.init Main.view
+    { app = app "Main" "/main.js" Main.page
     , path = "/"
     , title = "Bazyl Horsey: applied AI, agentic systems, edge inference"
     , description =
