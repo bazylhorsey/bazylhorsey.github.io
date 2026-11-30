@@ -1,10 +1,11 @@
-module Shell exposing
+port module Shell exposing
     ( Model
     , Msg(..)
     , Page
     , Theme(..)
     , init
     , program
+    , static
     , update
     , view
     )
@@ -17,7 +18,11 @@ only downloads the code and text it shows. The home page is `Main`, and the
 pieces of writing are `EssayPage`, `StudyPage`, `ZonePage` and `WheelPage`.
 Each page module has a `Page` with its own state, messages and content, and
 the shell wraps them in the same frame on every page. The same `Page` runs as
-the page's program, renders its HTML in `Site`, and runs in the tests.
+the page's program, renders its HTML in `Site`, and runs in the tests. A piece
+of writing with no state of its own is just `static` and its content.
+
+Every page's program is `program`, so the two ports Jorn talks to a program
+through are declared once, here.
 
 -}
 
@@ -29,6 +34,16 @@ import Jorn.Element.Html as Html
 import Jorn.Event as Events
 import Json.Decode as Decode
 import Json.Encode as Encode exposing (Value)
+
+
+
+-- PORTS
+
+
+port toJorn : Value -> Cmd msg
+
+
+port fromJorn : (Value -> msg) -> Sub msg
 
 
 type Theme
@@ -55,6 +70,18 @@ type alias Page page msg =
     , init : page
     , update : msg -> page -> ( page, Effect msg )
     , view : page -> List (Element msg)
+    }
+
+
+{-| The `Page` for a piece of writing with nothing of its own to remember or
+change: it only shows its content.
+-}
+static : List (Element Never) -> Page () Never
+static content =
+    { home = False
+    , init = ()
+    , update = \_ model -> ( model, Effect.none )
+    , view = \_ -> content
     }
 
 
@@ -112,16 +139,16 @@ view page model =
         ]
 
 
-{-| A page as a program, given its ports.
+{-| A page as a program.
 -}
-program : Page page msg -> Jorn.Ports (Msg msg) -> Jorn.Program Value (Model page) (Msg msg)
-program page ports =
+program : Page page msg -> Jorn.Program Value (Model page) (Msg msg)
+program page =
     Jorn.application
         { init = \flags -> ( init page flags, Effect.none )
         , update = update page
         , view = view page
         , subscriptions = \_ -> Sub.none
-        , ports = ports
+        , ports = { toJorn = toJorn, fromJorn = fromJorn }
         }
 
 

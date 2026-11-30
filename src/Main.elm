@@ -1,4 +1,4 @@
-port module Main exposing (Model, Msg, main, page)
+module Main exposing (Model, Msg, main, page)
 
 {-| My portfolio.
 
@@ -32,16 +32,6 @@ import Json.Encode as Encode exposing (Value)
 import PhantomZone
 import Shell
 import Wheel
-
-
-
--- PORTS
-
-
-port toJorn : Value -> Cmd msg
-
-
-port fromJorn : (Value -> msg) -> Sub msg
 
 
 
@@ -1198,4 +1188,4 @@ page =
 
 main : Jorn.Program Value (Shell.Model Model) (Shell.Msg Msg)
 main =
-    Shell.program page { toJorn = toJorn, fromJorn = fromJorn }
+    Shell.program page
