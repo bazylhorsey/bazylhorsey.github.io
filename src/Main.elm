@@ -628,9 +628,19 @@ hero =
 
 heroCopy : List (Element msg)
 heroCopy =
-        [ Html.p [ Attr.class "status" ]
-            [ Html.span [ Attr.class "dot" ] []
-            , Element.text "Chicago, IL"
+        [ Html.div [ Attr.class "byline" ]
+            [ Html.img
+                [ Attr.class "portrait"
+                , Attr.src "/img/headshot.webp"
+                , Attr.alt "Bazyl Horsey"
+                , Attr.width 100
+                , Attr.height 100
+                , Attr.attribute "decoding" "async"
+                ]
+            , Html.p [ Attr.class "status" ]
+                [ Html.span [ Attr.class "dot" ] []
+                , Element.text "Chicago, IL"
+                ]
             ]
         , Html.h1 [ Attr.class "name" ]
             [ Element.text "Bazyl "
