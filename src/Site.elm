@@ -117,8 +117,8 @@ pages =
         -- Words from the essay itself.
         , description =
             "For about five thousand years nearly every wheel we built took a "
-                ++ "burden off somebody, and this is the first one that takes "
-                ++ "something we wanted to carry."
+                ++ "burden off somebody. This one takes something we wanted to "
+                ++ "carry."
         }
     ]
 
