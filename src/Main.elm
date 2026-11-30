@@ -467,8 +467,8 @@ posts =
       , outlet = "essay"
       , title = Wheel.title
       , gist =
-            "Nearly every wheel we built took a burden off somebody. This is "
-                ++ "the first one that takes something we wanted to carry."
+            "Nearly every wheel we built took a burden off somebody. This "
+                ++ "one takes something we wanted to carry."
       , href = Wheel.slug
       }
     , { date = PhantomZone.dateLabel
