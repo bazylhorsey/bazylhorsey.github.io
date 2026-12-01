@@ -88,7 +88,7 @@ sections =
         ]
       )
     , ( "4. The robots we were promised"
-      , [ P "The robot future from shows like Fallout or Terminator is the part that's running late. That's what people thought it would be like, with metal men doing the heavy, dangerous work, the construction and the coal mining, while people did the thinking. We got it backwards: the machine proves theorems, and a plumber's job is safe for now."
+      , [ P "The robot future from shows like Fallout is the part that's running late. That's what people thought it would be like, with metal men doing the heavy, dangerous work, the construction and the coal mining, while people did the thinking. We got it backwards: the machine proves theorems, and a plumber's job is safe for now."
         , P "Hans Moravec called this in the 1980s. The things people find hard, like chess and calculus, turn out to be easy for computers, and the things a toddler finds easy, like crossing a cluttered room and picking up a cup, turn out to be brutal. I spent years putting computer vision on warehouse floors, and the physical world fights you on everything, from the lighting to the camera angle that will never see the pallet. The bigger limit is material, though. You can copy a model, but a robot has to be mined. Plenty of physical work is already automated, but each of those machines is a custom build for one job in one place, and none of it can be copied and pasted. Unless we learn alchemy, I don't see robotics scaling to full automation any faster than mining does."
         , P "So the welder has the most time of the four. The work people would walk away from is the hardest to automate, and the work people would do for free went first. Turns out the mind was the cheap part."
         ]
