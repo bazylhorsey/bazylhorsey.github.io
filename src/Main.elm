@@ -86,7 +86,7 @@ type alias Item =
     { name : String
     , tags : List String
     , blurb : String
-    , href : Maybe String
+    , links : List String
     , category : Category
     }
 
@@ -150,7 +150,7 @@ work =
                 ++ "three, so that call waits until you deploy. Run it on a server "
                 ++ "and there's no API to build, and private logic like pricing "
                 ++ "never reaches the browser. This page runs on it."
-      , href = Just "https://github.com/bazylhorsey/jorn"
+      , links = [ "https://github.com/bazylhorsey/jorn" ]
       , category = Framework
       }
     , { name = "obsidian-mcp-server"
@@ -159,7 +159,7 @@ work =
             "An MCP server that connects local and remote Obsidian vaults to "
                 ++ "desktop AI tools: multi-vault switching, graph analysis, hybrid "
                 ++ "search and backlinks."
-      , href = Just "https://github.com/bazylhorsey/obsidian-mcp-server"
+      , links = [ "https://github.com/bazylhorsey/obsidian-mcp-server" ]
       , category = Tool
       }
     , { name = "prompt-rust"
@@ -168,18 +168,20 @@ work =
             "A proposal to add typed stdin prompts to the Rust standard "
                 ++ "library (rust-lang/rust#117852, RFC 3196). What upstream "
                 ++ "actually feels like from the outside."
-      , href = Just "https://github.com/bazylhorsey/prompt-rust"
+      , links = [ "https://github.com/bazylhorsey/prompt-rust" ]
       , category = Upstream
       }
     , { name = "Roboflow Inference"
       , tags = [ "python" ]
       , blurb =
-            "Roboflow's open-source inference server. Two fixes to its QR code "
-                ++ "detection, merged: a photo with no code in it no longer crashes "
-                ++ "the whole workflow, and tilted codes get the right box. Plus an "
-                ++ "open v2 of the block that enlarges the image first, so small "
-                ++ "codes get found."
-      , href = Just "https://github.com/roboflow/inference/pulls?q=is%3Apr+author%3Abazylhorsey"
+            "Roboflow's open-source inference server. Two QR code fixes: a "
+                ++ "photo with no code in it no longer crashes the whole workflow, "
+                ++ "and tilted codes get the right box. Then a v2 of the QR block "
+                ++ "that enlarges the image first, so small codes get found."
+      , links =
+            [ "https://github.com/roboflow/inference/pull/3486"
+            , "https://github.com/roboflow/inference/pull/3487"
+            ]
       , category = Upstream
       }
     , { name = "Lustre"
@@ -189,7 +191,7 @@ work =
                 ++ "open PR that runs the test suite on every push to main, and a "
                 ++ "server component context fix that didn't land. Upkeep is hard. "
                 ++ "Apparently I do it anyway."
-      , href = Just "https://github.com/lustre-labs/lustre/pulls?q=is%3Apr+author%3Abazylhorsey"
+      , links = [ "https://github.com/lustre-labs/lustre/pulls?q=is%3Apr+author%3Abazylhorsey" ]
       , category = Upstream
       }
     , { name = "Frigate"
@@ -199,7 +201,7 @@ work =
                 ++ "a fix for a shared-memory leak on skipped frames that wasn't "
                 ++ "merged. Same class of bug as the day job, in someone else's "
                 ++ "codebase."
-      , href = Just "https://github.com/blakeblackshear/frigate/pulls?q=is%3Apr+author%3Abazylhorsey"
+      , links = [ "https://github.com/blakeblackshear/frigate/pulls?q=is%3Apr+author%3Abazylhorsey" ]
       , category = Upstream
       }
     , { name = "astonish"
@@ -209,7 +211,7 @@ work =
                 ++ "it writes the page, hosts it and hands back a URL. Demoed at "
                 ++ "1871's ChatGPT plugin hackathon in Chicago in May 2023, while "
                 ++ "plugins were still in developer preview."
-      , href = Just "https://github.com/bazylhorsey/astonish"
+      , links = [ "https://github.com/bazylhorsey/astonish" ]
       , category = Experiment
       }
     ]
@@ -875,13 +877,18 @@ itemCard filter item =
 
           else
             Html.p [] [ Element.text item.blurb ]
-        , case item.href of
-            Just href ->
-                Html.a [ Attr.class "link", Attr.href href ]
-                    [ Element.text href ]
+        , if List.isEmpty item.links then
+            Html.span [] []
 
-            Nothing ->
-                Html.span [] []
+          else
+            Html.div [ Attr.class "card-links" ]
+                (List.map
+                    (\href ->
+                        Html.a [ Attr.class "link", Attr.href href ]
+                            [ Element.text href ]
+                    )
+                    item.links
+                )
         ]
 
 

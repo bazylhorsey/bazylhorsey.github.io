@@ -24,7 +24,7 @@ Contact: bhorsey16@gmail.com
 - [Jorn](https://github.com/bazylhorsey/jorn) (1.0): a web framework that lets the same app run in the browser (like React), on a server (like Hotwire or Livewire) or as a static site (like Astro), chosen at deploy time instead of rewritten. Server mode needs no API layer and keeps private logic off the page. The portfolio runs on it.
 - [obsidian-mcp-server](https://github.com/bazylhorsey/obsidian-mcp-server): MCP server connecting Obsidian vaults to desktop AI tools.
 - [prompt-rust](https://github.com/bazylhorsey/prompt-rust): proposal for typed stdin prompts in the Rust standard library.
-- Open source contributions to [Roboflow Inference](https://github.com/roboflow/inference) (Python, two merged fixes to QR code detection: images with no code and rotated codes), [Lustre](https://github.com/lustre-labs/lustre) (Gleam) and [Frigate](https://github.com/blakeblackshear/frigate) (Python).
+- Open source contributions to [Roboflow Inference](https://github.com/roboflow/inference) (Python, QR code detection fixes: [#3486](https://github.com/roboflow/inference/pull/3486) for images with no code and rotated codes, [#3487](https://github.com/roboflow/inference/pull/3487) for small codes), [Lustre](https://github.com/lustre-labs/lustre) (Gleam) and [Frigate](https://github.com/blakeblackshear/frigate) (Python).
 
 ## Writing and talks
 
