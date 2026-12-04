@@ -174,11 +174,11 @@ work =
     , { name = "Roboflow Inference"
       , tags = [ "python" ]
       , blurb =
-            "Roboflow's open-source inference server. A merged fix to its QR "
-                ++ "code workflow block, which crashed the whole run on an image "
-                ++ "with no code and boxed rotated codes wrong, and an open v2 of "
-                ++ "the block that upscales the image first so small codes get "
-                ++ "found."
+            "Roboflow's open-source inference server. Two fixes to its QR code "
+                ++ "detection, merged: a photo with no code in it no longer crashes "
+                ++ "the whole workflow, and tilted codes get the right box. Plus an "
+                ++ "open v2 of the block that enlarges the image first, so small "
+                ++ "codes get found."
       , href = Just "https://github.com/roboflow/inference/pulls?q=is%3Apr+author%3Abazylhorsey"
       , category = Upstream
       }
