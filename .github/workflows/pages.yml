@@ -33,7 +33,7 @@ jobs:
           node-version: 22
 
       - name: Install Elm, elm-test and terser
-        run: npm install --no-save elm@0.19.1-6 elm-test@0.19.1-revision15 terser@5.31.6
+        run: npm install --no-save elm@0.19.3-0 elm-test@0.19.3-0 terser@5.31.6
 
       - name: Test
         run: npx elm-test
