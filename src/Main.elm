@@ -297,7 +297,19 @@ paper =
 
 podcasts : List Piece
 podcasts =
-    [ { kind = "bettertech / with colin mccarthy"
+    [ { kind = "signature spotlight / with mike whitmire"
+      , heading = "From AI demo to production"
+      , body =
+            "Sonatafy's spotlight series, hosted by their CRO. Why AI pilots "
+                ++ "stall before production, and the three groups that have to "
+                ++ "say yes: executives who need KPIs that mean something, the "
+                ++ "operators who use it every day, and the IT team behind a "
+                ++ "thousand-question security review. Plus keeping edge "
+                ++ "inference online when a forklift cuts the cable."
+      , href = "https://youtu.be/VzDqFiSkzuU"
+      , label = "watch on youtube"
+      }
+    , { kind = "bettertech / with colin mccarthy"
       , heading = "Are junior developers obsolete?"
       , body =
             "Where AI actually pays back, from admin work to writing code, and "
