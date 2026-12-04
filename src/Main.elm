@@ -143,13 +143,13 @@ work =
     [ { name = "Jorn"
       , tags = [ "elm", "1.0" ]
       , blurb =
-            "Write your UI once in Elm and decide at deploy time where each "
-                ++ "piece runs: in the browser, as a static site, or on a server "
-                ++ "that streams it to the page. Pure Elm virtual DOM, a diff that "
-                ++ "runs anywhere, a JSON wire protocol and a dependency-free "
-                ++ "browser patcher, with server rendering, hydration, custom "
-                ++ "elements and tests that need no browser. No kernel code, no "
-                ++ "fork. This page runs on it."
+            "Most web frameworks make you pick on day one where your app runs: "
+                ++ "in the visitor's browser like React, on your server like Hotwire "
+                ++ "or Livewire, or as a static site like Astro. Changing your mind "
+                ++ "later means a rewrite. With Jorn the same app can do any of the "
+                ++ "three, so that call waits until you deploy. Run it on a server "
+                ++ "and there's no API to build, and private logic like pricing "
+                ++ "never reaches the browser. This page runs on it."
       , href = Just "https://github.com/bazylhorsey/jorn"
       , category = Framework
       }
