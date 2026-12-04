@@ -49,7 +49,7 @@ Then:
 
 ```bash
 npm install --no-save elm elm-test terser
-node jorn/cli/jorn.mjs build --minify
+node jorn/cli/jorn.ts build --minify
 ```
 
 That is `jorn build`, from the same JORN commit as the Elm side. It runs
@@ -86,7 +86,7 @@ The submodule is pinned, so a new JORN release only lands when you move it:
 ```bash
 git -C jorn fetch origin
 git -C jorn checkout <tag or commit>
-npx elm-test && node jorn/cli/jorn.mjs build
+npx elm-test && node jorn/cli/jorn.ts build
 git add jorn && git commit -m "Bump Jorn"
 ```
 
@@ -106,7 +106,7 @@ check, by class, text and `aria-label`.
 ## Preview
 
 ```bash
-node jorn/cli/jorn.mjs dev
+node jorn/cli/jorn.ts dev
 ```
 
 Builds the site, serves `build/` on http://localhost:1234, and builds it

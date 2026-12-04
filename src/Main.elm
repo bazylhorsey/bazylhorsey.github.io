@@ -86,7 +86,7 @@ type alias Item =
     { name : String
     , tags : List String
     , blurb : String
-    , links : List String
+    , links : List ( String, String )
     , category : Category
     }
 
@@ -150,7 +150,7 @@ work =
                 ++ "three, so that call waits until you deploy. Run it on a server "
                 ++ "and there's no API to build, and private logic like pricing "
                 ++ "never reaches the browser. This page runs on it."
-      , links = [ "https://github.com/bazylhorsey/jorn" ]
+      , links = [ ( "source on github", "https://github.com/bazylhorsey/jorn" ) ]
       , category = Framework
       }
     , { name = "obsidian-mcp-server"
@@ -159,7 +159,7 @@ work =
             "An MCP server that connects local and remote Obsidian vaults to "
                 ++ "desktop AI tools: multi-vault switching, graph analysis, hybrid "
                 ++ "search and backlinks."
-      , links = [ "https://github.com/bazylhorsey/obsidian-mcp-server" ]
+      , links = [ ( "source on github", "https://github.com/bazylhorsey/obsidian-mcp-server" ) ]
       , category = Tool
       }
     , { name = "prompt-rust"
@@ -168,7 +168,7 @@ work =
             "A proposal to add typed stdin prompts to the Rust standard "
                 ++ "library (rust-lang/rust#117852, RFC 3196). What upstream "
                 ++ "actually feels like from the outside."
-      , links = [ "https://github.com/bazylhorsey/prompt-rust" ]
+      , links = [ ( "source on github", "https://github.com/bazylhorsey/prompt-rust" ) ]
       , category = Upstream
       }
     , { name = "Roboflow Inference"
@@ -179,8 +179,8 @@ work =
                 ++ "and tilted codes get the right box. Then a v2 of the QR block "
                 ++ "that enlarges the image first, so small codes get found."
       , links =
-            [ "https://github.com/roboflow/inference/pull/3486"
-            , "https://github.com/roboflow/inference/pull/3487"
+            [ ( "pr #3486, the two qr fixes", "https://github.com/roboflow/inference/pull/3486" )
+            , ( "pr #3487, qr v2", "https://github.com/roboflow/inference/pull/3487" )
             ]
       , category = Upstream
       }
@@ -191,7 +191,7 @@ work =
                 ++ "open PR that runs the test suite on every push to main, and a "
                 ++ "server component context fix that didn't land. Upkeep is hard. "
                 ++ "Apparently I do it anyway."
-      , links = [ "https://github.com/lustre-labs/lustre/pulls?q=is%3Apr+author%3Abazylhorsey" ]
+      , links = [ ( "my prs on lustre", "https://github.com/lustre-labs/lustre/pulls?q=is%3Apr+author%3Abazylhorsey" ) ]
       , category = Upstream
       }
     , { name = "Frigate"
@@ -201,7 +201,7 @@ work =
                 ++ "a fix for a shared-memory leak on skipped frames that wasn't "
                 ++ "merged. Same class of bug as the day job, in someone else's "
                 ++ "codebase."
-      , links = [ "https://github.com/blakeblackshear/frigate/pulls?q=is%3Apr+author%3Abazylhorsey" ]
+      , links = [ ( "my prs on frigate", "https://github.com/blakeblackshear/frigate/pulls?q=is%3Apr+author%3Abazylhorsey" ) ]
       , category = Upstream
       }
     , { name = "astonish"
@@ -211,7 +211,7 @@ work =
                 ++ "it writes the page, hosts it and hands back a URL. Demoed at "
                 ++ "1871's ChatGPT plugin hackathon in Chicago in May 2023, while "
                 ++ "plugins were still in developer preview."
-      , links = [ "https://github.com/bazylhorsey/astonish" ]
+      , links = [ ( "source on github", "https://github.com/bazylhorsey/astonish" ) ]
       , category = Experiment
       }
     ]
@@ -291,7 +291,7 @@ paper =
             ++ "exclusivity, and capacity. The notebook is public, which is "
             ++ "the point of publishing."
     , href = "https://doi.org/10.3389/frsus.2024.1416964"
-    , label = "doi:10.3389/frsus.2024.1416964"
+    , label = "read it in frontiers"
     }
 
 
@@ -307,7 +307,7 @@ podcasts =
                 ++ "over the next few years. Plus the bus test I run before "
                 ++ "handing AI more ownership."
       , href = "https://youtu.be/EaAD5_CzLFk"
-      , label = "youtu.be/EaAD5_CzLFk"
+      , label = "watch on youtube"
       }
     , { kind = "software leaders uncensored / with steve taplin"
       , heading = "Doesn't sugarcoat it"
@@ -317,7 +317,7 @@ podcasts =
                 ++ "most CTOs get wrong about leadership. The episode title is the "
                 ++ "whole review."
       , href = "https://youtu.be/mk7CKtatU8U"
-      , label = "youtu.be/mk7CKtatU8U"
+      , label = "watch on youtube"
       }
     , { kind = "deep learning leaders / with eric landau"
       , heading = "Building Arvist, and what AI actually needs in a warehouse"
@@ -328,7 +328,7 @@ podcasts =
                 ++ "than the shiny new thing, and where quality assurance in "
                 ++ "warehousing is heading."
       , href = "https://encord.com/deep-learning-leaders/"
-      , label = "deep learning leaders"
+      , label = "listen on encord"
       }
     ]
 
@@ -883,9 +883,9 @@ itemCard filter item =
           else
             Html.div [ Attr.class "card-links" ]
                 (List.map
-                    (\href ->
+                    (\( label, href ) ->
                         Html.a [ Attr.class "link", Attr.href href ]
-                            [ Element.text href ]
+                            [ Element.text label ]
                     )
                     item.links
                 )
