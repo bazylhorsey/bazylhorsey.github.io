@@ -1807,95 +1807,26 @@ html[data-theme="night"] .diagram .dg-shadow {
   padding-left: 1rem;
 }
 
-.tag,
-.chip {
+.tag {
   font: 600 0.66rem/1 var(--mono);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   padding: 0.34rem 0.5rem;
   border: var(--gap) solid var(--line);
   white-space: nowrap;
-}
-
-.tag {
   color: var(--muted);
 }
 
-.tag.chip-done,
-.tag.chip-next,
-.tag.chip-plan {
-  color: var(--accent-ink);
-  border-color: var(--accent);
+.card-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: auto;
 }
 
-.tag.chip-done {
-  background: var(--accent);
-}
-
-.tag.chip-next {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.tag.chip-plan {
-  color: var(--muted);
-  border-style: dashed;
-  background: transparent;
-}
-
-.roadmap {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.84rem;
-  border: var(--gap) solid var(--line);
-  background: var(--paper);
-}
-
-.roadmap td {
-  padding: 0.55rem 0.7rem;
-  border-bottom: var(--gap) solid var(--line);
-  vertical-align: middle;
-}
-
-.roadmap tr:last-child td {
-  border-bottom: 0;
-}
-
-.roadmap td:first-child {
-  width: 3.6rem;
-  font-family: var(--mono);
-  color: var(--muted);
-  text-align: center;
-}
-
-.roadmap td:nth-child(2) {
-  color: var(--ink-2);
-}
-
-.roadmap td:last-child {
-  width: 6.4rem;
-  text-align: right;
-}
-
-.roadmap .chip {
-  display: inline-block;
-}
-
-.chip-done {
-  background: var(--accent);
-  color: var(--accent-ink);
-  border-color: var(--accent);
-}
-
-.chip-next {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
-}
-
-.chip-plan {
-  color: var(--muted);
-  border-style: dashed;
+.card-links .link {
+  margin-top: 0;
 }
 
 .link {
