@@ -88,21 +88,7 @@ type alias Item =
     , blurb : String
     , href : Maybe String
     , category : Category
-    , stages : List Stage
     }
-
-
-type alias Stage =
-    { number : String
-    , description : String
-    , status : Status
-    }
-
-
-type Status
-    = Done
-    | Next
-    | Planned
 
 
 type alias Metric =
@@ -139,20 +125,6 @@ type alias Piece =
     }
 
 
-jornStages : List Stage
-jornStages =
-    [ { number = "v0.0", description = "Pure Elm vdom, diff, wire protocol, browser patcher", status = Done }
-    , { number = "v0.1", description = "Full HTML and SVG, keyed lists, effects, app runtime", status = Done }
-    , { number = "v0.2", description = "Server components over a websocket, with reconnects", status = Done }
-    , { number = "v0.2.1", description = "MathML, raw HTML, HTML strings, form submits", status = Done }
-    , { number = "v0.3", description = "The rest of the view layer: memoized subtrees, per-event preventDefault", status = Done }
-    , { number = "v0.4", description = "URL routing, static site builds, messaging a running app", status = Done }
-    , { number = "v0.5", description = "Static sites: hydration, minified builds, a live-reload dev server, tests without a browser", status = Done }
-    , { number = "v0.6", description = "Custom elements, server calls from update, the JavaScript in TypeScript", status = Next }
-    , { number = "v1.0", description = "The full feature set, on the Elm package registry", status = Planned }
-    ]
-
-
 metrics : List Metric
 metrics =
     [ { figure = "20", caption = "customer deployments, first commit to running on site" }
@@ -169,16 +141,17 @@ metrics =
 work : List Item
 work =
     [ { name = "Jorn"
-      , tags = [ "elm", "v0.5" ]
+      , tags = [ "elm", "1.0" ]
       , blurb =
             "Write your UI once in Elm and decide at deploy time where each "
-                ++ "piece runs: browser, server, or both. Pure Elm virtual DOM, a "
-                ++ "diff that runs anywhere, a JSON wire protocol and a "
-                ++ "dependency-free browser patcher. No kernel code, no fork. This "
-                ++ "page runs on it."
+                ++ "piece runs: in the browser, as a static site, or on a server "
+                ++ "that streams it to the page. Pure Elm virtual DOM, a diff that "
+                ++ "runs anywhere, a JSON wire protocol and a dependency-free "
+                ++ "browser patcher, with server rendering, hydration, custom "
+                ++ "elements and tests that need no browser. No kernel code, no "
+                ++ "fork. This page runs on it."
       , href = Just "https://github.com/bazylhorsey/jorn"
       , category = Framework
-      , stages = jornStages
       }
     , { name = "obsidian-mcp-server"
       , tags = [ "typescript", "22 stars" ]
@@ -188,7 +161,6 @@ work =
                 ++ "search and backlinks."
       , href = Just "https://github.com/bazylhorsey/obsidian-mcp-server"
       , category = Tool
-      , stages = []
       }
     , { name = "prompt-rust"
       , tags = [ "rust" ]
@@ -198,47 +170,47 @@ work =
                 ++ "actually feels like from the outside."
       , href = Just "https://github.com/bazylhorsey/prompt-rust"
       , category = Upstream
-      , stages = []
       }
-    , { name = "Aethos"
-      , tags = [ "rust" ]
+    , { name = "Roboflow Inference"
+      , tags = [ "python" ]
       , blurb =
-            "A Rust take on Phoenix LiveView, built to learn the "
-                ++ "browser-versus-server trade-off from the implementer's side. "
-                ++ "The only way to have an opinion about it."
-      , href = Nothing
-      , category = Tool
-      , stages = []
+            "Roboflow's open-source inference server. A merged fix to its QR "
+                ++ "code workflow block, which crashed the whole run on an image "
+                ++ "with no code and boxed rotated codes wrong, and an open v2 of "
+                ++ "the block that upscales the image first so small codes get "
+                ++ "found."
+      , href = Just "https://github.com/roboflow/inference/pulls?q=is%3Apr+author%3Abazylhorsey"
+      , category = Upstream
       }
     , { name = "Lustre"
       , tags = [ "gleam" ]
       , blurb =
-            "Hayleigh Thompson's Gleam web framework. Four open PRs, including "
-                ++ "a 337-line fix for server component context subscriptions and "
-                ++ "a CI workflow for main. Upkeep is hard. Apparently I do it "
-                ++ "anyway."
+            "Hayleigh Thompson's Gleam web framework. A merged docs fix, an "
+                ++ "open PR that runs the test suite on every push to main, and a "
+                ++ "server component context fix that didn't land. Upkeep is hard. "
+                ++ "Apparently I do it anyway."
       , href = Just "https://github.com/lustre-labs/lustre/pulls?q=is%3Apr+author%3Abazylhorsey"
       , category = Upstream
-      , stages = []
       }
     , { name = "Frigate"
       , tags = [ "python" ]
       , blurb =
-            "The open-source NVR. A merged fix to its auth cookie pattern and "
-                ++ "an open one for a shared-memory leak on skipped frames. Same "
-                ++ "class of bug as the day job, in someone else's codebase."
+            "The open-source NVR. A merged fix to its auth cookie pattern, and "
+                ++ "a fix for a shared-memory leak on skipped frames that wasn't "
+                ++ "merged. Same class of bug as the day job, in someone else's "
+                ++ "codebase."
       , href = Just "https://github.com/blakeblackshear/frigate/pulls?q=is%3Apr+author%3Abazylhorsey"
       , category = Upstream
-      , stages = []
       }
     , { name = "astonish"
       , tags = [ "python" ]
       , blurb =
-            "A ChatGPT 3.0-era Lovable, presented at the OpenAI Hackathon in "
-                ++ "Chicago, 2022. Kept because it is funny and it was early."
+            "An early Lovable, built as a ChatGPT plugin: describe an app and "
+                ++ "it writes the page, hosts it and hands back a URL. Demoed at "
+                ++ "1871's ChatGPT plugin hackathon in Chicago in May 2023, while "
+                ++ "plugins were still in developer preview."
       , href = Just "https://github.com/bazylhorsey/astonish"
       , category = Experiment
-      , stages = []
       }
     ]
 
@@ -903,11 +875,6 @@ itemCard filter item =
 
           else
             Html.p [] [ Element.text item.blurb ]
-        , if List.isEmpty item.stages then
-            Html.span [] []
-
-          else
-            stageTable item.stages
         , case item.href of
             Just href ->
                 Html.a [ Attr.class "link", Attr.href href ]
@@ -934,51 +901,6 @@ statusTag category =
 tag : String -> Element msg
 tag label =
     Html.span [ Attr.class "tag" ] [ Element.text label ]
-
-
-stageTable : List Stage -> Element msg
-stageTable stages =
-    Html.table [ Attr.class "roadmap" ]
-        [ Html.tbody [] (List.map stageRow stages) ]
-
-
-stageRow : Stage -> Element msg
-stageRow stage =
-    Html.tr []
-        [ Html.td [] [ Element.text stage.number ]
-        , Html.td [] [ Element.text stage.description ]
-        , Html.td []
-            [ Html.span
-                [ Attr.class ("chip chip-" ++ statusName stage.status) ]
-                [ Element.text (statusLabel stage.status) ]
-            ]
-        ]
-
-
-statusName : Status -> String
-statusName status =
-    case status of
-        Done ->
-            "done"
-
-        Next ->
-            "next"
-
-        Planned ->
-            "plan"
-
-
-statusLabel : Status -> String
-statusLabel status =
-    case status of
-        Done ->
-            "done"
-
-        Next ->
-            "next"
-
-        Planned ->
-            "planned"
 
 
 path : Element msg

@@ -21,10 +21,10 @@ Contact: bhorsey16@gmail.com
 
 ## Projects
 
-- [Jorn](https://github.com/bazylhorsey/jorn): Elm virtual DOM with a diff and a JSON patch protocol. Write UI once in Elm and decide at deploy time where it runs. The portfolio runs on it.
+- [Jorn](https://github.com/bazylhorsey/jorn) (1.0): Elm virtual DOM with a diff and a JSON patch protocol. Write UI once in Elm and decide at deploy time where it runs: browser, static site, or server. The portfolio runs on it.
 - [obsidian-mcp-server](https://github.com/bazylhorsey/obsidian-mcp-server): MCP server connecting Obsidian vaults to desktop AI tools.
 - [prompt-rust](https://github.com/bazylhorsey/prompt-rust): proposal for typed stdin prompts in the Rust standard library.
-- Open source contributions to [Lustre](https://github.com/lustre-labs/lustre) (Gleam) and [Frigate](https://github.com/blakeblackshear/frigate) (Python).
+- Open source contributions to [Roboflow Inference](https://github.com/roboflow/inference) (Python, a merged fix to the QR code detection block), [Lustre](https://github.com/lustre-labs/lustre) (Gleam) and [Frigate](https://github.com/blakeblackshear/frigate) (Python).
 
 ## Writing and talks
 
