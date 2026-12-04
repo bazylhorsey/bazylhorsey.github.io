@@ -41,7 +41,7 @@ jobs:
       # jorn build finds the elm and terser that npm just installed in
       # node_modules, and --minify shrinks every script it writes.
       - name: Build
-        run: node jorn/cli/jorn.mjs build --minify
+        run: node jorn/cli/jorn.ts build --minify
 
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
