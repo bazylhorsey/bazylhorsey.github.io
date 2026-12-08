@@ -759,6 +759,14 @@ html[data-theme="night"] .diagram .dg-shadow {
   letter-spacing: -0.005em;
 }
 
+.essay-dek {
+  margin: 0;
+  max-width: 36rem;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
 .essay-byline {
   margin: 0;
   display: flex;

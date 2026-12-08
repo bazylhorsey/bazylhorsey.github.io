@@ -113,7 +113,7 @@ pages =
         { title = Essay.title
         , path = Essay.slug
         , published = Essay.date
-        , updated = "2026-11-30"
+        , updated = "2026-12-08"
 
         -- Words from the essay itself.
         , description =

@@ -32,6 +32,13 @@ date =
     "2026-10-15"
 
 
+{-| The thesis up front, under the title, so a skimmer knows what "distracted" means here.
+-}
+dek : String
+dek =
+    "My attention always drifted to the customer who wasn't in the room. That turned out to be the job: standardize the plumbing, make yes cheap, productize on the third build, and hand customers the SDKs."
+
+
 dateLabel : String
 dateLabel =
     "2026.10"
@@ -48,15 +55,15 @@ sections : List ( String, List Block )
 sections =
     [ ( "I had more hair"
       , [ P "When I met Arvist, I had more hair. I don't really remember much of the years that followed; I was distracted."
-        , P "I joined as Arvist's first technical hire, a founding engineer, and became its CTO. I was a hired gun, full of youth and a little dangerous, yearning for something to point and shoot at. My last couple of startups hadn't made it, so this had to be the one I couldn't let die."
+        , P "I joined as Arvist's first technical hire, a founding engineer, and became its CTO. I was a hired gun, full of youth and a little dangerous, yearning for something to point and shoot at. I'd already been through a couple of startups, and this was the one I wasn't going to let die."
         , P "If you haven't heard of Arvist: it turns the cameras a warehouse already has into computer vision that watches the floor for inspections and safety, the moments nobody can watch all day. It installs in a day and works with the systems a site already runs."
-        , P "I've never been known as the type A guy, so I won't pretend to be one now. I'm type \"find a way.\" I wrestled in middle school, high school, and part of college, and most of what I know about running engineering came from the mat: stay low, keep moving, fight for position. But Nilay, Arvist's CEO, noticed two things about me. I had my head in the clouds, and I would find a path around any obstacle, pushing back only if a request wasn't profitable for the one customer asking *and* had no chance of ever serving anyone else."
+        , P "I've never been known as the type A guy, so I won't pretend to be one now. I'm type \"find a way.\" I wrestled in middle school, high school, and part of college, and most of what I know about running engineering came from the mat: stay low, keep moving, fight for position. But Arvist's CEO noticed two things about me. I had my head in the clouds, and I would find a path around any obstacle, pushing back only if a request wasn't profitable for the one customer asking *and* had no chance of ever serving anyone else."
         , P "That second habit turned out to be the job. It had a name somewhere; I just hadn't read it yet."
         ]
       )
     , ( "Every warehouse is different"
       , [ P "I came in talking a lot about multiples: build it once, sell it many times. That's the whole promise of SaaS."
-        , P "Nilay answered in four words: \"Every warehouse is different.\""
+        , P "Our CEO answered in four words: \"Every warehouse is different.\""
         , P "And I listened. Then I had an existential crisis, because how do you make a SaaS when every customer is different?"
         , P "There was no time to find the perfect answer because we had customers to deploy. So we deployed, and let the answer find us."
         ]
@@ -88,7 +95,7 @@ sections =
       )
     , ( "What I was actually listening to"
       , [ P "All those years I looked like I wasn't paying attention, this is what I heard."
-        , P "Nilay told me every warehouse is different, and where someone else might have heard a warning, I heard a product spec."
+        , P "Our CEO told me every warehouse is different, and where someone else might have heard a warning, I heard a product spec."
         , P "Customers told me their compliance requirements were unavoidable. A sensitive site doesn't bend its procurement for a startup, so we became the kind of company that gets through it."
         , P "Customers told me they needed KPIs, and a feed full of detections wasn't that. They wanted numbers they could carry into their own meetings and defend."
         , P "And customers told me, without ever saying it out loud, that uptime was ours. Over 90% of our incidents traced back to site power, network, or hardware, not our code, and it didn't matter. You can't ask a customer to share responsibility for their own building, and you can't write a runbook for one either, so we owned all of it, even the acts of God."
@@ -98,13 +105,13 @@ sections =
       )
     , ( "Carrying it"
       , [ P "At first, the job was comfortable. I was the first committer, I drew the architecture, and I taught our first team the basics: git team workflows, how to work in one repo together, how to use Docker. I was nurturing a team, and the problems still fit in my head."
-        , P "Then there was the other job, the one that felt like constant failure, just pointed forward. Reality punched me in the face, personally and often. Half the time I thought I was drowning. Turns out I was swimming. It looks exactly the same from inside the water."
+        , P "Then there was the other job, the one that was mostly failing forward. Reality punched me in the face, personally and often. Half the time I thought I was drowning. Turns out I was swimming. It looks exactly the same from inside the water."
         , P "Every customer was different, and the product lived in someone else's building, on someone else's power and network. That's about the hardest kind of company a small pre-seed startup can be, and it's also the moat, because something this hard to make is just as hard to copy, and we were making it, successfully. My developers didn't need that distraction, so I carried it."
         , P "They still did the work. What I kept off them was the weight, and some weeks the only thing holding it up was my belief in my own strength and tenacity."
         , P "You don't get to be the leader and also be tired of it. Some mornings I had to go find something in myself to keep it breathing, because nobody else was coming to do that part. And I loved it. I was passionate the whole way through, even on the drowning days."
-        , P "I didn't really know what I was doing, and I'm saying that on purpose. The people who say they did either weren't in the room or are lying."
-        , P "Then came compliance. Customers required it, Nilay needed it, and they were right: you don't get through a high-sensitivity customer's procurement on charm. So I took it on, and became the security lead of a company that had never had one."
-        , P "What I didn't have was the bravery to really tell him how much stronger I'd need to become to carry it. It was compliance, and also nurturing a team, and also writing code and reviewing it, and also strategy and product. Any one of those is a job, and I was doing all of them and trying not to let anyone see the seams."
+        , P "Nobody had a map for this, and I'm saying that on purpose. The people who say they did either weren't in the room or are lying."
+        , P "Then came compliance. Customers required it, the company needed it, and they were right: you don't get through a high-sensitivity customer's procurement on charm. So I took it on, and became the security lead of a company that had never had one."
+        , P "What I didn't have was the bravery to really tell anyone how much stronger I'd need to become to carry it. It was compliance, and also nurturing a team, and also writing code and reviewing it, and also strategy and product. Any one of those is a job, and I was doing all of them and trying not to let anyone see the seams."
         , P "It was an era where I couldn't afford to be distracted, and in hindsight it was when I was actually most distant. That's the difference I didn't understand at the time. Distracted, my mind went to the floor, the customer, the team. Distant, it went nowhere. It just held on."
         , P "I'll own the misses from that era, and I won't apologize for the swings. This is where I was."
         ]
@@ -151,7 +158,7 @@ sections =
         , P "So the definition I'd offer, from a company that isn't one of the big players yet, is this. A forward deployed engineer isn't defined by where they sit. They're defined by where their attention goes when nobody is directing it."
         , P "Mine went to the customer. It always did. I think the team I'm leaving behind does the same, and that's the thing I'm proudest of."
         , P "You raise something so it can stand without you, and nobody warns you how it feels when it works. It's a strange kind of proud."
-        , P "Nilay told me every warehouse is different. He was right. So am I, now."
+        , P "Our CEO told me every warehouse is different. He was right. So am I, now."
         , P "To the team: thanks for following the guy with the bag of sand."
         , P "This is the story of the distracted forward deployed officer. I was distracted. Turns out I was also listening."
         ]
@@ -167,6 +174,7 @@ view =
             [ Html.p [ Attr.class "eyebrow" ]
                 [ Element.text ("essay / " ++ dateLabel) ]
             , Html.h1 [ Attr.class "essay-title" ] [ Element.text title ]
+            , Html.p [ Attr.class "essay-dek" ] [ Element.text dek ]
             , Html.p [ Attr.class "essay-byline" ]
                 [ Html.b [] [ Element.text "Bazyl Horsey" ]
                 , Html.span [] [ Element.text "Chicago, IL" ]
