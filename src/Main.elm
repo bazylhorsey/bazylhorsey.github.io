@@ -234,6 +234,16 @@ work =
       , links = [ ( "my prs on frigate", "https://github.com/blakeblackshear/frigate/pulls?q=is%3Apr+author%3Abazylhorsey" ) ]
       , category = Upstream
       }
+    , { name = "FastAPI + SQLModel template"
+      , tags = [ "python" ]
+      , blurb =
+            "An async FastAPI, SQLModel and Alembic project template with 1.2k "
+                ++ "stars. Two merged PRs in 2022: ordering by any field in the "
+                ++ "base CRUD, and a 409 for a duplicate key on create instead of "
+                ++ "throwing a 500."
+      , links = [ ( "my prs on the template", "https://github.com/vargasjona/fastapi-alembic-sqlmodel-async/pulls?q=is%3Apr+author%3Abazylhorsey" ) ]
+      , category = Upstream
+      }
     , { name = "astonish"
       , tags = [ "python" ]
       , blurb =
