@@ -177,10 +177,15 @@ work =
     , { name = "prompt-rust"
       , tags = [ "rust" ]
       , blurb =
-            "A proposal to add typed stdin prompts to the Rust standard "
-                ++ "library (rust-lang/rust#117852, RFC 3196). What upstream "
-                ++ "actually feels like from the outside."
-      , links = [ ( "source on github", "https://github.com/bazylhorsey/prompt-rust" ) ]
+            "Python's input() for Rust, on crates.io: print a prompt, read a "
+                ++ "line, parse it into any type. It started as my feature request "
+                ++ "in 2023 (rust-lang/rust#117852) and is now my API change "
+                ++ "proposal to put it in the standard library, nominated for the "
+                ++ "libs team to discuss."
+      , links =
+            [ ( "source on github", "https://github.com/bazylhorsey/prompt-rust" )
+            , ( "the acp, libs-team #970", "https://github.com/rust-lang/libs-team/issues/970" )
+            ]
       , category = Upstream
       }
     , { name = "Roboflow Inference"
