@@ -196,6 +196,19 @@ work =
             ]
       , category = Upstream
       }
+    , { name = "iroh"
+      , tags = [ "rust", "odin" ]
+      , blurb =
+            "n0's peer-to-peer library: dial a machine by its public key and "
+                ++ "get a direct, encrypted connection. Moved its C binding up to "
+                ++ "iroh 1.6.0 so it picks up the security fixes from 1.1.0, then "
+                ++ "built an Odin SDK on top of that binding."
+      , links =
+            [ ( "pr #90 on iroh-c-ffi", "https://github.com/n0-computer/iroh-c-ffi/pull/90" )
+            , ( "iroh-odin on github", "https://github.com/bazylhorsey/iroh-odin" )
+            ]
+      , category = Upstream
+      }
     , { name = "Lustre"
       , tags = [ "gleam" ]
       , blurb =
@@ -221,7 +234,7 @@ work =
       , blurb =
             "An early Lovable, built as a ChatGPT plugin: describe an app and "
                 ++ "it writes the page, hosts it and hands back a URL. Demoed at "
-                ++ "1871's ChatGPT plugin hackathon in Chicago in May 2023, while "
+                ++ "the 1871 OpenAI hackathon in Chicago in May 2023, while "
                 ++ "plugins were still in developer preview."
       , links = [ ( "source on github", "https://github.com/bazylhorsey/astonish" ) ]
       , category = Experiment

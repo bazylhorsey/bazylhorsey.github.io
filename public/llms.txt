@@ -25,7 +25,7 @@ Contact: bhorsey16@gmail.com
 - [memkv](https://github.com/bazylhorsey/memkv) (0.2, C): a PostgreSQL extension that keeps a cache, counters, sorted-set leaderboards and rate limits in shared memory, used from SQL. Writes can commit with the surrounding transaction, so a cache entry changes with its row or not at all after a rollback. Runs on PostgreSQL 17, 18 and 19 without a restart.
 - [mcp-server-obsidian](https://github.com/bazylhorsey/mcp-server-obsidian) (on npm): MCP server connecting Obsidian vaults to desktop AI tools.
 - [prompt-rust](https://github.com/bazylhorsey/prompt-rust): proposal for typed stdin prompts in the Rust standard library.
-- Open source contributions to [Roboflow Inference](https://github.com/roboflow/inference) (Python, QR code detection fixes: [#3486](https://github.com/roboflow/inference/pull/3486) for images with no code and rotated codes, [#3487](https://github.com/roboflow/inference/pull/3487) for small codes), [Lustre](https://github.com/lustre-labs/lustre) (Gleam) and [Frigate](https://github.com/blakeblackshear/frigate) (Python).
+- Open source contributions to [Roboflow Inference](https://github.com/roboflow/inference) (Python, QR code detection fixes: [#3486](https://github.com/roboflow/inference/pull/3486) for images with no code and rotated codes, [#3487](https://github.com/roboflow/inference/pull/3487) for small codes), [Lustre](https://github.com/lustre-labs/lustre) (Gleam), [iroh-c-ffi](https://github.com/n0-computer/iroh-c-ffi/pull/90) (Rust, bumped the C binding to iroh 1.6.0 for the 1.1.0 security fixes; he also wrote [iroh-odin](https://github.com/bazylhorsey/iroh-odin), an Odin SDK on top of it) and [Frigate](https://github.com/blakeblackshear/frigate) (Python).
 
 ## Writing and talks
 
