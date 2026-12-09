@@ -174,6 +174,16 @@ work =
       , links = [ ( "source on github", "https://github.com/bazylhorsey/mcp-server-obsidian" ) ]
       , category = Tool
       }
+    , { name = "linear-to-github"
+      , tags = [ "typescript" ]
+      , blurb =
+            "Moves a whole Linear workspace to GitHub Issues: comments, labels, "
+                ++ "milestones, sub-issues, blocking relations and files. It plans "
+                ++ "first like Terraform, and you can stop it anywhere and run it "
+                ++ "again without duplicates."
+      , links = [ ( "source on github", "https://github.com/bazylhorsey/linear-to-github" ) ]
+      , category = Tool
+      }
     , { name = "prompt-rust"
       , tags = [ "rust" ]
       , blurb =
@@ -188,16 +198,20 @@ work =
             ]
       , category = Upstream
       }
-    , { name = "Roboflow Inference"
+    , { name = "Roboflow"
       , tags = [ "python" ]
       , blurb =
             "Roboflow's open-source inference server. Two QR code fixes: a "
                 ++ "photo with no code in it no longer crashes the whole workflow, "
                 ++ "and tilted codes get the right box. Then a v2 of the QR block "
-                ++ "that enlarges the image first, so small codes get found."
+                ++ "that enlarges the image first, so small codes get found. In "
+                ++ "their Python SDK, long workflow definitions like ones with "
+                ++ "custom Python blocks can be created again, instead of failing "
+                ++ "on a URL that got too long."
       , links =
             [ ( "pr #3486, the two qr fixes", "https://github.com/roboflow/inference/pull/3486" )
             , ( "pr #3487, qr v2", "https://github.com/roboflow/inference/pull/3487" )
+            , ( "pr #605, the sdk fix", "https://github.com/roboflow/roboflow-python/pull/605" )
             ]
       , category = Upstream
       }
@@ -217,9 +231,11 @@ work =
     , { name = "Lustre"
       , tags = [ "gleam" ]
       , blurb =
-            "Hayleigh Thompson's Gleam web framework. A merged docs fix, an "
-                ++ "open PR that runs the test suite on every push to main, and a "
-                ++ "server component context fix that didn't land. Upkeep is hard. "
+            "Hayleigh Thompson's Gleam web framework. Two merged docs fixes, "
+                ++ "and PRs that run the test suite on every push to main, make "
+                ++ "the boolean attribute helper public, and check the Lustre "
+                ++ "version when a server component mounts. Plus a server "
+                ++ "component context fix that didn't land. Upkeep is hard. "
                 ++ "Apparently I do it anyway."
       , links = [ ( "my prs on lustre", "https://github.com/lustre-labs/lustre/pulls?q=is%3Apr+author%3Abazylhorsey" ) ]
       , category = Upstream
