@@ -298,8 +298,8 @@ roles =
       , org = "Koloni"
       , title = "Software Manager → Application Manager → CTO"
       , body =
-            [ "Smart-locker and mobility IoT, now Accessa, backed by Jason "
-                ++ "Calacanis with a $1M pre-seed. Part-time through college, CTO "
+            [ "Smart-locker and mobility IoT, now Accessa, with a $1.3M seed led "
+                ++ "by Jason Calacanis's Launch Fund. Part-time through college, CTO "
                 ++ "from 2021, leading a team of five. Built the BLE SDKs and mobile "
                 ++ "integrations behind the 2020 Smart Locker launch, which became "
                 ++ "the core business."
