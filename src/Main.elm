@@ -153,13 +153,25 @@ work =
       , links = [ ( "source on github", "https://github.com/bazylhorsey/jorn" ) ]
       , category = Framework
       }
-    , { name = "obsidian-mcp-server"
+    , { name = "memkv"
+      , tags = [ "c", "postgres" ]
+      , blurb =
+            "A cache, counters, leaderboards and rate limits that live inside "
+                ++ "Postgres, in shared memory, called from SQL. A cache sitting "
+                ++ "next to your database can't commit with it, so a rollback "
+                ++ "leaves behind a value that was never true. With memkv the "
+                ++ "cache entry changes in the same transaction as the row, or "
+                ++ "not at all. Runs on Postgres 17, 18 and 19 with no restart."
+      , links = [ ( "source on github", "https://github.com/bazylhorsey/memkv" ) ]
+      , category = Tool
+      }
+    , { name = "mcp-server-obsidian"
       , tags = [ "typescript", "22 stars" ]
       , blurb =
             "An MCP server that connects local and remote Obsidian vaults to "
                 ++ "desktop AI tools: multi-vault switching, graph analysis, hybrid "
                 ++ "search and backlinks."
-      , links = [ ( "source on github", "https://github.com/bazylhorsey/obsidian-mcp-server" ) ]
+      , links = [ ( "source on github", "https://github.com/bazylhorsey/mcp-server-obsidian" ) ]
       , category = Tool
       }
     , { name = "prompt-rust"
