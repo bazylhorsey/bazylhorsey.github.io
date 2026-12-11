@@ -201,8 +201,10 @@ home =
 
 
 {-| The share card with my name on it, for every page that isn't a piece of
-writing. It moved from `/og.png` when it was redrawn in the site's display
-face, so nothing shows a cached copy of the old one.
+writing. It got a new address when it was redrawn in the site's display face,
+so a preview fetches the new card where it would have shown a cached copy of
+the old one. The old card stays at `/og.png`, where nothing here points any
+more, so an old link to the image itself still resolves.
 -}
 nameCard : String
 nameCard =

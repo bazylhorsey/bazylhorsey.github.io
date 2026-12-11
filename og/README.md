@@ -42,6 +42,10 @@ the last part of its path.
 The home card's two lines of text are in `card.html` itself. Change them
 there when the hero changes.
 
+`public/og.png` is the home card from before these. No page points at it. It
+stays so that an old message or post holding that address still gets an
+image. Delete it once that stops mattering.
+
 The sans and the mono are whatever the machine has (`system-ui`,
 `ui-monospace`), as on the site. The five here were drawn with Inter and
 JetBrains Mono.
