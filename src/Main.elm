@@ -282,10 +282,14 @@ roles =
       , body =
             [ "Techstars '22, then a $4M seed led by Rackhouse. Took the "
                 ++ "platform from first commit to about twenty customer "
-                ++ "deployments across five product lines, then built the "
+                ++ "deployments across five product lines, then led the "
                 ++ "plug-and-play inspection product behind the pivot: installs "
                 ++ "in a day, works with the cameras and systems a site already "
                 ++ "has."
+            , "Designed and built the first claims agent (Claude over MCP), "
+                ++ "which grew into Claims Management, its own product line. "
+                ++ "Hand-built core pieces that shipped: the encrypted edge OS "
+                ++ "installer, direct WMS/ERP integrations and the alerting service."
             , "Grew engineering from solo to nine across time zones. As CISO, "
                 ++ "built the ISMS from nothing to ISO 27001:2022 and SOC 2 Type I "
                 ++ "readiness. Sole technical lead on a $1M+ DoD-funded MxD "
@@ -306,19 +310,23 @@ roles =
             , "Led the hardware too: our own System on Module with BLE and LTE "
                 ++ "for the lockers, and the APIs that wrapped it. The software "
                 ++ "was the easy half."
+            , "Also built a client's e-bike rental platform end to end: The Hub "
+                ++ "NYC's iOS and Android app and its Stripe billing."
             ]
       , figures = []
       }
     , { span = "2020→2021"
       , place = "Storm Lake, IA"
       , org = "Levity"
-      , title = "Co-founder & CEO"
+      , title = "CEO"
       , body =
-            [ "First startup out of Buena Vista's Foundry incubator. Wound it "
-                ++ "down in 2021 and brought two of its engineers to Koloni, which "
-                ++ "I count as the best outcome any of my companies had. Earlier: "
-                ++ "the app for Match-Learn-Launch, a $175,000 Google.org Impact "
-                ++ "Challenge winner."
+            [ "First startup out of Buena Vista's Foundry incubator: a team of "
+                ++ "six plus contractors building client apps, including a "
+                ++ "neuroscience startup's customer frontend and the app for "
+                ++ "Match-Learn-Launch, a $175,000 Google.org Impact Challenge "
+                ++ "winner. Wound it down in 2021 and brought two of its engineers "
+                ++ "to Koloni, which I count as the best outcome any of my "
+                ++ "companies had."
             ]
       , figures = []
       }
