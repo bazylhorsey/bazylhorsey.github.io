@@ -163,8 +163,8 @@ metrics =
     ]
 
 
-{-| What shipped at Arvist, as three cases. Every claim here is in the
-resume too, so the two never disagree.
+{-| What shipped at Arvist, as three cases. Every claim here is also in the
+resume or in `claim` further down, so the three never disagree.
 -}
 cases : List Case
 cases =
@@ -785,7 +785,7 @@ drawing number kind =
             caseFigure number
                 "EVIDENCE TO CLAIM"
                 ("Inspection evidence goes to the claims agent, Claude over "
-                    ++ "MCP, which files the claim with the carrier and runs "
+                    ++ "MCP, which turns it into a carrier claim and runs "
                     ++ "disputes on SLA timers."
                 )
                 (figNode Solid 22 "INSPECTION EVIDENCE" [ plain "from inspections" ]
