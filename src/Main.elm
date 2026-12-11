@@ -129,9 +129,9 @@ metrics : List Metric
 metrics =
     [ { figure = "20", caption = "customer deployments, first commit to running on site" }
     , { figure = "9", caption = "engineers on the team, grown from solo" }
+    , { figure = "3×", caption = "team throughput, to about 300 merged PRs a quarter" }
     , { figure = "131", caption = "versioned releases in a single quarter" }
     , { figure = "10.9→3", caption = "days, median time to close a bug" }
-    , { figure = "90%+", caption = "of customer incidents traced to site power, network or hardware, not our code" }
     , { figure = "3 min", caption = "median first response to a customer" }
     , { figure = "400→26", caption = "ms per inference after a model swap" }
     , { figure = "6×", caption = "less GPT spend on one feature, same output" }
@@ -286,14 +286,15 @@ roles =
                 ++ "plug-and-play inspection product behind the pivot: installs "
                 ++ "in a day, works with the cameras and systems a site already "
                 ++ "has."
-            , "Designed and built the first claims agent (Claude over MCP), "
-                ++ "which grew into Claims Management, its own product line. "
-                ++ "Hand-built core pieces that shipped: the encrypted edge OS "
-                ++ "installer, direct WMS/ERP integrations and the alerting service."
-            , "Grew engineering from solo to nine across time zones. As CISO, "
+            , "Grew engineering from solo to nine across time zones and tripled "
+                ++ "its throughput, to about 300 merged PRs a quarter. As CISO, "
                 ++ "built the ISMS from nothing to ISO 27001:2022 and SOC 2 Type I "
-                ++ "readiness. Sole technical lead on a $1M+ DoD-funded MxD "
-                ++ "safety AI project."
+                ++ "readiness."
+            , "Designed and built the first claims agent (Claude over MCP), "
+                ++ "which grew into Claims Management, its own product line. Still "
+                ++ "hand-built core pieces that shipped: the encrypted edge OS "
+                ++ "installer, direct WMS/ERP integrations and the alerting service. "
+                ++ "Sole technical lead on a $1M+ DoD-funded MxD safety AI project."
             ]
       , figures = metrics
       }
@@ -555,6 +556,12 @@ heroCopy =
             [ Element.text "What I've shipped" ]
         , Html.a
             [ Attr.class "btn"
+            , Attr.href "/Bazyl_Horsey_Resume.pdf"
+            , Attr.attribute "download" ""
+            ]
+            [ Element.text "Resume (PDF)" ]
+        , Html.a
+            [ Attr.class "btn"
             , Attr.href "mailto:bhorsey16@gmail.com"
             ]
             [ Element.text "bhorsey16@gmail.com" ]
@@ -751,8 +758,9 @@ claim =
                         ++ "most of the job."
                   )
                 , ( "Grow the people, then get out of the way."
-                  , "As the team went from solo to nine across time zones, my "
-                        ++ "week went from 80% code to 20%. The job became getting "
+                  , "As the team went from solo to nine across time zones, its "
+                        ++ "throughput tripled and my week went from 80% code to 20%. "
+                        ++ "The job became getting "
                         ++ "other people to their best work, and owning my mistakes "
                         ++ "out loud so they could own theirs."
                   )
@@ -1154,6 +1162,7 @@ contact =
             ]
         , Html.ul [ Attr.class "links" ]
             [ contactLine "email" "bhorsey16@gmail.com" "mailto:bhorsey16@gmail.com"
+            , contactLine "resume" "Bazyl_Horsey_Resume.pdf" "/Bazyl_Horsey_Resume.pdf"
             , contactLine "github" "github.com/bazylhorsey" "https://github.com/bazylhorsey"
             , contactLine "linkedin" "in/bazyl-horsey" "https://www.linkedin.com/in/bazyl-horsey-075506139"
             , contactLine "orcid" "0009-0000-4566-0406" "https://orcid.org/0009-0000-4566-0406"
