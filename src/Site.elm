@@ -79,7 +79,9 @@ main =
 {-| One page: which program it holds, and what its head tells search
 engines and link previews. `updated` is the last time its content changed,
 for the sitemap. A page that isn't `listed` stays out of the sitemap and
-asks not to be indexed, which is the not-found page.
+asks not to be indexed, which is the not-found page. `image` is the page's
+share card, from `og/card.html`: the name card for the home page, and a card
+with its own title for each piece of writing.
 -}
 type alias Page =
     { app : App
@@ -87,6 +89,7 @@ type alias Page =
     , title : String
     , description : String
     , preview : String
+    , image : String
     , imageAlt : String
     , kind : String
     , schema : String -> List Value
@@ -186,6 +189,7 @@ home =
     , preview =
         "Hands-on, two-time VC-backed CTO. I build production AI from zero and "
             ++ "deploy it on customer sites that don't cooperate. Chicago, IL."
+    , image = nameCard
     , imageAlt =
         "Bazyl Horsey. Hands-on, two-time VC-backed CTO. Production AI on "
             ++ "customer sites that don't cooperate."
@@ -196,8 +200,17 @@ home =
     }
 
 
+{-| The share card with my name on it, for every page that isn't a piece of
+writing. It moved from `/og.png` when it was redrawn in the site's display
+face, so nothing shows a cached copy of the old one.
+-}
+nameCard : String
+nameCard =
+    "/og/home.png"
+
+
 {-| A piece of writing gets its own title in front of my name, its words as
-the description, and one Article block in JSON-LD.
+the description, its own share card, and one Article block in JSON-LD.
 -}
 article :
     App
@@ -207,12 +220,24 @@ article program piece =
     let
         full =
             piece.title ++ " | Bazyl Horsey"
+
+        -- "/writing/escapes-multiply/" has its card at
+        -- "/og/escapes-multiply.png".
+        card =
+            "/og/"
+                ++ (piece.path
+                        |> String.split "/"
+                        |> List.filter (\part -> part /= "" && part /= "writing")
+                        |> String.join "-"
+                   )
+                ++ ".png"
     in
     { app = program
     , path = piece.path
     , title = full
     , description = piece.description
     , preview = piece.description
+    , image = card
     , imageAlt = full
     , kind = "article"
     , schema =
@@ -225,7 +250,7 @@ article program piece =
                 , ( "datePublished", Encode.string piece.published )
                 , ( "url", Encode.string address )
                 , ( "mainEntityOfPage", Encode.string address )
-                , ( "image", Encode.string (site ++ "/og.png") )
+                , ( "image", Encode.string (site ++ card) )
                 , ( "author", author )
                 ]
             ]
@@ -252,6 +277,7 @@ plain program piece =
     , title = full
     , description = piece.description
     , preview = piece.description
+    , image = nameCard
     , imageAlt = full
     , kind = "website"
     , schema = \_ -> []
@@ -373,7 +399,7 @@ head page address =
     , og "og:description" page.preview
     , og "og:url" address
     , Html.link [ Attr.rel "canonical", Attr.href address ]
-    , og "og:image" (site ++ "/og.png")
+    , og "og:image" (site ++ page.image)
     , og "og:image:width" "1200"
     , og "og:image:height" "630"
     , og "og:image:alt" page.imageAlt
