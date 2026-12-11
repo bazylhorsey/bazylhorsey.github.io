@@ -981,19 +981,23 @@ chartW =
     640
 
 
+{-| The margins leave room for the labels at the size they are set on a
+phone, where the whole chart is shown at about half scale and its type is
+set twice as large to stay readable.
+-}
 chartH : Float
 chartH =
-    320
+    352
 
 
 left : Float
 left =
-    52
+    66
 
 
 right : Float
 right =
-    16
+    24
 
 
 top_ : Float
@@ -1003,7 +1007,7 @@ top_ =
 
 bottom : Float
 bottom =
-    40
+    72
 
 
 dMin : Float
@@ -1114,7 +1118,7 @@ ceiling model =
 
         xTicks =
             List.map
-                (\d -> svgText "ch-tick" (xOf d) (chartH - bottom + 18) "middle" (pctTrim d))
+                (\d -> svgText "ch-tick" (xOf d) (chartH - bottom + 30) "middle" (pctTrim d))
                 [ 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5 ]
 
         hits =
@@ -1151,7 +1155,7 @@ ceiling model =
             ([ band ]
                 ++ yTicks
                 ++ xTicks
-                ++ [ svgText "ch-axis" ((left + chartW - right) / 2) (chartH - 4) "middle" "upstream defect rate d₀ (log scale)"
+                ++ [ svgText "ch-axis" ((left + chartW - right) / 2) (chartH - 10) "middle" "upstream defect rate d₀ (log scale)"
                    , Svg.line
                         [ Attr.class "ch-focus"
                         , Attr.attribute "x1" (n (xOf focus))
