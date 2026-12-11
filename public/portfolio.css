@@ -880,6 +880,29 @@ html[data-theme="night"] .diagram .dg-shadow {
   gap: 0.8rem;
 }
 
+/* The same buttons under a heading, on the not-found page: no rule, no gap. */
+.essay-end--top {
+  margin: 0.4rem 0 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* writing index and not-found page ---------------------------------
+   The essay's column, holding lists of pieces instead of prose. */
+
+.essay-index {
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+.essay-index .group-label {
+  margin-top: 2.6rem;
+}
+
+.essay-index section:first-child .group-label {
+  margin-top: 0;
+}
+
 /* case study page --------------------------------------------------
    Same column as the essay. Figures are the interactive parts: sliders feed
    one Elm model, and every figure reads from it. */
@@ -2059,6 +2082,11 @@ html[data-theme="night"] .diagram .dg-shadow {
 
 .post:hover .post-go {
   transform: translateX(4px);
+}
+
+/* The way out of the section: every piece, on one page. */
+.writes-all {
+  margin: 1.6rem 0 0;
 }
 
 /* band -------------------------------------------------------------- */

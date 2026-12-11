@@ -622,6 +622,7 @@ view model =
             )
         , Html.footer [ Attr.class "essay-end" ]
             [ Html.a [ Attr.class "btn", Attr.href "/" ] [ Element.text "Back to the portfolio" ]
+            , Html.a [ Attr.class "btn", Attr.href "/writing/" ] [ Element.text "More writing" ]
             , Html.a [ Attr.class "btn", Attr.href "mailto:bhorsey16@gmail.com" ]
                 [ Element.text "bhorsey16@gmail.com" ]
             ]

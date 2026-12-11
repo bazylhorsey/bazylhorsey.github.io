@@ -12,10 +12,13 @@ import Jorn.Effect as Effect
 import Jorn.Element as Element
 import Json.Encode as Encode exposing (Value)
 import Main
+import NotFound
 import Shell
 import StudyPage
 import Test exposing (Test, describe, test)
 import WheelPage
+import Writing
+import WritingIndex
 import ZonePage
 
 
@@ -137,6 +140,8 @@ suite =
                 , everyPage "case study" StudyPage.page
                 , everyPage "phantom zone" ZonePage.page
                 , everyPage "wheel" WheelPage.page
+                , everyPage "writing index" WritingIndex.page
+                , everyPage "not found" NotFound.page
                 ]
             )
         , test "a piece of writing links back to the home page's sections" <|
@@ -145,7 +150,38 @@ suite =
                     |> Simulate.view
                     |> Query.has (Query.tag "a" |> Query.and (Query.attribute "href" "/#work"))
                     |> Expect.equal True
+        , test "a piece of writing links to the index of all of them" <|
+            \_ ->
+                [ linksTo "/writing/" EssayPage.page
+                , linksTo "/writing/" StudyPage.page
+                , linksTo "/writing/" ZonePage.page
+                , linksTo "/writing/" WheelPage.page
+                ]
+                    |> Expect.equal [ True, True, True, True ]
+        , test "the writing index links to every piece" <|
+            \_ ->
+                (Writing.deepDives ++ Writing.essays ++ Writing.elsewhere)
+                    |> List.map (\post -> linksTo post.href WritingIndex.page)
+                    |> List.all identity
+                    |> Expect.equal True
+        , test "the not-found page links home and to the writing" <|
+            \_ ->
+                ( linksTo "/" NotFound.page, linksTo "/writing/" NotFound.page )
+                    |> Expect.equal ( True, True )
+        , test "the home page links to the writing index" <|
+            \_ ->
+                linksTo "/writing/" Main.page
+                    |> Expect.equal True
         ]
+
+
+{-| Whether a page, as it starts, has a link to this address.
+-}
+linksTo : String -> Shell.Page page msg -> Bool
+linksTo href page =
+    start paper page
+        |> Simulate.view
+        |> Query.has (Query.tag "a" |> Query.and (Query.attribute "href" href))
 
 
 {-| What the shell gives every page: the theme it starts in, and the button

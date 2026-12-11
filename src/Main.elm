@@ -19,8 +19,6 @@ flags the page later starts this program with.
 
 -}
 
-import CaseStudy
-import Essay
 import Jorn
 import Jorn.Attribute as Attr
 import Jorn.Effect as Effect exposing (Effect)
@@ -29,9 +27,8 @@ import Jorn.Element.Html as Html
 import Jorn.Element.Svg as Svg
 import Jorn.Event as Events
 import Json.Encode as Encode exposing (Value)
-import PhantomZone
 import Shell
-import Wheel
+import Writing
 
 
 
@@ -104,15 +101,6 @@ type alias Role =
     , title : String
     , body : List String
     , figures : List Metric
-    }
-
-
-type alias Post =
-    { date : String
-    , outlet : String
-    , title : String
-    , gist : String
-    , href : String
     }
 
 
@@ -406,78 +394,8 @@ podcasts =
                 ++ "onto a dock, why the old boring methods still win more often "
                 ++ "than the shiny new thing, and where quality assurance in "
                 ++ "warehousing is heading."
-      , href = "https://encord.com/deep-learning-leaders/"
-      , label = "listen on encord"
-      }
-    ]
-
-
-{-| Blog posts under my own byline, newest first.
--}
-posts : List Post
-posts =
-    [ { date = Wheel.dateLabel
-      , outlet = "essay"
-      , title = Wheel.title
-      , gist =
-            "Nearly every wheel we built took a burden off somebody. This "
-                ++ "one takes something we wanted to carry."
-      , href = Wheel.slug
-      }
-    , { date = PhantomZone.dateLabel
-      , outlet = "deep dive"
-      , title = PhantomZone.title
-      , gist =
-            "How to boot an air-gapped GPU node so nothing touches memory until "
-                ++ "the machine proves what it is. No match, no key."
-      , href = PhantomZone.slug
-      }
-    , { date = Essay.dateLabel
-      , outlet = "essay"
-      , title = Essay.title
-      , gist =
-            "Distracted is what listening looks like when the person you're "
-                ++ "listening to isn't in the room."
-      , href = Essay.slug
-      }
-    , { date = CaseStudy.dateLabel
-      , outlet = "analysis"
-      , title = CaseStudy.title
-      , gist =
-            "How to analyze the ROI of computer vision next to human inspectors. "
-                ++ "Escapes multiply, people get worse as defects get rarer, and the "
-                ++ "model is yours to push on."
-      , href = CaseStudy.slug
-      }
-    , { date = "2026.08"
-      , outlet = "arvist blog"
-      , title = "Why vertical monopoly doesn't work for warehouse software anymore"
-      , gist =
-            "Building software got cheap, so small niches pay now. The moat moves "
-                ++ "from owning the platform to adapting fastest to each operation."
-      , href = "https://arvist.ai/vertical-monopoly/"
-      }
-    , { date = "2026.08"
-      , outlet = "arvist blog"
-      , title = "Why your integration quote is wrong"
-      , gist =
-            "Quotes price the connection. The time and money go into mapping data "
-                ++ "that doesn't line up and the scope nobody wrote down."
-      , href = "https://arvist.ai/why-your-integration-quote-is-wrong/"
-      }
-    , { date = "2021.01"
-      , outlet = "medium"
-      , title = "Lessons learned in IoT product development"
-      , gist =
-            "Fresh out of school and building smart lockers at Koloni: hardware, "
-                ++ "firmware and apps that all have to ship together."
-      , href = "https://bazyl-25260.medium.com/lessons-learned-in-iot-product-development-405b569e5b4c"
-      }
-    , { date = "2020.11"
-      , outlet = "medium"
-      , title = "The future of sharing and micro-mobility"
-      , gist = "Where shared lockers, scooters and bikes were headed, from inside the business."
-      , href = "https://bazyl-25260.medium.com/the-future-of-sharing-and-micro-mobility-d63b26fa405"
+      , href = "https://open.spotify.com/episode/6QmMWWnai1BvhuPMoR4RlV"
+      , label = "listen on spotify"
       }
     ]
 
@@ -1052,12 +970,20 @@ writing =
     section "writing"
         "04 / writing & talking"
         "Said out loud, on the record."
-        [ groupLabel "Research"
-        , paperCard
+        [ groupLabel "Deep dives"
+        , Writing.list Writing.deepDives
+        , groupLabel "Essays"
+        , Writing.list Writing.essays
         , groupLabel "Podcasts"
         , Html.div [ Attr.class "writes" ] (List.map piece podcasts)
-        , groupLabel "Posts"
-        , Html.ul [ Attr.class "posts" ] (List.map postRow posts)
+        , groupLabel "Research"
+        , paperCard
+        , groupLabel "Elsewhere"
+        , Writing.list Writing.elsewhere
+        , Html.p [ Attr.class "writes-all" ]
+            [ Html.a [ Attr.class "link", Attr.href "/writing/" ]
+                [ Element.text "all the writing on one page" ]
+            ]
         ]
 
 
@@ -1082,23 +1008,6 @@ paperCard =
                 , Attr.href "https://github.com/bazylhorsey/livestock-logistic-optimizer"
                 ]
                 [ Element.text "the notebook, gurobi MIP" ]
-            ]
-        ]
-
-
-postRow : Post -> Element msg
-postRow post =
-    Html.li []
-        [ Html.a [ Attr.class "post", Attr.href post.href ]
-            [ Html.span [ Attr.class "post-meta" ]
-                [ Html.b [] [ Element.text post.date ]
-                , Html.span [] [ Element.text post.outlet ]
-                ]
-            , Html.span [ Attr.class "post-body" ]
-                [ Html.b [ Attr.class "post-title" ] [ Element.text post.title ]
-                , Html.span [ Attr.class "post-gist" ] [ Element.text post.gist ]
-                ]
-            , Html.span [ Attr.class "post-go" ] [ Element.text "→" ]
             ]
         ]
 
