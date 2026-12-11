@@ -184,9 +184,9 @@ are unchanged.
   > He pairs a dreamer's creativity with a doer's pragmatism. He's a true
   > problem solver who tackles issues before they surface … he's always several
   > moves ahead. As a leader, he is fiercely loyal to his coworkers.
-- Luís, one more cut: "across hundreds of clients and models". It sat next to
-  "about twenty customer deployments" on the page and read as a contradiction,
-  though he is counting models and sites and the page is counting customers.
+- Luís, one more cut: "across hundreds of clients and models". He is counting
+  models and sites, and the page counts customers ("about twenty customer
+  deployments"), so the card keeps to one way of counting.
   > He helped me design critical parts of Arvist's MLOps pipeline. … A single
   > engineer can now keep the whole ML lifecycle running … with minimal
   > maintenance, where a less careful design would have needed a team.

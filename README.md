@@ -142,9 +142,9 @@ anywhere.
    kind of list in `src/Writing.elm`, because three pages show them.
 2. **The page is in the order a reader needs it.** Who and four numbers, what
    shipped, the claim, who vouches for it, the path, then open source and
-   writing. Proof goes above the thing it proves. A number in `proof`,
-   `metrics` or `cases` is also in the resume, in the same words, so the two
-   never disagree.
+   writing. Proof goes above the thing it proves. Every number in `proof`,
+   `metrics` and `cases` agrees with the resume and with the claim section.
+   Change one and change the others.
 3. **Pages live in `src/Site.elm`.** Each page's title, description, Open Graph
    tags, share card and JSON-LD are in `pages` there, and the sitemap is made
    from the same list. A new page is a module with its own `page` and `main`,
