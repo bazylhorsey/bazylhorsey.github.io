@@ -1,6 +1,6 @@
 # Bazyl Horsey
 
-> Serial startup executive and two-time VC-backed CTO, based in Chicago, IL. Applied AI: agentic systems and edge inference. Builds AI that has to work in production, not in a notebook.
+> Hands-on, two-time VC-backed CTO, based in Chicago, IL. Applied AI: agentic systems and edge inference. Builds production AI from zero and deploys it on customer sites that don't cooperate.
 
 Contact: bhorsey16@gmail.com
 
@@ -8,6 +8,7 @@ Contact: bhorsey16@gmail.com
 
 - [Portfolio](https://bazylhorsey.github.io/): the full site, prerendered HTML
 - [Resume (PDF)](https://bazylhorsey.github.io/Bazyl_Horsey_Resume.pdf): one page
+- [Writing](https://bazylhorsey.github.io/writing/): every piece on one page
 - [GitHub](https://github.com/bazylhorsey)
 - [LinkedIn](https://www.linkedin.com/in/bazyl-horsey-075506139)
 - [ORCID](https://orcid.org/0009-0000-4566-0406)
@@ -15,7 +16,7 @@ Contact: bhorsey16@gmail.com
 
 ## Experience
 
-- Arvist, Chicago (2023 to 2026): CTO. Techstars '22, then a $4M seed led by Rackhouse. Took the platform from first commit to about twenty customer deployments across five product lines, including C.H. Robinson, Nestlé, JTEKT and Neovia, and led the plug-and-play inspection product behind the pivot to quality. Grew engineering from solo to nine across time zones and tripled its throughput, to about 300 merged PRs a quarter, with 131 versioned releases in a single quarter; median time to close a bug went from 10.9 to 3 days, and median first response to a customer was 3 minutes. As CISO, built the ISMS to ISO 27001:2022 and SOC 2 Type I readiness. Designed and built the first claims agent (Claude over MCP), which grew into Claims Management, its own product line. Still hand-built core pieces that shipped: the encrypted edge OS installer, direct WMS/ERP integrations, the alerting service and the original CI/CD. Sole technical lead on a $1M+ DoD-funded MxD safety AI project. Drove the move to in-house models that cut one feature's GPT spend 6x, and a segmentation model swap took inference from 400 ms to 26 ms.
+- Arvist, Chicago (2023 to 2026): CTO. Techstars '22, then a $4M seed led by Rackhouse. Took the platform from first commit to about twenty customer deployments across five product lines, including C.H. Robinson, Nestlé, JTEKT and Neovia, and led Arvist QC, the plug-and-play inspection product behind the pivot to quality: camera-agnostic, WMS optional, new SKUs added without retraining. It halved a shipper's error rate (worth $1.5M) at about 96% recall and about one second an item. Grew engineering from solo to nine across time zones and tripled its throughput, to about 300 merged PRs a quarter, with 131 versioned releases in a single quarter; median time to close a bug went from 10.9 to 3 days, and median first response to a customer was 3 minutes. As CISO, led ISO 27001:2022 certification and SOC 2 Type I readiness from zero. Designed and built the first claims agent (Claude over MCP), which grew into Claims Management, its own product line. Still hand-built core pieces that shipped: the encrypted edge OS installer, direct WMS/ERP integrations, the alerting service and the original CI/CD. Sole technical lead on a $1M+ DoD-funded MxD safety AI project. Drove the move to in-house models that cut one feature's GPT spend 6x, and a segmentation model swap took inference from 400 ms to 26 ms.
 - Koloni, Chicago (2019 to 2022): Software Manager, Application Manager, then CTO from 2021, leading a team of five. Smart-locker and mobility IoT, now Accessa, with a $1.3M seed (March 2022) led by Jason Calacanis's Launch Fund. Built the BLE SDKs and mobile integrations behind the 2020 Smart Locker launch, plus the in-house System on Module (BLE and LTE) and its APIs. Also built a client's e-bike rental platform end to end: The Hub NYC's iOS and Android app and Stripe billing.
 - Levity, Storm Lake, IA (2020 to 2021): CEO. First startup out of Buena Vista's Foundry incubator. Sold and scoped the client work, then led a team of six plus contractors to build it, including Immersion Neuroscience's customer frontend and the app for Match-Learn-Launch, a $175,000 Google.org Impact Challenge winner.
 - Buena Vista University (2016 to 2020): BS Computer Science, minor in Communications. Dean's List, Robotics Club president, collegiate wrestler.
@@ -27,25 +28,37 @@ Contact: bhorsey16@gmail.com
 - [mcp-server-obsidian](https://github.com/bazylhorsey/mcp-server-obsidian) (on npm): MCP server connecting Obsidian vaults to desktop AI tools.
 - [linear-to-github](https://github.com/bazylhorsey/linear-to-github) (TypeScript): migrates a Linear workspace to GitHub Issues with comments, labels, milestones, sub-issues, relations and files; plan then apply, resumable without duplicates.
 - [prompt-rust](https://github.com/bazylhorsey/prompt-rust) (on crates.io): Python's input() for Rust. Grew out of his 2023 feature request rust-lang/rust#117852; his API change proposal to add it to the standard library is [libs-team#970](https://github.com/rust-lang/libs-team/issues/970) (Dec 2026, nominated for the libs team).
-- Open source contributions to [Roboflow Inference](https://github.com/roboflow/inference) (Python, QR code detection fixes: [#3486](https://github.com/roboflow/inference/pull/3486) for images with no code and rotated codes, [#3487](https://github.com/roboflow/inference/pull/3487) for small codes), the [Roboflow Python SDK](https://github.com/roboflow/roboflow-python/pull/605) (long workflow definitions), [Lustre](https://github.com/lustre-labs/lustre) (Gleam), [iroh-c-ffi](https://github.com/n0-computer/iroh-c-ffi/pull/90) (Rust, bumped the C binding to iroh 1.6.0 for the 1.1.0 security fixes; he also wrote [iroh-odin](https://github.com/bazylhorsey/iroh-odin), an Odin SDK on top of it), [Frigate](https://github.com/blakeblackshear/frigate) (Python) and the [async FastAPI + SQLModel template](https://github.com/vargasjona/fastapi-alembic-sqlmodel-async) (Python, two merged PRs in 2022).
+- Open source contributions to [Roboflow Inference](https://github.com/roboflow/inference) (Python, QR code detection: [#3486](https://github.com/roboflow/inference/pull/3486) for images with no code and rotated codes, merged; [#3487](https://github.com/roboflow/inference/pull/3487) for small codes, open), the [Roboflow Python SDK](https://github.com/roboflow/roboflow-python/pull/605) (long workflow definitions, open), [Lustre](https://github.com/lustre-labs/lustre) (Gleam, two merged), [iroh-c-ffi](https://github.com/n0-computer/iroh-c-ffi/pull/90) (Rust, merged: bumped the C binding to iroh 1.6.0 for the 1.1.0 security fixes; he also wrote [iroh-odin](https://github.com/bazylhorsey/iroh-odin), an Odin SDK on top of it), [Frigate](https://github.com/blakeblackshear/frigate) (Python, one merged) and the [async FastAPI + SQLModel template](https://github.com/vargasjona/fastapi-alembic-sqlmodel-async) (Python, two merged PRs in 2022).
+- [astonish](https://github.com/bazylhorsey/astonish) (Python, 2023): an early AI app builder, as a ChatGPT plugin. Describe an app and it writes the page, hosts it and returns a URL. Demoed at 1871's ChatGPT plugin hackathon in Chicago in May 2023, and got to a YC interview.
 
 ## Writing and talks
 
-- [The Passion of the Wheel](https://bazylhorsey.github.io/writing/passion-of-the-wheel/): essay, 2026, on mathematicians, musicians and AI taking the work people do for love. Covers why the price of innovation argument doesn't fit, a map of work by why people do it and what shields it, the material limits on robots, and what the numbers say about human-made music.
-- [A Phantom Zone for AI](https://bazylhorsey.github.io/writing/phantom-zone-for-ai/): deep dive, 2026, on booting an air-gapped GPU node so the model and the customer's data never touch memory until the machine proves itself. Covers TPM measured boot and remote attestation, a signed unified kernel image, an initramfs gate for eBPF hooks and VFIO bindings, and key release.
 - [Escapes Multiply](https://bazylhorsey.github.io/writing/escapes-multiply/): interactive analysis, 2026, on how to analyze the ROI of computer vision working alongside human inspectors in industrial quality control. Covers the low prevalence effect, miss overlap, review burden and pricing an escape.
+- [A Phantom Zone for AI](https://bazylhorsey.github.io/writing/phantom-zone-for-ai/): deep dive, 2026, on booting an air-gapped GPU node so the model and the customer's data never touch memory until the machine proves itself. Covers TPM measured boot and remote attestation, a signed unified kernel image, an initramfs gate for eBPF hooks and VFIO bindings, and key release.
 - [The Distracted Forward Deployed Officer](https://bazylhorsey.github.io/writing/distracted-forward-deployed-officer/): essay, 2026, on his years at Arvist and what forward deployed engineering looks like from the floor. Includes a nine-point playbook.
+- [The Passion of the Wheel](https://bazylhorsey.github.io/writing/passion-of-the-wheel/): essay, 2026, on mathematicians, musicians and AI taking the work people do for love. Covers why the price of innovation argument doesn't fit, a map of work by why people do it and what shields it, the material limits on robots, and what the numbers say about human-made music.
 - [Implementing concepts from green logistics in the turkey production supply chain](https://doi.org/10.3389/frsus.2024.1416964): Frontiers in Sustainability, 2024, second author.
 - [Signature Spotlight, with Mike Whitmire](https://youtu.be/VzDqFiSkzuU): podcast, 2026, "From AI Demo to Production". Why AI pilots stall before production, winning executives, operators and IT procurement, and keeping edge inference online in warehouses.
 - [BetterTech, with Colin McCarthy](https://youtu.be/EaAD5_CzLFk): podcast, 2026, "Are Junior Developers Obsolete? Real World AI Lessons from a CTO".
 - [Software Leaders Uncensored, with Steve Taplin](https://youtu.be/mk7CKtatU8U): podcast.
-- [Deep Learning Leaders, with Eric Landau](https://encord.com/deep-learning-leaders/): podcast.
+- [Deep Learning Leaders, with Eric Landau](https://open.spotify.com/episode/6QmMWWnai1BvhuPMoR4RlV): podcast, Encord's show. Building Arvist, and what AI needs in a warehouse.
 - [Why vertical monopoly doesn't work for warehouse software anymore](https://arvist.ai/vertical-monopoly/)
 - [Why your integration quote is wrong](https://arvist.ai/why-your-integration-quote-is-wrong/)
 
 ## What people say
 
-- "He helped me design critical parts of Arvist's MLOps pipeline. ... A single engineer can now keep the whole ML lifecycle running across hundreds of clients and models with minimal maintenance, where a less careful design would have needed a team." Luís Condados, ML Engineer
-- "Bazyl has a habit of making complicated things look suspiciously easy." Sherif Okunade, Web Developer
-- "Passionate technology leader who is constantly geeking out over the newest tech releases and figuring out how they can solve real problems." Matthew Bronstein, Head of Engineering
-- "A natural mentor who empowers engineers." Jesse Onyekwelu, Web Developer
+- "He pairs a dreamer's creativity with a doer's pragmatism. He's a true problem solver who tackles issues before they surface ... he's always several moves ahead. As a leader, he is fiercely loyal to his coworkers." Matthew Bronstein, Head of Platform and Technology at Arvist, who reported to him for over three years
+- "He helped me design critical parts of Arvist's MLOps pipeline. ... A single engineer can now keep the whole ML lifecycle running ... with minimal maintenance, where a less careful design would have needed a team." Luís Condados, ML Engineer at Arvist
+- "Bazyl has a habit of making complicated things look suspiciously easy." Sherif Okunade, Web Developer at Arvist
+- "A natural mentor who empowers engineers." Jesse Onyekwelu, Web Developer at Arvist
+
+## Stack
+
+From the resume, for anyone matching on keywords.
+
+- Agentic AI: Claude, GPT, Gemini, Llama/Qwen; MCP, A2A, Claude Agent SDK, OpenAI Agents SDK, LangGraph, Claude Code/Codex, computer use; context engineering, evals, guardrails, RAG, fine-tuning (SFT, DPO, RFT)
+- Inference: TensorRT-LLM, vLLM, SGLang, Triton, NVIDIA NIM, FP8/INT4, speculative decoding, Jetson Thor
+- Computer vision: PyTorch, OpenCV, VLMs, SAM 2, DINOv2, Grounding DINO, YOLO, RT-DETR, DeepStream
+- Platform: AWS/GCP/Azure (Bedrock, Vertex AI), Kubernetes, Terraform, Ray, Kafka, Snowflake, Databricks
+- Security: SOC 2, ISO 27001/42001, NIST AI RMF, FedRAMP/CMMC, Zero Trust, confidential computing
+- Languages: Python, TypeScript, Rust, Go, C++, CUDA, SQL

@@ -12,10 +12,13 @@ import Jorn.Effect as Effect
 import Jorn.Element as Element
 import Json.Encode as Encode exposing (Value)
 import Main
+import NotFound
 import Shell
 import StudyPage
 import Test exposing (Test, describe, test)
 import WheelPage
+import Writing
+import WritingIndex
 import ZonePage
 
 
@@ -66,6 +69,15 @@ workCards simulation =
         |> List.length
 
 
+{-| How many elements of the page as it stands match.
+-}
+count : Query -> Simulation model msg -> Int
+count query simulation =
+    Simulate.view simulation
+        |> Query.findAll query
+        |> List.length
+
+
 noProblems : Simulation model msg -> Expect.Expectation
 noProblems simulation =
     Simulate.history simulation
@@ -89,7 +101,7 @@ suite =
                 \_ ->
                     start paper Main.page
                         |> filtersOn
-                        |> Expect.equal [ "<button class=\"filter is-on\" type=\"button\">everything</button>" ]
+                        |> Expect.equal [ "<button aria-pressed=\"true\" class=\"filter is-on\" type=\"button\">everything</button>" ]
             , test "each filter marks itself and narrows the list" <|
                 \_ ->
                     let
@@ -107,7 +119,7 @@ suite =
                             )
                         |> Expect.equal
                             (List.map
-                                (\label -> ( [ "<button class=\"filter is-on\" type=\"button\">" ++ label ++ "</button>" ], True ))
+                                (\label -> ( [ "<button aria-pressed=\"true\" class=\"filter is-on\" type=\"button\">" ++ label ++ "</button>" ], True ))
                                 [ "frameworks", "tools", "upstream", "experiments" ]
                             )
             , test "everything brings the whole list back" <|
@@ -129,6 +141,44 @@ suite =
                         |> Simulate.view
                         |> Query.has (Query.tag "a" |> Query.and (Query.attribute "href" "#work"))
                         |> Expect.equal True
+            , test "every top bar link has a section to land on" <|
+                \_ ->
+                    let
+                        view =
+                            Simulate.view (start paper Main.page)
+                    in
+                    [ "work", "claim", "path", "code", "writing", "contact" ]
+                        |> List.filter
+                            (\anchor ->
+                                not
+                                    (Query.has (Query.tag "a" |> Query.and (Query.attribute "href" ("#" ++ anchor))) view
+                                        && Query.has (Query.attribute "id" anchor) view
+                                    )
+                            )
+                        |> Expect.equal []
+            , test "the hero carries four numbers" <|
+                \_ ->
+                    start paper Main.page
+                        |> count (Query.element (Query.class "proof") |> Query.child (Query.tag "li"))
+                        |> Expect.equal 4
+            , test "three cases, each under its own figure" <|
+                \_ ->
+                    let
+                        home =
+                            start paper Main.page
+                    in
+                    ( count (Query.element (Query.class "cases") |> Query.child (Query.class "case")) home
+                    , count (Query.element (Query.class "case") |> Query.child (Query.class "diagram--case")) home
+                    )
+                        |> Expect.equal ( 3, 3 )
+            , test "every card of open source has a link to open" <|
+                \_ ->
+                    let
+                        home =
+                            start paper Main.page
+                    in
+                    count (Query.element (Query.class "card") |> Query.child (Query.class "card-links")) home
+                        |> Expect.equal (workCards home)
             ]
         , describe "every page"
             (List.concat
@@ -137,6 +187,8 @@ suite =
                 , everyPage "case study" StudyPage.page
                 , everyPage "phantom zone" ZonePage.page
                 , everyPage "wheel" WheelPage.page
+                , everyPage "writing index" WritingIndex.page
+                , everyPage "not found" NotFound.page
                 ]
             )
         , test "a piece of writing links back to the home page's sections" <|
@@ -145,7 +197,38 @@ suite =
                     |> Simulate.view
                     |> Query.has (Query.tag "a" |> Query.and (Query.attribute "href" "/#work"))
                     |> Expect.equal True
+        , test "a piece of writing links to the index of all of them" <|
+            \_ ->
+                [ linksTo "/writing/" EssayPage.page
+                , linksTo "/writing/" StudyPage.page
+                , linksTo "/writing/" ZonePage.page
+                , linksTo "/writing/" WheelPage.page
+                ]
+                    |> Expect.equal [ True, True, True, True ]
+        , test "the writing index links to every piece" <|
+            \_ ->
+                (Writing.deepDives ++ Writing.essays ++ Writing.elsewhere)
+                    |> List.map (\post -> linksTo post.href WritingIndex.page)
+                    |> List.all identity
+                    |> Expect.equal True
+        , test "the not-found page links home and to the writing" <|
+            \_ ->
+                ( linksTo "/" NotFound.page, linksTo "/writing/" NotFound.page )
+                    |> Expect.equal ( True, True )
+        , test "the home page links to the writing index" <|
+            \_ ->
+                linksTo "/writing/" Main.page
+                    |> Expect.equal True
         ]
+
+
+{-| Whether a page, as it starts, has a link to this address.
+-}
+linksTo : String -> Shell.Page page msg -> Bool
+linksTo href page =
+    start paper page
+        |> Simulate.view
+        |> Query.has (Query.tag "a" |> Query.and (Query.attribute "href" href))
 
 
 {-| What the shell gives every page: the theme it starts in, and the button

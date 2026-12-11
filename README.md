@@ -20,14 +20,19 @@ inside it, and `jorn build` writes them all to `build/`.
 ├── src/
 │   ├── Shell.elm     what every page shares: theme, top bar, footer
 │   ├── Main.elm      the home page: model, update, view, content
+│   ├── Writing.elm   every written piece as data, and the list they show in
 │   ├── EssayPage.elm, StudyPage.elm, ZonePage.elm, WheelPage.elm
 │   │                 one program per piece of writing, each its own script
+│   ├── WritingIndex.elm  /writing/, every piece on one page
+│   ├── NotFound.elm  /404.html, what GitHub Pages serves for a bad address
 │   ├── Site.elm      the static site: every page's head and HTML, the sitemap
 │   ├── Essay.elm     /writing/distracted-forward-deployed-officer/
 │   ├── CaseStudy.elm /writing/escapes-multiply/
 │   ├── PhantomZone.elm /writing/phantom-zone-for-ai/
 │   └── Wheel.elm     /writing/passion-of-the-wheel/
-├── public/           the stylesheet, font, icons and crawler files, copied as is
+├── public/           the stylesheet, font, icons, share cards and crawler
+│                     files, copied as is
+├── og/               card.html draws the share cards in public/og/ (not deployed)
 ├── tests/            every page, started and clicked in elm-test
 ├── TESTIMONIALS.md   the original quotes the site cuts down from
 ├── build/            the deployable folder (generated, not committed)
@@ -59,7 +64,8 @@ That is `jorn build`, from the same JORN commit as the Elm side. It runs
   previews that never run JavaScript get the whole page
 - everything in `public/`
 - each page's program, compiled with `elm make --optimize`: `main.js` for
-  the home page, and `essay.js`, `study.js`, `zone.js` and `wheel.js`. A
+  the home page, `essay.js`, `study.js`, `zone.js` and `wheel.js` for the
+  writing, and `writing.js` and `notfound.js` for the index and the 404. A
   page loads only its own, so the home page doesn't download every essay
 - JORN's `client/jorn.js` as `jorn.js`, so the patcher and the Elm side always
   match
@@ -99,9 +105,12 @@ npx elm-test
 Runs every page in `tests/PagesTest.elm` with `Jorn.Dev.Simulate`, without a
 browser or a build. Each page starts in both themes and switches between
 them. On the home page it clicks every filter and checks that only that
-button is on and the work list narrows, and clicks the testimonial arrows,
-which have to have handlers. `Jorn.Dev.Query` finds what to click and what to
-check, by class, text and `aria-label`.
+button is on and the work list narrows, clicks the testimonial arrows, which
+have to have handlers, and checks that every link in the top bar has a
+section to land on. It also checks the links between pages: each piece to
+the index, the index to each piece, the not-found page back home.
+`Jorn.Dev.Query` finds what to click and what to check, by class, text and
+`aria-label`.
 
 ## Preview
 
@@ -127,22 +136,34 @@ anywhere.
 ## Rules for editing it
 
 1. **Content lives in `src/Main.elm`, not in markup.** The lists at the top of
-   the file (`metrics`, `work`, `roles`, `posts`, `podcasts`, `testimonials`,
-   `tracks`) are plain data. Add a project, a role, a song there rather than
-   building nodes by hand.
-2. **Pages live in `src/Site.elm`.** Each page's title, description, Open Graph
-   tags and JSON-LD are in `pages` there, and the sitemap is made from the same
-   list. A new page is a module with its own `page` and `main`, like
-   `src/WheelPage.elm`, an entry in `pages`, and a `Static.compile` for its
-   script.
-3. **One font file, the rest system.** Big Shoulders Display (OFL, self-hosted,
+   the file (`proof`, `metrics`, `cases`, `work`, `roles`, `podcasts`,
+   `testimonials`, `tracks`) are plain data. Add a project, a role, a song
+   there rather than building nodes by hand. The written pieces are the same
+   kind of list in `src/Writing.elm`, because three pages show them.
+2. **The page is in the order a reader needs it.** Who and four numbers, what
+   shipped, the claim, who vouches for it, the path, then open source and
+   writing. Proof goes above the thing it proves. Every number in `proof`,
+   `metrics` and `cases` agrees with the resume and with the claim section.
+   Change one and change the others.
+3. **Pages live in `src/Site.elm`.** Each page's title, description, Open Graph
+   tags, share card and JSON-LD are in `pages` there, and the sitemap is made
+   from the same list. A new page is a module with its own `page` and `main`,
+   like `src/WheelPage.elm`, an entry in `pages`, and a `Static.compile` for
+   its script. A new piece of writing also gets a row in `src/Writing.elm`
+   and a share card (see `og/README.md`).
+4. **One font file, the rest system.** Big Shoulders Display (OFL, self-hosted,
    29 KB) for headlines and big figures only. `system-ui` for prose,
    `ui-monospace` for metadata, dates, statuses and labels.
-4. **No dependencies.** No npm packages, no CDN, no analytics. The only
-   requests the deployed page makes are its own four files.
-5. **No em dashes.** Sentence breaks, colons, commas, or parentheses. This
+5. **Nothing under 12px.** Labels are `0.75rem` at the smallest. Text inside a
+   drawing is sized in the drawing's own units, so it's set a step up
+   wherever the drawing is shown smaller than it's drawn. The bright orange
+   is for big figures and fills only; small text in orange uses the darker
+   `--accent-text`.
+6. **No dependencies.** No npm packages, no CDN, no analytics. The only
+   requests the deployed page makes are its own files.
+7. **No em dashes.** Sentence breaks, colons, commas, or parentheses. This
    applies to the copy in here too.
-6. **Use the element helpers.** Since Jorn v0.1, `Jorn.Element.Html` has a
+8. **Use the element helpers.** Since Jorn v0.1, `Jorn.Element.Html` has a
    function for every HTML element, so write `Html.blockquote`, not
    `Element.element "blockquote"`. Anything that belongs to the browser rather
    than the tree (the theme on `<html>`, scrolling the testimonial strip) goes

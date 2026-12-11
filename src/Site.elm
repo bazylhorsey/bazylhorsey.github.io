@@ -2,9 +2,10 @@ port module Site exposing (main)
 
 {-| The portfolio as a static site, which `jorn build` writes to `build/`:
 
-  - the home page and a page for each piece of writing, each a whole
-    document with the app's view already inside `#app`, so crawlers and link
-    previews that never run JavaScript still get the whole page
+  - the home page, a page for each piece of writing, the writing index and
+    the not-found page, each a whole document with the app's view already
+    inside `#app`, so crawlers and link previews that never run JavaScript
+    still get the whole page
   - the stylesheet, font, icons and crawler files from `public/`
   - each page's program, compiled to a script of its own (`/main.js` for
     the home page), next to Jorn's patcher at `/jorn.js`
@@ -30,12 +31,14 @@ import Jorn.Element.Html as Html
 import Jorn.Static as Static
 import Json.Encode as Encode exposing (Value)
 import Main
+import NotFound
 import PhantomZone
 import Shell
 import StudyPage
 import Url
 import Wheel
 import WheelPage
+import WritingIndex
 import ZonePage
 
 
@@ -62,6 +65,8 @@ main =
             , Static.compile "src/StudyPage.elm" "/study.js"
             , Static.compile "src/ZonePage.elm" "/zone.js"
             , Static.compile "src/WheelPage.elm" "/wheel.js"
+            , Static.compile "src/WritingIndex.elm" "/writing.js"
+            , Static.compile "src/NotFound.elm" "/notfound.js"
             , Static.file "/sitemap.xml" sitemap
             ]
         }
@@ -73,7 +78,10 @@ main =
 
 {-| One page: which program it holds, and what its head tells search
 engines and link previews. `updated` is the last time its content changed,
-for the sitemap.
+for the sitemap. A page that isn't `listed` stays out of the sitemap and
+asks not to be indexed, which is the not-found page. `image` is the page's
+share card, from `og/card.html`: the name card for the home page, and a card
+with its own title for each piece of writing.
 -}
 type alias Page =
     { app : App
@@ -81,10 +89,12 @@ type alias Page =
     , title : String
     , description : String
     , preview : String
+    , image : String
     , imageAlt : String
     , kind : String
     , schema : String -> List Value
     , updated : String
+    , listed : Bool
     }
 
 
@@ -113,7 +123,7 @@ pages =
         { title = Essay.title
         , path = Essay.slug
         , published = Essay.date
-        , updated = "2026-12-08"
+        , updated = "2026-12-11"
 
         -- Words from the essay itself.
         , description =
@@ -124,7 +134,7 @@ pages =
         { title = CaseStudy.title
         , path = CaseStudy.slug
         , published = CaseStudy.date
-        , updated = "2026-11-30"
+        , updated = "2026-12-11"
         , description =
             "How to analyze the ROI of computer vision working next to human "
                 ++ "inspectors in industrial quality control. With a model you can push on."
@@ -133,7 +143,7 @@ pages =
         { title = PhantomZone.title
         , path = PhantomZone.slug
         , published = PhantomZone.date
-        , updated = "2026-11-30"
+        , updated = "2026-12-11"
         , description =
             "How to boot an air-gapped GPU node so the model and the customer's "
                 ++ "data never touch memory until the machine proves what it is."
@@ -142,13 +152,27 @@ pages =
         { title = Wheel.title
         , path = Wheel.slug
         , published = Wheel.date
-        , updated = "2026-11-30"
+        , updated = "2026-12-11"
 
         -- Words from the essay itself.
         , description =
             "For about five thousand years nearly every wheel we built took a "
                 ++ "burden off somebody. This one takes something we wanted to "
                 ++ "carry."
+        }
+    , plain (app "WritingIndex" "/writing.js" WritingIndex.page)
+        { title = WritingIndex.title
+        , path = WritingIndex.slug
+        , description = WritingIndex.description
+        , updated = "2026-12-11"
+        , listed = True
+        }
+    , plain (app "NotFound" "/notfound.js" NotFound.page)
+        { title = NotFound.title
+        , path = NotFound.slug
+        , description = NotFound.description
+        , updated = "2026-12-11"
+        , listed = False
         }
     ]
 
@@ -159,23 +183,36 @@ home =
     , path = "/"
     , title = "Bazyl Horsey: applied AI, agentic systems, edge inference"
     , description =
-        "Bazyl Horsey, serial startup executive and two-time VC-backed CTO in "
-            ++ "Chicago. Applied AI, agentic systems and edge inference that has to "
-            ++ "work in production."
+        "Bazyl Horsey, hands-on, two-time VC-backed CTO in Chicago. Production "
+            ++ "AI built from zero and deployed on customer sites: agentic "
+            ++ "systems and edge inference."
     , preview =
-        "Serial startup executive and two-time VC-backed CTO. I build AI that has "
-            ++ "to work in production, not in a notebook. Chicago, IL."
+        "Hands-on, two-time VC-backed CTO. I build production AI from zero and "
+            ++ "deploy it on customer sites that don't cooperate. Chicago, IL."
+    , image = nameCard
     , imageAlt =
-        "Bazyl Horsey. Serial startup executive and two-time VC-backed CTO. "
-            ++ "Applied AI, agentic systems, edge inference."
+        "Bazyl Horsey. Hands-on, two-time VC-backed CTO. Production AI on "
+            ++ "customer sites that don't cooperate."
     , kind = "website"
     , schema = \_ -> [ website, person ]
-    , updated = "2026-11-30"
+    , updated = "2026-12-11"
+    , listed = True
     }
 
 
+{-| The share card with my name on it, for every page that isn't a piece of
+writing. It got a new address when it was redrawn in the site's display face,
+so a preview fetches the new card where it would have shown a cached copy of
+the old one. The old card stays at `/og.png`, where nothing here points any
+more, so an old link to the image itself still resolves.
+-}
+nameCard : String
+nameCard =
+    "/og/home.png"
+
+
 {-| A piece of writing gets its own title in front of my name, its words as
-the description, and one Article block in JSON-LD.
+the description, its own share card, and one Article block in JSON-LD.
 -}
 article :
     App
@@ -185,12 +222,24 @@ article program piece =
     let
         full =
             piece.title ++ " | Bazyl Horsey"
+
+        -- "/writing/escapes-multiply/" has its card at
+        -- "/og/escapes-multiply.png".
+        card =
+            "/og/"
+                ++ (piece.path
+                        |> String.split "/"
+                        |> List.filter (\part -> part /= "" && part /= "writing")
+                        |> String.join "-"
+                   )
+                ++ ".png"
     in
     { app = program
     , path = piece.path
     , title = full
     , description = piece.description
     , preview = piece.description
+    , image = card
     , imageAlt = full
     , kind = "article"
     , schema =
@@ -203,11 +252,39 @@ article program piece =
                 , ( "datePublished", Encode.string piece.published )
                 , ( "url", Encode.string address )
                 , ( "mainEntityOfPage", Encode.string address )
-                , ( "image", Encode.string (site ++ "/og.png") )
+                , ( "image", Encode.string (site ++ card) )
                 , ( "author", author )
                 ]
             ]
     , updated = piece.updated
+    , listed = True
+    }
+
+
+{-| A page that is neither the home page nor a piece of writing: the
+writing index and the not-found page. Its title goes in front of my name,
+and it has no structured data of its own.
+-}
+plain :
+    App
+    -> { title : String, path : String, description : String, updated : String, listed : Bool }
+    -> Page
+plain program piece =
+    let
+        full =
+            piece.title ++ " | Bazyl Horsey"
+    in
+    { app = program
+    , path = piece.path
+    , title = full
+    , description = piece.description
+    , preview = piece.description
+    , image = nameCard
+    , imageAlt = full
+    , kind = "website"
+    , schema = \_ -> []
+    , updated = piece.updated
+    , listed = piece.listed
     }
 
 
@@ -237,8 +314,8 @@ person =
         , ( "jobTitle", Encode.string "Startup CTO" )
         , ( "description"
           , Encode.string
-                ("Serial startup executive and two-time VC-backed CTO. Applied AI: "
-                    ++ "agentic systems and edge inference."
+                ("Hands-on, two-time VC-backed CTO. Applied AI: agentic systems "
+                    ++ "and edge inference."
                 )
           )
         , ( "email", Encode.string "mailto:bhorsey16@gmail.com" )
@@ -324,13 +401,14 @@ head page address =
     , og "og:description" page.preview
     , og "og:url" address
     , Html.link [ Attr.rel "canonical", Attr.href address ]
-    , og "og:image" (site ++ "/og.png")
+    , og "og:image" (site ++ page.image)
     , og "og:image:width" "1200"
     , og "og:image:height" "630"
     , og "og:image:alt" page.imageAlt
     , named "twitter:card" "summary_large_image"
     , named "theme-color" "#ebe8df"
     ]
+        ++ robots page
         ++ List.map jsonLd (page.schema address)
         ++ [ Html.link [ Attr.rel "icon", Attr.href "/favicon.ico", Attr.sizes "48x48" ]
            , Html.link [ Attr.rel "icon", Attr.href "/favicon-192.png", Attr.type_ "image/png", Attr.sizes "192x192" ]
@@ -351,6 +429,18 @@ head page address =
 named : String -> String -> Element msg
 named key value =
     Html.meta [ Attr.name key, Attr.content value ]
+
+
+{-| Only the not-found page says anything to crawlers: don't index it, but
+follow its links.
+-}
+robots : Page -> List (Element msg)
+robots page =
+    if page.listed then
+        []
+
+    else
+        [ named "robots" "noindex, follow" ]
 
 
 og : String -> String -> Element msg
@@ -451,7 +541,7 @@ sitemap : String
 sitemap =
     "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
         ++ "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
-        ++ String.concat (List.map sitemapEntry pages)
+        ++ String.concat (List.map sitemapEntry (List.filter .listed pages))
         ++ "</urlset>\n"
 
 
