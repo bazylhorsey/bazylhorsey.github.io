@@ -1660,7 +1660,9 @@ html[data-theme="night"] .diagram .dg-shadow {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   border: var(--gap) solid var(--line);
-  background: var(--gap);
+  /* The grid's own background shows through the 1px gaps, which draws the
+     rules between tiles. */
+  background: var(--line);
   gap: var(--gap);
 }
 

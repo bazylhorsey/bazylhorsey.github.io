@@ -170,7 +170,7 @@ home =
             ++ "Applied AI, agentic systems, edge inference."
     , kind = "website"
     , schema = \_ -> [ website, person ]
-    , updated = "2026-11-30"
+    , updated = "2026-12-11"
     }
 
 

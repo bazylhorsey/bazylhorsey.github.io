@@ -89,7 +89,7 @@ suite =
                 \_ ->
                     start paper Main.page
                         |> filtersOn
-                        |> Expect.equal [ "<button class=\"filter is-on\" type=\"button\">everything</button>" ]
+                        |> Expect.equal [ "<button aria-pressed=\"true\" class=\"filter is-on\" type=\"button\">everything</button>" ]
             , test "each filter marks itself and narrows the list" <|
                 \_ ->
                     let
@@ -107,7 +107,7 @@ suite =
                             )
                         |> Expect.equal
                             (List.map
-                                (\label -> ( [ "<button class=\"filter is-on\" type=\"button\">" ++ label ++ "</button>" ], True ))
+                                (\label -> ( [ "<button aria-pressed=\"true\" class=\"filter is-on\" type=\"button\">" ++ label ++ "</button>" ], True ))
                                 [ "frameworks", "tools", "upstream", "experiments" ]
                             )
             , test "everything brings the whole list back" <|

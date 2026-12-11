@@ -189,6 +189,16 @@ topbar home theme =
             , Html.button
                 [ Attr.class "theme"
                 , Attr.type_ "button"
+
+                -- The button only shows the theme it switches to, so say
+                -- what pressing it does.
+                , Attr.ariaLabel
+                    (if theme == Paper then
+                        "Switch to the night theme"
+
+                     else
+                        "Switch to the day theme"
+                    )
                 , Events.onClick ToggleTheme
                 ]
                 [ Element.text

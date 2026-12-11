@@ -559,7 +559,6 @@ heroCopy =
         , Html.a
             [ Attr.class "btn"
             , Attr.href "/Bazyl_Horsey_Resume.pdf"
-            , Attr.attribute "download" ""
             ]
             [ Element.text "Resume (PDF)" ]
         , Html.a
@@ -926,6 +925,13 @@ filterButton current ( filter, label ) =
                 "filter"
             )
         , Attr.type_ "button"
+        , Attr.ariaPressed
+            (if filter == current then
+                "true"
+
+             else
+                "false"
+            )
         , Events.onClick (PickFilter filter)
         ]
         [ Element.text label ]
@@ -1013,7 +1019,11 @@ roleItem role =
             ]
         , Html.div [ Attr.class "path-what" ]
             (Html.h3 []
-                [ Element.text role.org
+                -- The space keeps the heading's text "Arvist CTO", not
+                -- "ArvistCTO", for crawlers and anything else that reads the
+                -- text without the layout. The role is a block, so it never
+                -- shows.
+                [ Element.text (role.org ++ " ")
                 , Html.span [ Attr.class "path-role" ] [ Element.text role.title ]
                 ]
                 :: List.map (\line -> Html.p [] [ Element.text line ]) role.body
