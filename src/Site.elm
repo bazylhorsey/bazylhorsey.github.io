@@ -22,6 +22,7 @@ for a night-mode visitor.
 
 -}
 
+import Card
 import CaseStudy
 import Essay
 import EssayPage
@@ -80,8 +81,8 @@ main =
 engines and link previews. `updated` is the last time its content changed,
 for the sitemap. A page that isn't `listed` stays out of the sitemap and
 asks not to be indexed, which is the not-found page. `image` is the page's
-share card, from `og/card.html`: the name card for the home page, and a card
-with its own title for each piece of writing.
+share card, one of those `src/Cards.elm` draws: the name card for the home
+page, and a card with its own title for each piece of writing.
 -}
 type alias Page =
     { app : App
@@ -208,7 +209,7 @@ more, so an old link to the image itself still resolves.
 -}
 nameCard : String
 nameCard =
-    "/og/home.png"
+    Card.image "/"
 
 
 {-| A piece of writing gets its own title in front of my name, its words as
@@ -226,13 +227,7 @@ article program piece =
         -- "/writing/escapes-multiply/" has its card at
         -- "/og/escapes-multiply.png".
         card =
-            "/og/"
-                ++ (piece.path
-                        |> String.split "/"
-                        |> List.filter (\part -> part /= "" && part /= "writing")
-                        |> String.join "-"
-                   )
-                ++ ".png"
+            Card.image piece.path
     in
     { app = program
     , path = piece.path

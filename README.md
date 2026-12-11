@@ -29,11 +29,15 @@ inside it, and `jorn build` writes them all to `build/`.
 │   ├── Essay.elm     /writing/distracted-forward-deployed-officer/
 │   ├── CaseStudy.elm /writing/escapes-multiply/
 │   ├── PhantomZone.elm /writing/phantom-zone-for-ai/
-│   └── Wheel.elm     /writing/passion-of-the-wheel/
+│   ├── Wheel.elm     /writing/passion-of-the-wheel/
+│   ├── Card.elm      a share card as a view
+│   └── Cards.elm     the share cards in use, as a small site of their own
 ├── public/           the stylesheet, font, icons, share cards and crawler
 │                     files, copied as is
-├── og/               card.html draws the share cards in public/og/ (not deployed)
-├── tests/            every page, started and clicked in elm-test
+├── og/               how the share cards in public/og/ are drawn, and their
+│                     stylesheet (not deployed)
+├── tests/            every page, started and clicked in elm-test, and the
+│                     share cards
 ├── TESTIMONIALS.md   the original quotes the site cuts down from
 ├── build/            the deployable folder (generated, not committed)
 └── .github/workflows/pages.yml   builds, tests and deploys on push to main

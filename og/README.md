@@ -1,51 +1,84 @@
 # Share cards
 
-The images a link preview shows, one per page that gets shared. `card.html`
-draws every one of them from its address, in the site's display face and
-colors, so a card looks like the page it stands for.
+The images a link preview shows, one per page that gets shared. Each one is
+a screenshot of a small Jorn page, in the site's display face and colors, so
+a card looks like the page it stands for.
 
-It is not part of the site. Nothing in `src/` or `public/` refers to this
-folder and `jorn build` doesn't copy it. The finished images live in
-`public/og/`, and `src/Site.elm` points each page at its own: `home.png` for
-the home page, the writing index and the not-found page, and
-`<last part of the path>.png` for a piece of writing.
+| File | What it is |
+|---|---|
+| `src/Card.elm` | a card as a view: the one with my name on it, and one for a piece of writing |
+| `src/Cards.elm` | the cards in use, and the static site that gives each a page |
+| `og/card.css` | their stylesheet |
+| `tests/CardsTest.elm` | that every piece of writing has a card, and what it says |
 
-## Redraw one
+None of it is deployed. `jorn build` leaves this folder alone when it builds
+the site, the finished images live in `public/og/`, and `src/Site.elm`
+points each page at its own: `home.png` for the home page, the writing index
+and the not-found page, and `<last part of the path>.png` for a piece of
+writing.
 
-Serve the repo's root, since the card loads the font from `public/fonts`, and
-screenshot the card at 1200 by 630:
+## Redraw them
+
+Build the cards' pages, then take a screenshot of each at 1200 by 630:
 
 ```bash
-python3 -m http.server 8000
-chrome --headless --hide-scrollbars --window-size=1200,630 \
-  --screenshot=public/og/home.png \
-  "http://localhost:8000/og/card.html?kind=home"
+node jorn/cli/jorn.ts build src/Cards.elm --out og/build
+
+for page in og/build/*.html; do
+  chrome --headless --hide-scrollbars --window-size=1200,630 \
+    --screenshot="public/og/$(basename "$page" .html).png" "$page"
+done
 ```
 
-Opening the address in a browser window of that size and taking a screenshot
-works too.
+A page is named like its image, so `og/build/home.html` draws
+`public/og/home.png`, and one card is the same `chrome` command on one page.
+`og/build/` is not committed.
+
+It takes Chrome or Edge, 133 or newer. See "How a title fits".
+
+To watch a card while changing it, serve the pages and open
+http://localhost:1234/home.html. They reload on every save.
+
+```bash
+node jorn/cli/jorn.ts dev src/Cards.elm --out og/build
+```
 
 ## The five in use
 
-| Image in `public/og/` | Address after `card.html` |
+| Image in `public/og/` | Card |
 |---|---|
-| `home.png` | `?kind=home` |
-| `escapes-multiply.png` | `?kind=piece&eyebrow=analysis / 2026.08&title=Escapes Multiply&dek=How to analyze the ROI of computer vision working next to human inspectors in industrial quality control. With a model you can push on.` |
-| `phantom-zone-for-ai.png` | `?kind=piece&eyebrow=deep dive / 2026.10&title=A Phantom Zone for AI&dek=How to boot an air-gapped GPU node so the model and the customer's data never touch memory until the machine proves what it is.` |
-| `distracted-forward-deployed-officer.png` | `?kind=piece&eyebrow=essay / 2026.10&title=The Distracted Forward Deployed Officer&dek=A forward deployed engineer isn't defined by where they sit. They're defined by where their attention goes when nobody is directing it.` |
-| `passion-of-the-wheel.png` | `?kind=piece&eyebrow=essay / 2026.11&title=The Passion of the Wheel&dek=On mathematicians, musicians, and the machine that took the part we wanted to keep.` |
+| `home.png` | my name, for the home page, the writing index and the not-found page |
+| `escapes-multiply.png` | Escapes Multiply |
+| `phantom-zone-for-ai.png` | A Phantom Zone for AI |
+| `distracted-forward-deployed-officer.png` | The Distracted Forward Deployed Officer |
+| `passion-of-the-wheel.png` | The Passion of the Wheel |
 
-A title is set as large as fits with its dek, so a new piece needs no
-layout work: give it an eyebrow, a title and a dek, and save the image under
-the last part of its path.
+A new piece of writing needs one entry in `cards` in `src/Cards.elm`: its
+path, the eyebrow from its own page, its title and a dek. Draw it, and
+commit the image. Until the entry is there, a test fails.
 
-The home card's two lines of text are in `card.html` itself. Change them
-there when the hero changes.
+The words on the name card are in `src/Card.elm`. Change them there when the
+hero on the home page changes.
 
-`public/og.png` is the home card from before these. No page points at it. It
-stays so that an old message or post holding that address still gets an
-image. Delete it once that stops mattering.
+## How a title fits
+
+A title is set as large as fits with its dek, from 168px down to 72px, so a
+new piece needs no layout work. No script measures it. The card holds its
+words once at each size, and each copy fills the space above the rule. A copy
+whose words run past the rule can be scrolled, a `scroll-state` container
+query in `og/card.css` sees that and hides it, and the copies sit on top of
+one another, so the largest that fits is the one that shows.
+
+That query is why the browser matters. Chrome and Edge have had it since
+133. Safari and Firefox don't have it yet, and the card says so there
+instead of drawing a title at the wrong size.
+
+## Fonts and the old card
 
 The sans and the mono are whatever the machine has (`system-ui`,
 `ui-monospace`), as on the site. The five here were drawn with Inter and
 JetBrains Mono.
+
+`public/og.png` is the home card from before these. No page points at it. It
+stays so that an old message or post holding that address still gets an
+image. Delete it once that stops mattering.
