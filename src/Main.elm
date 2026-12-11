@@ -8,7 +8,11 @@ every node is a value here, Jorn diffs the tree, and the browser applies only
 what changed.
 
 Two pieces of real state so the patch pipeline has something to do: the theme,
-and the filter on the work list. Both are plain Elm values.
+and the filter on the open source list. Both are plain Elm values.
+
+The page is in the order a reader needs it: who I am and four numbers, the
+work that shipped, how I think about it, who vouches for it, where I did it,
+then open source and writing.
 
 This is the home page. The theme, the top bar and the footer are in
 `Shell`, which every page shares, and each piece of writing is a program of
@@ -113,45 +117,124 @@ type alias Piece =
     }
 
 
-metrics : List Metric
-metrics =
-    [ { figure = "20", caption = "customer deployments, first commit to running on site" }
-    , { figure = "9", caption = "engineers on the team, grown from solo" }
-    , { figure = "3×", caption = "team throughput, to about 300 merged PRs a quarter" }
-    , { figure = "131", caption = "versioned releases in a single quarter" }
-    , { figure = "10.9→3", caption = "days, median time to close a bug" }
-    , { figure = "3 min", caption = "median first response to a customer" }
+{-| One thing that shipped: who did what, what it is, and what it changed,
+under a small figure of how it fits together.
+-}
+type alias Case =
+    { drawing : Drawing
+    , label : String
+    , heading : String
+    , body : String
+    , result : String
+    }
+
+
+type Drawing
+    = Inspection
+    | Claims
+    | EdgeBox
+
+
+{-| The four numbers a visitor should have before they scroll. Each one is
+in the resume, and in the role that earned it further down.
+-}
+proof : List Metric
+proof =
+    [ { figure = "20", caption = "customer deployments, including C.H. Robinson and Nestlé" }
+    , { figure = "$1.5M", caption = "what halving one shipper's error rate was worth" }
     , { figure = "400→26", caption = "ms per inference after a model swap" }
-    , { figure = "6×", caption = "less GPT spend on one feature, same output" }
+    , { figure = "1→9", caption = "engineers, with throughput tripled" }
     ]
 
 
+{-| The Arvist receipts, outcomes first: what it did for customers, what it
+cost to run, then the team that built it.
+-}
+metrics : List Metric
+metrics =
+    [ { figure = "20", caption = "customer deployments, first commit to running on site" }
+    , { figure = "$1.5M", caption = "what halving one shipper's error rate was worth" }
+    , { figure = "~96%", caption = "recall at about one second an item" }
+    , { figure = "400→26", caption = "ms per inference after a model swap" }
+    , { figure = "6×", caption = "less GPT spend on one feature, same output" }
+    , { figure = "9", caption = "engineers on the team, grown from solo" }
+    , { figure = "3 min", caption = "median first response to a customer" }
+    , { figure = "10.9→3", caption = "days, median time to close a bug" }
+    ]
+
+
+{-| What shipped at Arvist, as three cases. Every claim here is in the
+resume too, so the two never disagree.
+-}
+cases : List Case
+cases =
+    [ { drawing = Inspection
+      , label = "arvist qc / led"
+      , heading = "Inspection that installs in a day."
+      , body =
+            "The inspection system behind Arvist's pivot to quality. "
+                ++ "Camera-agnostic, WMS optional, and new SKUs go in without "
+                ++ "retraining. It works with the cameras and systems a site "
+                ++ "already has."
+      , result =
+            "Halved a shipper's error rate, worth $1.5M. About 96% recall at "
+                ++ "about one second an item."
+      }
+    , { drawing = Claims
+      , label = "claims agent / designed and built"
+      , heading = "Inspection evidence in, carrier claim out."
+      , body =
+            "The first claims agent, Claude over MCP. Agents turn inspection "
+                ++ "evidence into carrier claims and run the disputes on SLA "
+                ++ "timers."
+      , result = "It grew into Claims Management, its own product line."
+      }
+    , { drawing = EdgeBox
+      , label = "edge fleet / drove and hand-built"
+      , heading = "Fast models on minimal hardware."
+      , body =
+            "In-house models took over from GPT on the hot path, and a new "
+                ++ "segmentation model replaced the old one. I also hand-built "
+                ++ "the encrypted edge OS installer: LUKS2, Zero Trust tunnels, "
+                ++ "no open ports."
+      , result =
+            "Inference from 400 ms to 26 ms. GPU load at five stations from "
+                ++ "100% to about 30%. One feature's GPT spend down 6×."
+      }
+    ]
+
+
+{-| What makes each deep dive more than an article, for its card under the
+cases. In the same order as `Writing.deepDives`.
+-}
+diveNotes : List String
+diveNotes =
+    [ "six figures you can drag"
+    , "a boot chain you can tamper with"
+    ]
+
+
+{-| Open source, in the order someone hiring for applied AI should meet it:
+vision and agent tooling first, then the rest. A blurb is two or three
+sentences, and a link to a pull request says whether it's merged.
+-}
 work : List Item
 work =
-    [ { name = "Jorn"
-      , tags = [ "elm", "1.0" ]
+    [ { name = "Roboflow"
+      , tags = [ "python" ]
       , blurb =
-            "Most web frameworks make you pick on day one where your app runs: "
-                ++ "in the visitor's browser like React, on your server like Hotwire "
-                ++ "or Livewire, or as a static site like Astro. Changing your mind "
-                ++ "later means a rewrite. With Jorn the same app can do any of the "
-                ++ "three, so that call waits until you deploy. Run it on a server "
-                ++ "and there's no API to build, and private logic like pricing "
-                ++ "never reaches the browser. This page runs on it."
-      , links = [ ( "source on github", "https://github.com/bazylhorsey/jorn" ) ]
-      , category = Framework
-      }
-    , { name = "memkv"
-      , tags = [ "c", "postgres" ]
-      , blurb =
-            "A cache, counters, leaderboards and rate limits that live inside "
-                ++ "Postgres, in shared memory, called from SQL. A cache sitting "
-                ++ "next to your database can't commit with it, so a rollback "
-                ++ "leaves behind a value that was never true. With memkv the "
-                ++ "cache entry changes in the same transaction as the row, or "
-                ++ "not at all. Runs on Postgres 17, 18 and 19 with no restart."
-      , links = [ ( "source on github", "https://github.com/bazylhorsey/memkv" ) ]
-      , category = Tool
+            "Roboflow's open-source inference server. Merged: two QR code "
+                ++ "fixes, so a photo with no code in it no longer crashes the "
+                ++ "whole workflow and tilted codes get the right box. Open: a "
+                ++ "v2 of the QR block that enlarges the image first so small "
+                ++ "codes get found, and an SDK fix so long workflow "
+                ++ "definitions stop failing on a URL that got too long."
+      , links =
+            [ ( "pr #3486, merged", "https://github.com/roboflow/inference/pull/3486" )
+            , ( "pr #3487, open", "https://github.com/roboflow/inference/pull/3487" )
+            , ( "sdk pr #605, open", "https://github.com/roboflow/roboflow-python/pull/605" )
+            ]
+      , category = Upstream
       }
     , { name = "mcp-server-obsidian"
       , tags = [ "typescript", "22 stars" ]
@@ -162,44 +245,39 @@ work =
       , links = [ ( "source on github", "https://github.com/bazylhorsey/mcp-server-obsidian" ) ]
       , category = Tool
       }
-    , { name = "linear-to-github"
-      , tags = [ "typescript" ]
+    , { name = "Jorn"
+      , tags = [ "elm", "1.0" ]
       , blurb =
-            "Moves a whole Linear workspace to GitHub Issues: comments, labels, "
-                ++ "milestones, sub-issues, blocking relations and files. It plans "
-                ++ "first like Terraform, and you can stop it anywhere and run it "
-                ++ "again without duplicates."
-      , links = [ ( "source on github", "https://github.com/bazylhorsey/linear-to-github" ) ]
+            "A web framework where the same Elm app runs in the visitor's "
+                ++ "browser like React, on your server like Hotwire, or as a "
+                ++ "static site like Astro, and that call waits until you "
+                ++ "deploy. Run it on a server and there's no API to build, and "
+                ++ "private logic never reaches the browser. This page runs on it."
+      , links = [ ( "source on github", "https://github.com/bazylhorsey/jorn" ) ]
+      , category = Framework
+      }
+    , { name = "memkv"
+      , tags = [ "c", "postgres" ]
+      , blurb =
+            "A cache, counters, leaderboards and rate limits that live inside "
+                ++ "Postgres, in shared memory, called from SQL. The cache entry "
+                ++ "changes in the same transaction as the row, or not at all, "
+                ++ "so a rollback can't leave behind a value that was never "
+                ++ "true. Runs on Postgres 17, 18 and 19 with no restart."
+      , links = [ ( "source on github", "https://github.com/bazylhorsey/memkv" ) ]
       , category = Tool
       }
     , { name = "prompt-rust"
       , tags = [ "rust" ]
       , blurb =
             "Python's input() for Rust, on crates.io: print a prompt, read a "
-                ++ "line, parse it into any type. It started as my feature request "
-                ++ "in 2023 (rust-lang/rust#117852) and is now my API change "
-                ++ "proposal to put it in the standard library, nominated for the "
-                ++ "libs team to discuss."
+                ++ "line, parse it into any type. It started as my 2023 feature "
+                ++ "request (rust-lang/rust#117852) and is now my API change "
+                ++ "proposal for the standard library, nominated for the libs "
+                ++ "team to discuss."
       , links =
             [ ( "source on github", "https://github.com/bazylhorsey/prompt-rust" )
             , ( "the acp, libs-team #970", "https://github.com/rust-lang/libs-team/issues/970" )
-            ]
-      , category = Upstream
-      }
-    , { name = "Roboflow"
-      , tags = [ "python" ]
-      , blurb =
-            "Roboflow's open-source inference server. Two QR code fixes: a "
-                ++ "photo with no code in it no longer crashes the whole workflow, "
-                ++ "and tilted codes get the right box. Then a v2 of the QR block "
-                ++ "that enlarges the image first, so small codes get found. In "
-                ++ "their Python SDK, long workflow definitions like ones with "
-                ++ "custom Python blocks can be created again, instead of failing "
-                ++ "on a URL that got too long."
-      , links =
-            [ ( "pr #3486, the two qr fixes", "https://github.com/roboflow/inference/pull/3486" )
-            , ( "pr #3487, qr v2", "https://github.com/roboflow/inference/pull/3487" )
-            , ( "pr #605, the sdk fix", "https://github.com/roboflow/roboflow-python/pull/605" )
             ]
       , category = Upstream
       }
@@ -211,41 +289,32 @@ work =
                 ++ "iroh 1.6.0 so it picks up the security fixes from 1.1.0, then "
                 ++ "built an Odin SDK on top of that binding."
       , links =
-            [ ( "pr #90 on iroh-c-ffi", "https://github.com/n0-computer/iroh-c-ffi/pull/90" )
+            [ ( "pr #90 on iroh-c-ffi, merged", "https://github.com/n0-computer/iroh-c-ffi/pull/90" )
             , ( "iroh-odin on github", "https://github.com/bazylhorsey/iroh-odin" )
             ]
       , category = Upstream
       }
-    , { name = "Lustre"
-      , tags = [ "gleam" ]
+    , { name = "linear-to-github"
+      , tags = [ "typescript" ]
       , blurb =
-            "Hayleigh Thompson's Gleam web framework. Two merged docs fixes, "
-                ++ "and PRs that run the test suite on every push to main, make "
-                ++ "the boolean attribute helper public, and check the Lustre "
-                ++ "version when a server component mounts. Plus a server "
-                ++ "component context fix that didn't land. Upkeep is hard. "
-                ++ "Apparently I do it anyway."
-      , links = [ ( "my prs on lustre", "https://github.com/lustre-labs/lustre/pulls?q=is%3Apr+author%3Abazylhorsey" ) ]
-      , category = Upstream
+            "Moves a whole Linear workspace to GitHub Issues: comments, labels, "
+                ++ "milestones, sub-issues, blocking relations and files. It plans "
+                ++ "first like Terraform, and you can stop it anywhere and run it "
+                ++ "again without duplicates."
+      , links = [ ( "source on github", "https://github.com/bazylhorsey/linear-to-github" ) ]
+      , category = Tool
       }
-    , { name = "Frigate"
-      , tags = [ "python" ]
+    , { name = "Lustre + Frigate"
+      , tags = [ "gleam", "python" ]
       , blurb =
-            "The open-source NVR. A merged fix to its auth cookie pattern, and "
-                ++ "a fix for a shared-memory leak on skipped frames that wasn't "
-                ++ "merged. Same class of bug as the day job, in someone else's "
-                ++ "codebase."
-      , links = [ ( "my prs on frigate", "https://github.com/blakeblackshear/frigate/pulls?q=is%3Apr+author%3Abazylhorsey" ) ]
-      , category = Upstream
-      }
-    , { name = "FastAPI + SQLModel template"
-      , tags = [ "python" ]
-      , blurb =
-            "An async FastAPI, SQLModel and Alembic project template with 1.2k "
-                ++ "stars. Two merged PRs in 2022: ordering by any field in the "
-                ++ "base CRUD, and a 409 for a duplicate key on create instead of "
-                ++ "throwing a 500."
-      , links = [ ( "my prs on the template", "https://github.com/vargasjona/fastapi-alembic-sqlmodel-async/pulls?q=is%3Apr+author%3Abazylhorsey" ) ]
+            "Fixes in other people's codebases. Two merged in Lustre, Hayleigh "
+                ++ "Thompson's Gleam web framework. One merged in Frigate, the "
+                ++ "open-source NVR, for its auth cookie pattern. Upkeep is "
+                ++ "hard. Apparently I do it anyway."
+      , links =
+            [ ( "my prs on lustre", "https://github.com/lustre-labs/lustre/pulls?q=is%3Apr+author%3Abazylhorsey" )
+            , ( "my prs on frigate", "https://github.com/blakeblackshear/frigate/pulls?q=is%3Apr+author%3Abazylhorsey" )
+            ]
       , category = Upstream
       }
     , { name = "astonish"
@@ -253,8 +322,9 @@ work =
       , blurb =
             "An early Lovable, built as a ChatGPT plugin: describe an app and "
                 ++ "it writes the page, hosts it and hands back a URL. Demoed at "
-                ++ "the 1871 OpenAI hackathon in Chicago in May 2023, while "
-                ++ "plugins were still in developer preview."
+                ++ "1871's ChatGPT plugin hackathon in Chicago in May 2023, while "
+                ++ "plugins were still in developer preview. It got to a YC "
+                ++ "interview."
       , links = [ ( "source on github", "https://github.com/bazylhorsey/astonish" ) ]
       , category = Experiment
       }
@@ -277,8 +347,8 @@ roles =
                 ++ "has."
             , "Grew engineering from solo to nine across time zones and tripled "
                 ++ "its throughput, to about 300 merged PRs a quarter. As CISO, "
-                ++ "built the ISMS from nothing to ISO 27001:2022 and SOC 2 Type I "
-                ++ "readiness."
+                ++ "led ISO 27001:2022 certification and SOC 2 Type I readiness "
+                ++ "from zero."
             , "Designed and built the first claims agent (Claude over MCP), "
                 ++ "which grew into Claims Management, its own product line. Still "
                 ++ "hand-built core pieces that shipped: the encrypted edge OS "
@@ -316,8 +386,7 @@ roles =
                 ++ "customer frontend and the app for "
                 ++ "Match-Learn-Launch, a $175,000 Google.org Impact Challenge "
                 ++ "winner. Wound it down in 2021 and brought two of its engineers "
-                ++ "to Koloni, which I count as the best outcome any of my "
-                ++ "companies had."
+                ++ "to Koloni."
             ]
       , figures = []
       }
@@ -418,14 +487,15 @@ tracks =
 view : Model -> List (Element Msg)
 view model =
     [ hero
+    , shipped
     , claim
     , said
-    , shipped model
     , path
+    , code model
     , writing
 
     -- Off hours is hidden for now. To bring it back, uncomment this and its
-    -- link in the top bar (in Shell), and number contact 06.
+    -- link in the top bar (in Shell), and number contact 07.
     -- , band
     , contact
     ]
@@ -463,14 +533,17 @@ heroCopy =
         ]
     , Html.p [ Attr.class "lede" ]
         [ Element.text
-            ("Serial startup executive and two-time VC-backed CTO. Applied AI: agentic "
-                ++ "systems and edge inference."
+            ("Hands-on, two-time VC-backed CTO. Applied AI: agentic systems "
+                ++ "and edge inference."
             )
         ]
     , Html.p [ Attr.class "claim-line" ]
         [ Element.text
-            "I build AI that has to work in production, not in a notebook."
+            ("I build production AI from zero and deploy it on customer "
+                ++ "sites that don't cooperate."
+            )
         ]
+    , Html.ul [ Attr.class "proof" ] (List.map proofItem proof)
     , Html.div [ Attr.class "hero-actions" ]
         [ Html.a [ Attr.class "btn btn-solid", Attr.href "#work" ]
             [ Element.text "What I've shipped" ]
@@ -639,11 +712,195 @@ dgLoop =
     ]
 
 
+{-| One number and what it counts, in the hero's proof strip.
+-}
+proofItem : Metric -> Element msg
+proofItem item =
+    Html.li []
+        [ Html.b [] [ Element.text item.figure ]
+        , Html.span [] [ Element.text item.caption ]
+        ]
+
+
+{-| What shipped, straight after the hero: three cases, each under a small
+figure, then the two public write-ups that go deeper.
+-}
+shipped : Element msg
+shipped =
+    Html.section [ Attr.class "section wrap", Attr.id "work" ]
+        [ Html.p [ Attr.class "eyebrow" ] [ Element.text "01 / work" ]
+        , Html.h2 [ Attr.class "h2" ] [ Element.text "Things that exist and run." ]
+        , Html.ul [ Attr.class "cases" ] (List.indexedMap caseCard cases)
+        , groupLabel "Public deep dives"
+        , Html.div [ Attr.class "dives" ] (List.map2 dive Writing.deepDives diveNotes)
+        ]
+
+
+caseCard : Int -> Case -> Element msg
+caseCard index item =
+    Html.li [ Attr.class "case" ]
+        [ drawing (index + 2) item.drawing
+        , Html.p [ Attr.class "case-meta" ] [ Element.text item.label ]
+        , Html.h3 [] [ Element.text item.heading ]
+        , Html.p [] [ Element.text item.body ]
+        , Html.p [ Attr.class "case-result" ] [ Element.text item.result ]
+        ]
+
+
+{-| A deep dive as a card. The whole card is the link.
+-}
+dive : Writing.Post -> String -> Element msg
+dive post note =
+    Html.a [ Attr.class "dive", Attr.href post.href ]
+        [ Html.span [ Attr.class "dive-meta" ]
+            [ Element.text (post.outlet ++ " / " ++ note) ]
+        , Html.b [ Attr.class "dive-title" ] [ Element.text post.title ]
+        , Html.span [ Attr.class "dive-gist" ] [ Element.text post.gist ]
+        , Html.span [ Attr.class "dive-go" ] [ Element.text "read it →" ]
+        ]
+
+
+{-| Figs. 2 to 4: each case as a few boxes, drawn like Fig. 1 so they read
+as one set. Arrows mean something flows; boxes that only stack are layers of
+one machine. The dashed box is optional.
+-}
+drawing : Int -> Drawing -> Element msg
+drawing number kind =
+    case kind of
+        Inspection ->
+            caseFigure number
+                "INSTALLED IN A DAY"
+                ("Their cameras feed Arvist QC, which takes about one second "
+                    ++ "an item at about 96% recall. Results can go to their "
+                    ++ "WMS, which is optional."
+                )
+                (figNode Solid 22 "THEIR CAMERAS" [ plain "whatever the site already has" ]
+                    ++ figEdge 78 "video"
+                    ++ figNode Solid 102 "ARVIST QC" [ plain "~1 s an item · ", hot "~96% recall" ]
+                    ++ figEdge 158 "results"
+                    ++ figNode Dashed 182 "THEIR WMS" [ plain "optional" ]
+                )
+
+        Claims ->
+            caseFigure number
+                "EVIDENCE TO CLAIM"
+                ("Inspection evidence goes to the claims agent, Claude over "
+                    ++ "MCP, which files the claim with the carrier and runs "
+                    ++ "disputes on SLA timers."
+                )
+                (figNode Solid 22 "INSPECTION EVIDENCE" [ plain "from the QC system" ]
+                    ++ figEdge 78 "evidence"
+                    ++ figNode Solid 102 "CLAIMS AGENT" [ hot "Claude over MCP" ]
+                    ++ figEdge 158 "claim"
+                    ++ figNode Solid 182 "THE CARRIER" [ plain "disputes run on SLA timers" ]
+                )
+
+        EdgeBox ->
+            caseFigure number
+                "ONE EDGE BOX"
+                ("One edge box, as three layers. A segmentation model at 26 ms "
+                    ++ "an inference, down from 400. An encrypted OS with LUKS2, "
+                    ++ "Zero Trust tunnels and no open ports. A GPU at about "
+                    ++ "30% load, down from 100%."
+                )
+                (figNode Solid 22 "SEGMENTATION MODEL" [ hot "26 ms", plain " an inference, was 400" ]
+                    ++ figNode Solid 96 "ENCRYPTED EDGE OS" [ plain "LUKS2 · Zero Trust · no open ports" ]
+                    ++ figNode Solid 170 "THE GPU" [ hot "~30%", plain " load, was 100%" ]
+                )
+
+
+caseFigure : Int -> String -> String -> List (Element msg) -> Element msg
+caseFigure number caption description marks =
+    let
+        titleId =
+            "fig-" ++ String.fromInt number
+    in
+    Svg.svg
+        [ Attr.class "diagram diagram--case"
+        , Attr.attribute "viewBox" "0 0 280 240"
+        , Attr.attribute "role" "img"
+        , Attr.attribute "aria-labelledby" titleId
+        ]
+        (Svg.title [ Attr.id titleId ] [ Element.text description ]
+            :: svgText "dg-cap" 1 12 ("FIG. " ++ String.fromInt number ++ " / " ++ caption)
+            :: marks
+        )
+
+
+type Outline
+    = Solid
+    | Dashed
+
+
+{-| A case figure's box: Fig. 1's, a little shorter and the figure's full
+width. A dashed one has no shadow, so it reads as not always there.
+-}
+figNode : Outline -> Float -> String -> List Span -> List (Element msg)
+figNode outline y title sub =
+    (case outline of
+        Solid ->
+            [ Svg.rect
+                [ Attr.class "dg-shadow"
+                , Attr.attribute "x" "5.5"
+                , Attr.attribute "y" (num (y + 4))
+                , Attr.attribute "width" "273"
+                , Attr.attribute "height" "52"
+                ]
+                []
+            ]
+
+        Dashed ->
+            []
+    )
+        ++ [ Svg.rect
+                [ Attr.classes [ ( "dg-box", True ), ( "dg-box--dashed", outline == Dashed ) ]
+                , Attr.attribute "x" "1.5"
+                , Attr.attribute "y" (num y)
+                , Attr.attribute "width" "273"
+                , Attr.attribute "height" "52"
+                ]
+                []
+           , Svg.rect
+                [ Attr.class "dg-tick"
+                , Attr.attribute "x" "14"
+                , Attr.attribute "y" (num (y + 12))
+                , Attr.attribute "width" "8"
+                , Attr.attribute "height" "8"
+                ]
+                []
+           , svgText "dg-title" 30 (y + 21) title
+           , Svg.text
+                [ Attr.class "dg-sub", Attr.attribute "x" "14", Attr.attribute "y" (num (y + 41)) ]
+                (List.map span sub)
+           ]
+
+
+{-| A short down arrow between two of a case figure's boxes.
+-}
+figEdge : Float -> String -> List (Element msg)
+figEdge y label =
+    [ Svg.line
+        [ Attr.class "dg-edge"
+        , Attr.attribute "x1" "138"
+        , Attr.attribute "y1" (num y)
+        , Attr.attribute "x2" "138"
+        , Attr.attribute "y2" (num (y + 16))
+        ]
+        []
+    , Svg.path
+        [ Attr.class "dg-head"
+        , Attr.attribute "d" ("M132 " ++ num (y + 14) ++ " L138 " ++ num (y + 23) ++ " L144 " ++ num (y + 14) ++ " Z")
+        ]
+        []
+    , svgText "dg-label" 152 (y + 15) label
+    ]
+
+
 claim : Element msg
 claim =
     Html.section [ Attr.class "section wrap split", Attr.id "claim" ]
         [ Html.div [ Attr.class "split-head" ]
-            [ Html.p [ Attr.class "eyebrow" ] [ Element.text "01 / the claim" ]
+            [ Html.p [ Attr.class "eyebrow" ] [ Element.text "02 / the claim" ]
             , Html.h2 [ Attr.class "h2" ]
                 [ Element.text "Most AI dies in procurement and uptime, not in accuracy." ]
             ]
@@ -669,8 +926,8 @@ claim =
                         ++ "Same accuracy requirement, different bill."
                   )
                 , ( "Own the boring parts. They are what procurement reads."
-                  , "ISO 27001:2022 from a standing start. SOC 2 Type I "
-                        ++ "readiness. RLS multi-tenant Postgres. Hardened Linux on "
+                  , "ISO 27001:2022 certification from a standing start. SOC 2 "
+                        ++ "Type I readiness. RLS multi-tenant Postgres. Hardened Linux on "
                         ++ "x86, micro-x86 and ARM. That is the security "
                         ++ "questionnaire answered before it arrives. Three-minute "
                         ++ "median first response. Upkeep is hard, and it is also "
@@ -696,15 +953,28 @@ type alias Testimonial =
     }
 
 
+{-| Cut down from the originals in `TESTIMONIALS.md`, which also logs every
+cut. Words are only ever removed, never changed. The role says where we
+worked together, because a title alone doesn't.
+-}
 testimonials : List Testimonial
 testimonials =
     [ { quote =
+            "He pairs a dreamer’s creativity with a doer’s pragmatism. "
+                ++ "He’s a true problem solver who tackles issues before they "
+                ++ "surface … he’s always several moves ahead. As a leader, "
+                ++ "he is fiercely loyal to his coworkers."
+      , name = "Matthew Bronstein"
+      , role = "Head of Platform and Technology, Arvist"
+      , href = Just "https://www.linkedin.com/in/matthew-bronstein-a9230462/"
+      }
+    , { quote =
             "He helped me design critical parts of Arvist’s MLOps pipeline. "
                 ++ "… A single engineer can now keep the whole ML lifecycle "
-                ++ "running across hundreds of clients and models with minimal "
-                ++ "maintenance, where a less careful design would have needed a team."
+                ++ "running … with minimal maintenance, where a less careful "
+                ++ "design would have needed a team."
       , name = "Luís Condados"
-      , role = "ML Engineer"
+      , role = "ML Engineer, Arvist"
       , href = Just "https://www.linkedin.com/in/luis-condados/"
       }
     , { quote =
@@ -714,23 +984,15 @@ testimonials =
                 ++ "impossible.” He’ll either find a solution or make "
                 ++ "the problem regret showing up."
       , name = "Sherif Okunade"
-      , role = "Web Developer"
+      , role = "Web Developer, Arvist"
       , href = Just "https://www.linkedin.com/in/ACoAADlC9G4Bwlszm246aKubHcdIWI4ymrnp8Y4"
-      }
-    , { quote =
-            "Passionate technology leader who is constantly geeking out over the "
-                ++ "newest tech releases and figuring out how they can solve real "
-                ++ "problems."
-      , name = "Matthew Bronstein"
-      , role = "Head of Engineering"
-      , href = Just "https://www.linkedin.com/in/matthew-bronstein-a9230462/"
       }
     , { quote =
             "A natural mentor who empowers engineers. I started exploring "
                 ++ "systems programming and Rust because of an impressive project "
                 ++ "I saw on his GitHub."
       , name = "Jesse Onyekwelu"
-      , role = "Web Developer"
+      , role = "Web Developer, Arvist"
       , href = Just "https://www.linkedin.com/in/ACoAAEM91EABQb_ji6dKGuFDCIYeRoTpS9Pbk_4"
       }
     , { quote =
@@ -738,7 +1000,7 @@ testimonials =
                 ++ "commitment to excellence make him … someone you can "
                 ++ "always count on."
       , name = "Oshoke Oyati"
-      , role = "Web Development Lead"
+      , role = "Web Development Lead, Arvist"
       , href = Just "https://www.linkedin.com/in/oshoke-oyati/"
       }
     ]
@@ -810,15 +1072,18 @@ metric item =
         ]
 
 
-shipped : Model -> Element Msg
-shipped model =
-    Html.section [ Attr.class "section wrap", Attr.id "work" ]
-        [ Html.p [ Attr.class "eyebrow" ] [ Element.text "02 / work" ]
-        , Html.h2 [ Attr.class "h2" ] [ Element.text "Things that exist and run." ]
+{-| Open source, after the work it supports. The filter is this page's one
+piece of state besides the theme.
+-}
+code : Model -> Element Msg
+code model =
+    Html.section [ Attr.class "section wrap", Attr.id "code" ]
+        [ Html.p [ Attr.class "eyebrow" ] [ Element.text "04 / code" ]
+        , Html.h2 [ Attr.class "h2" ] [ Element.text "Built in the open." ]
         , Html.div [ Attr.class "filters" ]
             (List.map (filterButton model.filter) filters)
         , Html.ul [ Attr.class "work" ]
-            (List.map (itemCard model.filter) (visibleWork model.filter))
+            (List.map itemCard (visibleWork model.filter))
         ]
 
 
@@ -870,23 +1135,18 @@ kept filter category =
             wanted == category
 
 
-itemCard : Filter -> Item -> Element Msg
-itemCard filter item =
-    Html.li
-        [ Attr.classes
-            [ ( "card", True )
-            , ( "card-feature", item.category == Framework && filter == Everything )
-            ]
-        ]
+{-| Every card is the same size and weight. Its first link covers the whole
+card (see `.card-links` in the stylesheet), so the card can be clicked
+anywhere and the other links still work.
+-}
+itemCard : Item -> Element Msg
+itemCard item =
+    Html.li [ Attr.class "card" ]
         [ Html.div [ Attr.class "card-head" ]
             (Html.h3 [] [ Element.text item.name ]
                 :: List.map tag (item.tags ++ statusTag item.category)
             )
-        , if item.category == Framework then
-            Html.p [ Attr.class "card-quote" ] [ Element.text item.blurb ]
-
-          else
-            Html.p [] [ Element.text item.blurb ]
+        , Html.p [] [ Element.text item.blurb ]
         , if List.isEmpty item.links then
             Html.span [] []
 
@@ -968,7 +1228,7 @@ figures items =
 writing : Element msg
 writing =
     section "writing"
-        "04 / writing & talking"
+        "05 / writing & talking"
         "Said out loud, on the record."
         [ groupLabel "Deep dives"
         , Writing.list Writing.deepDives
@@ -1029,7 +1289,7 @@ band : Element msg
 band =
     Html.section [ Attr.class "band", Attr.id "band" ]
         [ Html.div [ Attr.class "wrap band-in" ]
-            [ Html.p [ Attr.class "eyebrow" ] [ Element.text "05 / off the clock" ]
+            [ Html.p [ Attr.class "eyebrow" ] [ Element.text "06 / off the clock" ]
             , Html.h2 [ Attr.class "band-name" ] [ Element.text "The Comedowns" ]
             , Html.p [ Attr.class "band-sub" ]
                 [ Element.text
@@ -1073,7 +1333,7 @@ track index title =
 contact : Element msg
 contact =
     Html.section [ Attr.class "section wrap", Attr.id "contact" ]
-        [ Html.p [ Attr.class "eyebrow" ] [ Element.text "05 / contact" ]
+        [ Html.p [ Attr.class "eyebrow" ] [ Element.text "06 / contact" ]
         , Html.h2 [ Attr.class "h2" ] [ Element.text "Got something worth breaking?" ]
         , Html.p [ Attr.class "contact-lede" ]
             [ Element.text

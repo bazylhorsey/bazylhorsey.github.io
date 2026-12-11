@@ -177,9 +177,12 @@ topbar home theme =
                             "/"
                         )
                     )
-                    [ ( "#claim", "claim" )
-                    , ( "#work", "work" )
+                    -- In the order of the page. The stylesheet drops "claim"
+                    -- on the narrowest phones, where six don't fit a row.
+                    [ ( "#work", "work" )
+                    , ( "#claim", "claim" )
                     , ( "#path", "path" )
+                    , ( "#code", "code" )
                     , ( "#writing", "writing" )
 
                     -- , ( "#band", "off hours" )
@@ -228,7 +231,8 @@ foot =
                 [ Element.text
                     ("Every element on this page is a value in an Elm program. "
                         ++ "Jorn diffs the view and ships only what changed, so "
-                        ++ "there is no hand-written markup and no framework."
+                        ++ "there is no hand-written markup and no framework but "
+                        ++ "my own."
                     )
                 ]
             , Html.p [ Attr.class "foot-sub foot-fine" ]

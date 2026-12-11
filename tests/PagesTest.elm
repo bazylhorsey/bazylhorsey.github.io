@@ -69,6 +69,15 @@ workCards simulation =
         |> List.length
 
 
+{-| How many elements of the page as it stands match.
+-}
+count : Query -> Simulation model msg -> Int
+count query simulation =
+    Simulate.view simulation
+        |> Query.findAll query
+        |> List.length
+
+
 noProblems : Simulation model msg -> Expect.Expectation
 noProblems simulation =
     Simulate.history simulation
@@ -132,6 +141,44 @@ suite =
                         |> Simulate.view
                         |> Query.has (Query.tag "a" |> Query.and (Query.attribute "href" "#work"))
                         |> Expect.equal True
+            , test "every top bar link has a section to land on" <|
+                \_ ->
+                    let
+                        view =
+                            Simulate.view (start paper Main.page)
+                    in
+                    [ "work", "claim", "path", "code", "writing", "contact" ]
+                        |> List.filter
+                            (\anchor ->
+                                not
+                                    (Query.has (Query.tag "a" |> Query.and (Query.attribute "href" ("#" ++ anchor))) view
+                                        && Query.has (Query.attribute "id" anchor) view
+                                    )
+                            )
+                        |> Expect.equal []
+            , test "the hero carries four numbers" <|
+                \_ ->
+                    start paper Main.page
+                        |> count (Query.element (Query.class "proof") |> Query.child (Query.tag "li"))
+                        |> Expect.equal 4
+            , test "three cases, each under its own figure" <|
+                \_ ->
+                    let
+                        home =
+                            start paper Main.page
+                    in
+                    ( count (Query.element (Query.class "cases") |> Query.child (Query.class "case")) home
+                    , count (Query.element (Query.class "case") |> Query.child (Query.class "diagram--case")) home
+                    )
+                        |> Expect.equal ( 3, 3 )
+            , test "every card of open source has a link to open" <|
+                \_ ->
+                    let
+                        home =
+                            start paper Main.page
+                    in
+                    count (Query.element (Query.class "card") |> Query.child (Query.class "card-links")) home
+                        |> Expect.equal (workCards home)
             ]
         , describe "every page"
             (List.concat

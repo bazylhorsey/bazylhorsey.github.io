@@ -240,7 +240,7 @@ a {
 /* hero -------------------------------------------------------------- */
 
 .hero {
-  padding-block: clamp(2.6rem, 8vw, 5rem) clamp(2.6rem, 7vw, 4.5rem);
+  padding-block: clamp(2.2rem, 6vw, 3.6rem) clamp(2.6rem, 7vw, 4.5rem);
 }
 
 .hero {
@@ -354,7 +354,7 @@ html[data-theme="night"] .diagram .dg-shadow {
   display: flex;
   align-items: flex-end;
   gap: 1.1rem;
-  margin: 0 0 1.8rem;
+  margin: 0 0 1.4rem;
 }
 
 .portrait {
@@ -404,10 +404,12 @@ html[data-theme="night"] .diagram .dg-shadow {
   }
 }
 
+/* Still the loudest thing on the page, a size down from where it started so
+   the proof strip under it lands on the first screen of a laptop. */
 .name {
   margin: 0 0 0.12em;
   font-family: var(--display);
-  font-size: clamp(4.2rem, 16vw, 9.5rem);
+  font-size: clamp(4.2rem, 13vw, 7.6rem);
   font-weight: 900;
   line-height: 0.9;
   letter-spacing: -0.01em;
@@ -436,8 +438,8 @@ html[data-theme="night"] .diagram .dg-shadow {
 }
 
 .lede {
-  max-width: 34ch;
-  margin: 0 0 2.4rem;
+  max-width: 42ch;
+  margin: 0 0 1.5rem;
   font-size: clamp(1.1rem, 2.4vw, 1.42rem);
   line-height: 1.45;
   color: var(--ink-2);
@@ -445,12 +447,47 @@ html[data-theme="night"] .diagram .dg-shadow {
 }
 
 .claim-line {
-  max-width: 30ch;
-  margin: 0 0 2.4rem;
-  font-size: clamp(1.35rem, 3.4vw, 2.1rem);
+  max-width: 40ch;
+  margin: 0 0 1.7rem;
+  font-size: clamp(1.3rem, 2.6vw, 1.65rem);
   font-weight: 700;
   line-height: 1.22;
   letter-spacing: -0.02em;
+}
+
+/* proof: four numbers between the claim and the buttons, so a visitor has
+   the evidence before they scroll. Figures in the display face and the
+   accent, like the tiles under each role; captions in the small sans. */
+.proof {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 1.1rem 0 1.15rem;
+  max-width: 42rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem 1.4rem;
+  border-block: var(--gap) solid var(--line);
+}
+
+.proof li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.proof b {
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 2.6vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--accent);
+}
+
+.proof span {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
 }
 
 .hero-actions {
@@ -1677,6 +1714,133 @@ html[data-theme="night"] .diagram .dg-shadow {
   }
 }
 
+/* cases ---------------------------------------------------------------
+   What shipped: three across once there is room, each a small figure over a
+   few lines and the result. They aren't links, so nothing moves on hover. */
+
+.cases {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.case {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.4rem 1.4rem 1.5rem;
+  border: var(--gap) solid var(--line);
+  background: var(--paper);
+}
+
+/* Figs. 2 to 4 use Fig. 1's marks at a card's width. The type is set a
+   little smaller in the drawing so it lands near 13px on screen. */
+.diagram.diagram--case {
+  max-width: 340px;
+  margin: 0 0 0.6rem;
+  align-self: flex-start;
+}
+
+.diagram--case .dg-title {
+  font-size: 12.5px;
+}
+
+.diagram--case .dg-cap {
+  letter-spacing: 0.12em;
+}
+
+.diagram .dg-box--dashed {
+  stroke-dasharray: 5 4;
+}
+
+.case-meta {
+  margin: 0;
+  font: 600 0.75rem/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-text);
+}
+
+.case h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.case p {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+/* The result sits at the foot of every card, whatever the text above runs
+   to, so the three line up. */
+.case .case-result {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: var(--gap) solid var(--line);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* The two public write-ups under the cases. Each card is a link, so these
+   do lift. */
+.dives {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.dive {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.3rem 1.4rem 1.4rem;
+  border: var(--gap) solid var(--line);
+  border-top: 4px solid var(--accent);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.14s, box-shadow 0.14s;
+}
+
+.dive:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow);
+}
+
+.dive-meta {
+  font: 600 0.75rem/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.dive-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.dive-gist {
+  max-width: 60ch;
+  font-size: 0.98rem;
+  color: var(--ink-2);
+}
+
+.dive-go {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font: 500 0.8rem/1 var(--mono);
+  color: var(--accent-text);
+}
+
 /* receipts ---------------------------------------------------------- */
 
 .nums {
@@ -1697,11 +1861,6 @@ html[data-theme="night"] .diagram .dg-shadow {
   flex-direction: column;
   justify-content: space-between;
   gap: 0.9rem;
-  transition: background 0.18s;
-}
-
-.num:hover {
-  background: var(--paper-2);
 }
 
 .num b {
@@ -1792,6 +1951,7 @@ html[data-theme="night"] .diagram .dg-shadow {
 }
 
 .card {
+  position: relative;
   min-width: 0;
   border: var(--gap) solid var(--line);
   padding: 1.5rem;
@@ -1802,14 +1962,12 @@ html[data-theme="night"] .diagram .dg-shadow {
   transition: transform 0.14s, box-shadow 0.14s, background 0.18s;
 }
 
-.card:hover {
+/* The lift says "this opens", and it does: the first link's hit area is
+   the whole card (below). Keyboard focus on any of its links lifts it too. */
+.card:hover,
+.card:focus-within {
   transform: translate(-3px, -3px);
   box-shadow: var(--shadow);
-}
-
-.card-feature {
-  grid-column: 1 / -1;
-  background: var(--paper-2);
 }
 
 .card-head {
@@ -1832,14 +1990,6 @@ html[data-theme="night"] .diagram .dg-shadow {
   max-width: 66ch;
 }
 
-.card-quote {
-  font-size: 1.05rem;
-  line-height: 1.55;
-  color: var(--ink) !important;
-  border-left: 3px solid var(--accent);
-  padding-left: 1rem;
-}
-
 .tag {
   font: 600 0.66rem/1 var(--mono);
   text-transform: uppercase;
@@ -1860,6 +2010,19 @@ html[data-theme="night"] .diagram .dg-shadow {
 
 .card-links .link {
   margin-top: 0;
+}
+
+/* Click anywhere on a card and its first link opens. The others sit above
+   that layer and still go where they say. */
+.card-links .link:first-child::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card-links .link:not(:first-child) {
+  position: relative;
+  z-index: 1;
 }
 
 .link {
@@ -2310,8 +2473,34 @@ html[data-theme="night"] .diagram .dg-shadow {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-  .work {
+  .work,
+  .dives {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Three cases across need about 1100px to keep their figures at full size.
+   Under that they stack, and down to a tablet each one puts its figure
+   beside its text instead of above it. */
+@media (max-width: 1099px) {
+  .cases {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1099px) {
+  .case {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    column-gap: 2rem;
+    align-content: start;
+  }
+  .case .diagram--case {
+    grid-row: 1 / span 4;
+    margin: 0;
+  }
+  .case .case-result {
+    margin-top: 0.4rem;
   }
 }
 
@@ -2391,7 +2580,14 @@ html[data-theme="night"] .diagram .dg-shadow {
     width: 100%;
   }
   .hero {
-    padding-top: 2.6rem;
+    padding-top: 1.8rem;
+  }
+  .proof {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .case,
+  .dive {
+    padding-inline: 1.1rem;
   }
   .btn {
     flex: 1 1 auto;

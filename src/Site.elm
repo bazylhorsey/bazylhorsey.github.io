@@ -180,15 +180,15 @@ home =
     , path = "/"
     , title = "Bazyl Horsey: applied AI, agentic systems, edge inference"
     , description =
-        "Bazyl Horsey, serial startup executive and two-time VC-backed CTO in "
-            ++ "Chicago. Applied AI, agentic systems and edge inference that has to "
-            ++ "work in production."
+        "Bazyl Horsey, hands-on, two-time VC-backed CTO in Chicago. Production "
+            ++ "AI built from zero and deployed on customer sites: agentic "
+            ++ "systems and edge inference."
     , preview =
-        "Serial startup executive and two-time VC-backed CTO. I build AI that has "
-            ++ "to work in production, not in a notebook. Chicago, IL."
+        "Hands-on, two-time VC-backed CTO. I build production AI from zero and "
+            ++ "deploy it on customer sites that don't cooperate. Chicago, IL."
     , imageAlt =
-        "Bazyl Horsey. Serial startup executive and two-time VC-backed CTO. "
-            ++ "Applied AI, agentic systems, edge inference."
+        "Bazyl Horsey. Hands-on, two-time VC-backed CTO. Production AI on "
+            ++ "customer sites that don't cooperate."
     , kind = "website"
     , schema = \_ -> [ website, person ]
     , updated = "2026-12-11"
@@ -286,8 +286,8 @@ person =
         , ( "jobTitle", Encode.string "Startup CTO" )
         , ( "description"
           , Encode.string
-                ("Serial startup executive and two-time VC-backed CTO. Applied AI: "
-                    ++ "agentic systems and edge inference."
+                ("Hands-on, two-time VC-backed CTO. Applied AI: agentic systems "
+                    ++ "and edge inference."
                 )
           )
         , ( "email", Encode.string "mailto:bhorsey16@gmail.com" )
