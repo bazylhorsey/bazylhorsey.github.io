@@ -282,7 +282,8 @@ roles =
       , body =
             [ "Techstars '22, then a $4M seed led by Rackhouse. Took the "
                 ++ "platform from first commit to about twenty customer "
-                ++ "deployments across five product lines, then led the "
+                ++ "deployments across five product lines, including C.H. "
+                ++ "Robinson, Nestlé, JTEKT and Neovia. Then led the "
                 ++ "plug-and-play inspection product behind the pivot: installs "
                 ++ "in a day, works with the cameras and systems a site already "
                 ++ "has."
@@ -321,9 +322,10 @@ roles =
       , org = "Levity"
       , title = "CEO"
       , body =
-            [ "First startup out of Buena Vista's Foundry incubator: a team of "
-                ++ "six plus contractors building client apps, including a "
-                ++ "neuroscience startup's customer frontend and the app for "
+            [ "First startup out of Buena Vista's Foundry incubator. Sold and "
+                ++ "scoped the client work, then led a team of six plus "
+                ++ "contractors to build it, including Immersion Neuroscience's "
+                ++ "customer frontend and the app for "
                 ++ "Match-Learn-Launch, a $175,000 Google.org Impact Challenge "
                 ++ "winner. Wound it down in 2021 and brought two of its engineers "
                 ++ "to Koloni, which I count as the best outcome any of my "
