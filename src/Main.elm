@@ -788,7 +788,7 @@ drawing number kind =
                     ++ "MCP, which files the claim with the carrier and runs "
                     ++ "disputes on SLA timers."
                 )
-                (figNode Solid 22 "INSPECTION EVIDENCE" [ plain "from the QC system" ]
+                (figNode Solid 22 "INSPECTION EVIDENCE" [ plain "from inspections" ]
                     ++ figEdge 78 "evidence"
                     ++ figNode Solid 102 "CLAIMS AGENT" [ hot "Claude over MCP" ]
                     ++ figEdge 158 "claim"
