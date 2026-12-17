@@ -460,7 +460,6 @@ view model =
                 [ Element.text "How to boot an air-gapped GPU node so the model and the customer's data never touch memory until the machine proves what it is." ]
             , Html.p [ Attr.class "essay-byline" ]
                 [ Html.b [] [ Element.text "Bazyl Horsey" ]
-                , Html.span [] [ Element.text "Chicago, IL" ]
                 ]
             ]
         , Html.div [ Attr.class "essay-body" ]

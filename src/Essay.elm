@@ -177,7 +177,6 @@ view =
             , Html.p [ Attr.class "essay-dek" ] [ Element.text dek ]
             , Html.p [ Attr.class "essay-byline" ]
                 [ Html.b [] [ Element.text "Bazyl Horsey" ]
-                , Html.span [] [ Element.text "Chicago, IL" ]
                 ]
             , Html.a [ Attr.class "link", Attr.href pdf ] [ Element.text "read it as a PDF" ]
             ]

@@ -341,7 +341,7 @@ work =
       , blurb =
             "An early Lovable, built as a ChatGPT plugin: describe an app and "
                 ++ "it writes the page, hosts it and hands back a URL. Demoed at "
-                ++ "1871's ChatGPT plugin hackathon in Chicago in May 2023, while "
+                ++ "1871's ChatGPT plugin hackathon in May 2023, while "
                 ++ "plugins were still in developer preview. It got to a YC "
                 ++ "interview."
       , links = [ ( "source on github", "https://github.com/bazylhorsey/astonish" ) ]
@@ -353,7 +353,7 @@ work =
 roles : List Role
 roles =
     [ { span = "2023→2026"
-      , place = "Chicago, IL"
+      , place = ""
       , org = "Arvist"
       , title = "CTO"
       , body =
@@ -377,7 +377,7 @@ roles =
       , figures = metrics
       }
     , { span = "2019→2022"
-      , place = "Chicago, IL"
+      , place = ""
       , org = "Koloni"
       , title = "Software Manager → Application Manager → CTO"
       , body =
@@ -538,10 +538,6 @@ heroCopy =
             , Attr.width 100
             , Attr.height 100
             , Attr.attribute "decoding" "async"
-            ]
-        , Html.p [ Attr.class "status" ]
-            [ Html.span [ Attr.class "dot" ] []
-            , Element.text "Chicago, IL"
             ]
         ]
     , Html.h1 [ Attr.class "name" ]
@@ -1217,9 +1213,14 @@ roleItem : Role -> Element msg
 roleItem role =
     Html.li []
         [ Html.div [ Attr.class "path-when" ]
-            [ Html.b [] [ Element.text role.span ]
-            , Html.span [] [ Element.text role.place ]
-            ]
+            (Html.b [] [ Element.text role.span ]
+                :: (if String.isEmpty role.place then
+                        []
+
+                    else
+                        [ Html.span [] [ Element.text role.place ] ]
+                   )
+            )
         , Html.div [ Attr.class "path-what" ]
             (Html.h3 []
                 -- The space keeps the heading's text "Arvist CTO", not

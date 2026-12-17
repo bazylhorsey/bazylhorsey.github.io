@@ -218,7 +218,6 @@ view =
             , Html.p [ Attr.class "study-dek" ] [ Element.text dek ]
             , Html.p [ Attr.class "essay-byline" ]
                 [ Html.b [] [ Element.text "Bazyl Horsey" ]
-                , Html.span [] [ Element.text "Chicago, IL" ]
                 ]
             ]
         , Html.div [ Attr.class "essay-body" ]

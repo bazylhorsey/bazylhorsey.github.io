@@ -101,14 +101,7 @@ hero on the home page changes.
 -}
 nameCard : List (Element msg)
 nameCard =
-    [ Html.div [ Attr.class "top" ]
-        [ Html.span [] []
-        , Html.span [ Attr.class "chip" ]
-            [ Html.span [ Attr.class "dot" ] []
-            , Html.span [] [ Element.text "Chicago, IL" ]
-            ]
-        ]
-    , Html.h1 [ Attr.class "name" ]
+    [ Html.h1 [ Attr.class "name" ]
         [ Element.text "Bazyl Horsey"
         , Html.span [ Attr.class "caret" ] []
         ]

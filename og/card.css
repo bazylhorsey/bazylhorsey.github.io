@@ -70,6 +70,8 @@ body {
   text-transform: uppercase;
   white-space: nowrap;
 }
+/* Nothing sits above the name on the home card, so it keeps the room the location chip used to take. */
+.name:first-child { margin-top: 83px; }
 .caret {
   display: inline-block;
   width: 0.13em;

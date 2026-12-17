@@ -184,12 +184,12 @@ home =
     , path = "/"
     , title = "Bazyl Horsey: applied AI, agentic systems, edge inference"
     , description =
-        "Bazyl Horsey, hands-on, two-time VC-backed CTO in Chicago. Production "
+        "Bazyl Horsey, hands-on, two-time VC-backed CTO. Production "
             ++ "AI built from zero and deployed on customer sites: agentic "
             ++ "systems and edge inference."
     , preview =
         "Hands-on, two-time VC-backed CTO. I build production AI from zero and "
-            ++ "deploy it on customer sites that don't cooperate. Chicago, IL."
+            ++ "deploy it on customer sites that don't cooperate."
     , image = nameCard
     , imageAlt =
         "Bazyl Horsey. Hands-on, two-time VC-backed CTO. Production AI on "
@@ -314,14 +314,6 @@ person =
                 )
           )
         , ( "email", Encode.string "mailto:bhorsey16@gmail.com" )
-        , ( "address"
-          , Encode.object
-                [ ( "@type", Encode.string "PostalAddress" )
-                , ( "addressLocality", Encode.string "Chicago" )
-                , ( "addressRegion", Encode.string "IL" )
-                , ( "addressCountry", Encode.string "US" )
-                ]
-          )
         , ( "alumniOf"
           , Encode.object
                 [ ( "@type", Encode.string "CollegeOrUniversity" )

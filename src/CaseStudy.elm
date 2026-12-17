@@ -611,7 +611,6 @@ view model =
                 [ Element.text "How to analyze the ROI of computer vision working next to human inspectors in industrial quality control. With a model you can push on." ]
             , Html.p [ Attr.class "essay-byline" ]
                 [ Html.b [] [ Element.text "Bazyl Horsey" ]
-                , Html.span [] [ Element.text "Chicago, IL" ]
                 ]
             ]
         , Html.div [ Attr.class "essay-body" ]

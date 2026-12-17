@@ -373,10 +373,6 @@ html[data-theme="night"] .diagram .dg-shadow {
   filter: saturate(0.88) contrast(1.03);
 }
 
-.byline .status {
-  margin: 0;
-}
-
 .status {
   display: inline-flex;
   align-items: center;
