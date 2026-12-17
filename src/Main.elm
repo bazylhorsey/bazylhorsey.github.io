@@ -215,12 +215,31 @@ diveNotes =
 
 
 {-| Open source, in the order someone hiring for applied AI should meet it:
-vision and agent tooling first, then the rest. A blurb is two or three
+the accepted Rust std API first as proof of depth, then vision and agent
+tooling, then the rest. A blurb is two or three
 sentences, and a link to a pull request says whether it's merged.
 -}
 work : List Item
 work =
-    [ { name = "Roboflow"
+    [ { name = "std::io::parse_line"
+      , tags = [ "rust", "std" ]
+      , blurb =
+            "Python's input() for Rust's standard library: read a line, parse "
+                ++ "it into any type. Three years after my 2023 feature request, "
+                ++ "the Rust libs team accepted my proposal in December 2026, and "
+                ++ "I'm writing the implementation. I also proposed a follow-up for "
+                ++ "any reader, co-authored the RFC for input! macros on top, and "
+                ++ "ship the same API on stable as prompt-rust."
+      , links =
+            [ ( "acp #970, accepted", "https://github.com/rust-lang/libs-team/issues/970" )
+            , ( "pr #167662, in review", "https://github.com/rust-lang/rust/pull/167662" )
+            , ( "follow-up, acp #979", "https://github.com/rust-lang/libs-team/issues/979" )
+            , ( "rfc 3799, co-author", "https://github.com/rust-lang/rfcs/pull/3799" )
+            , ( "prompt-rust on crates.io", "https://crates.io/crates/prompt-rust" )
+            ]
+      , category = Upstream
+      }
+    , { name = "Roboflow"
       , tags = [ "python" ]
       , blurb =
             "Roboflow's open-source inference server. Merged: two QR code "
@@ -236,14 +255,19 @@ work =
             ]
       , category = Upstream
       }
-    , { name = "mcp-server-obsidian"
-      , tags = [ "typescript", "22 stars" ]
+    , { name = "Lustre"
+      , tags = [ "gleam" ]
       , blurb =
-            "An MCP server that connects local and remote Obsidian vaults to "
-                ++ "desktop AI tools: multi-vault switching, graph analysis, hybrid "
-                ++ "search and backlinks."
-      , links = [ ( "source on github", "https://github.com/bazylhorsey/mcp-server-obsidian" ) ]
-      , category = Tool
+            "Hayleigh Thompson's Gleam web framework. Two merged, in its docs "
+                ++ "and examples. Four in review: a server component fix so "
+                ++ "deregistered subjects get demonitored, a version check when a "
+                ++ "server component mounts, a public boolean_attribute, and tests "
+                ++ "on every push to main."
+      , links =
+            [ ( "my prs on lustre", "https://github.com/lustre-labs/lustre/pulls?q=is%3Apr+author%3Abazylhorsey" )
+            , ( "pr #524, in review", "https://github.com/lustre-labs/lustre/pull/524" )
+            ]
+      , category = Upstream
       }
     , { name = "Jorn"
       , tags = [ "elm", "1.0" ]
@@ -256,6 +280,15 @@ work =
       , links = [ ( "source on github", "https://github.com/bazylhorsey/jorn" ) ]
       , category = Framework
       }
+    , { name = "mcp-server-obsidian"
+      , tags = [ "typescript", "22 stars" ]
+      , blurb =
+            "An MCP server that connects local and remote Obsidian vaults to "
+                ++ "desktop AI tools: multi-vault switching, graph analysis, hybrid "
+                ++ "search and backlinks."
+      , links = [ ( "source on github", "https://github.com/bazylhorsey/mcp-server-obsidian" ) ]
+      , category = Tool
+      }
     , { name = "memkv"
       , tags = [ "c", "postgres" ]
       , blurb =
@@ -266,20 +299,6 @@ work =
                 ++ "true. Runs on Postgres 17, 18 and 19 with no restart."
       , links = [ ( "source on github", "https://github.com/bazylhorsey/memkv" ) ]
       , category = Tool
-      }
-    , { name = "prompt-rust"
-      , tags = [ "rust" ]
-      , blurb =
-            "Python's input() for Rust, on crates.io: print a prompt, read a "
-                ++ "line, parse it into any type. It started as my 2023 feature "
-                ++ "request (rust-lang/rust#117852) and is now my API change "
-                ++ "proposal for the standard library, nominated for the libs "
-                ++ "team to discuss."
-      , links =
-            [ ( "source on github", "https://github.com/bazylhorsey/prompt-rust" )
-            , ( "the acp, libs-team #970", "https://github.com/rust-lang/libs-team/issues/970" )
-            ]
-      , category = Upstream
       }
     , { name = "iroh"
       , tags = [ "rust", "odin" ]
@@ -304,16 +323,16 @@ work =
       , links = [ ( "source on github", "https://github.com/bazylhorsey/linear-to-github" ) ]
       , category = Tool
       }
-    , { name = "Lustre + Frigate"
-      , tags = [ "gleam", "python" ]
+    , { name = "Frigate + FastAPI"
+      , tags = [ "python" ]
       , blurb =
-            "Fixes in other people's codebases. Two merged in Lustre, Hayleigh "
-                ++ "Thompson's Gleam web framework. One merged in Frigate, the "
-                ++ "open-source NVR, for its auth cookie pattern. Upkeep is "
-                ++ "hard. Apparently I do it anyway."
+            "One merged in Frigate, the open-source NVR, for its auth "
+                ++ "cookie pattern. Two merged in an async FastAPI + SQLModel "
+                ++ "template: ordering in its base CRUD and a 409 on duplicate "
+                ++ "keys. Upkeep is hard. Apparently I do it anyway."
       , links =
-            [ ( "my prs on lustre", "https://github.com/lustre-labs/lustre/pulls?q=is%3Apr+author%3Abazylhorsey" )
-            , ( "my prs on frigate", "https://github.com/blakeblackshear/frigate/pulls?q=is%3Apr+author%3Abazylhorsey" )
+            [ ( "my prs on frigate", "https://github.com/blakeblackshear/frigate/pulls?q=is%3Apr+author%3Abazylhorsey" )
+            , ( "my prs on the template", "https://github.com/vargasjona/fastapi-alembic-sqlmodel-async/pulls?q=is%3Apr+author%3Abazylhorsey" )
             ]
       , category = Upstream
       }
@@ -1080,6 +1099,12 @@ code model =
     Html.section [ Attr.class "section wrap", Attr.id "code" ]
         [ Html.p [ Attr.class "eyebrow" ] [ Element.text "04 / code" ]
         , Html.h2 [ Attr.class "h2" ] [ Element.text "Built in the open." ]
+        , Html.p [ Attr.class "code-lede" ]
+            [ Element.text
+                ("From an API accepted for Rust's standard library to fixes in "
+                    ++ "the frameworks and inference servers I run."
+                )
+            ]
         , Html.div [ Attr.class "filters" ]
             (List.map (filterButton model.filter) filters)
         , Html.ul [ Attr.class "work" ]
