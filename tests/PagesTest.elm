@@ -34,12 +34,26 @@ start flags page =
 
 paper : Value
 paper =
-    Encode.object []
+    Encode.object [ ( "saved", Encode.null ), ( "dark", Encode.bool False ) ]
 
 
 night : Value
 night =
-    Encode.object [ ( "dark", Encode.bool True ) ]
+    Encode.object [ ( "saved", Encode.null ), ( "dark", Encode.bool True ) ]
+
+
+{-| A visitor whose OS is dark but who picked paper last time.
+-}
+savedPaper : Value
+savedPaper =
+    Encode.object [ ( "saved", Encode.string "paper" ), ( "dark", Encode.bool True ) ]
+
+
+{-| The flags the build renders the HTML with: none.
+-}
+built : Value
+built =
+    Encode.object []
 
 
 theme : Query
@@ -241,9 +255,25 @@ everyPage name page =
             start paper page
                 |> showsTheme
                 |> Expect.equal ( "paper", "night" )
-    , test (name ++ " starts at night for a visitor who picked it") <|
+    , test (name ++ " starts at night for a dark-mode visitor") <|
         \_ ->
             start night page
+                |> showsTheme
+                |> Expect.equal ( "night", "day" )
+    , test (name ++ " keeps a saved pick over the OS") <|
+        \_ ->
+            start savedPaper page
+                |> showsTheme
+                |> Expect.equal ( "paper", "night" )
+    , test (name ++ " is built without a theme, for the stylesheet to pick") <|
+        \_ ->
+            start built page
+                |> showsTheme
+                |> Expect.equal ( "unset", "night" )
+    , test (name ++ " switches from the built page to night") <|
+        \_ ->
+            start built page
+                |> Simulate.click theme
                 |> showsTheme
                 |> Expect.equal ( "night", "day" )
     , test (name ++ " switches the theme and back") <|
@@ -269,6 +299,9 @@ showsTheme simulation =
 
             else if Query.matches (Query.class "page--paper") view then
                 "paper"
+
+            else if Query.matches (Query.class "page--unset") view then
+                "unset"
 
             else
                 "neither"

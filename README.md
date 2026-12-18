@@ -169,6 +169,10 @@ anywhere.
    applies to the copy in here too.
 8. **Use the element helpers.** Since Jorn v0.1, `Jorn.Element.Html` has a
    function for every HTML element, so write `Html.blockquote`, not
-   `Element.element "blockquote"`. Anything that belongs to the browser rather
-   than the tree (the theme on `<html>`, scrolling the testimonial strip) goes
-   out as an `Effect.client` that the page script in `src/Site.elm` registers.
+   `Element.element "blockquote"`.
+9. **Elm first.** The theme and the testimonial strip are Elm: the stylesheet
+   colors `<html>` from the page's theme class, and the strip scrolls with
+   `Browser.Dom`. The only JavaScript, in `src/Site.elm`, is what Elm has no
+   API for: reading and saving the theme in the browser's storage (one line
+   in the head, so a saved pick shows from the first paint), and the
+   `start` call that hands the page to Jorn.

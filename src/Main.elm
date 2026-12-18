@@ -23,6 +23,7 @@ flags the page later starts this program with.
 
 -}
 
+import Browser.Dom as Dom
 import Jorn
 import Jorn.Attribute as Attr
 import Jorn.Effect as Effect exposing (Effect)
@@ -32,6 +33,7 @@ import Jorn.Element.Svg as Svg
 import Jorn.Event as Events
 import Json.Encode as Encode exposing (Value)
 import Shell
+import Task
 import Writing
 
 
@@ -52,21 +54,39 @@ type Filter
 
 
 type alias Model =
-    { filter : Filter }
+    { filter : Filter
+    , said : Maybe Nudge
+    }
+
+
+{-| Where the last arrow press sent the testimonial strip. The view sets the
+strip's `scrollLeft` to `target`. `count` only makes each press's value a
+half pixel different from the last, so a press always reaches the page, even
+one that asks for the same place as the one before because the visitor
+swiped back in between. Snapping lands the strip on the card either way.
+-}
+type alias Nudge =
+    { target : Float
+    , count : Int
+    }
 
 
 type Msg
     = PickFilter Filter
     | NudgeSaid Int
+    | Nudged (Result Dom.Error Float)
 
 
 init : Model
 init =
-    { filter = Everything }
+    { filter = Everything, said = Nothing }
 
 
-{-| Scrolling the testimonial strip belongs to the browser, not the tree, so
-it goes out as a client effect the page registers.
+{-| An arrow moves the testimonial strip one card along. Elm measures the
+strip with `Browser.Dom`, and the view sets its `scrollLeft`; the stylesheet
+makes the move smooth, unless the visitor asked for less motion, and snaps
+it to a card. (`Browser.Dom.setViewportOf` would set `scrollTop` too, which
+cancels a smooth scroll in Chrome.)
 -}
 update : Msg -> Model -> ( Model, Effect Msg )
 update msg model =
@@ -75,7 +95,31 @@ update msg model =
             ( { model | filter = filter }, Effect.none )
 
         NudgeSaid direction ->
-            ( model, Effect.client "nudgeSaid" (Encode.int direction) )
+            ( model, Effect.fromCmd (Task.attempt Nudged (nudgeStrip direction)) )
+
+        Nudged (Ok target) ->
+            let
+                count =
+                    Maybe.map .count model.said |> Maybe.withDefault 0
+            in
+            ( { model | said = Just { target = target, count = count + 1 } }, Effect.none )
+
+        Nudged (Err _) ->
+            ( model, Effect.none )
+
+
+{-| One card's step is the distance from the first card to the second, so it
+counts the gap between them, at whatever width the layout gives a card.
+-}
+nudgeStrip : Int -> Task.Task Dom.Error Float
+nudgeStrip direction =
+    Task.map3
+        (\strip first second ->
+            strip.viewport.x + toFloat direction * (second.element.x - first.element.x)
+        )
+        (Dom.getViewportOf "said-track")
+        (Dom.getElement "said-card-0")
+        (Dom.getElement "said-card-1")
 
 
 
@@ -264,9 +308,7 @@ work =
                 ++ "server component mounts, a public boolean_attribute, and tests "
                 ++ "on every push to main."
       , links =
-            [ ( "my prs on lustre", "https://github.com/lustre-labs/lustre/pulls?q=is%3Apr+author%3Abazylhorsey" )
-            , ( "pr #524, in review", "https://github.com/lustre-labs/lustre/pull/524" )
-            ]
+            [ ( "my prs on lustre", "https://github.com/lustre-labs/lustre/pulls?q=is%3Apr+author%3Abazylhorsey" ) ]
       , category = Upstream
       }
     , { name = "Jorn"
@@ -508,7 +550,7 @@ view model =
     [ hero
     , shipped
     , claim
-    , said
+    , said model.said
     , path
     , code model
     , writing
@@ -1025,8 +1067,8 @@ testimonials =
 scrolls sideways: swipe, trackpad, or the arrows. No autoplay: it sits still
 until you move it.
 -}
-said : Element Msg
-said =
+said : Maybe Nudge -> Element Msg
+said moved =
     Html.div [ Attr.class "said wrap" ]
         [ Html.div [ Attr.class "said-head" ]
             [ Html.p [ Attr.class "eyebrow" ] [ Element.text "said about working with me" ]
@@ -1037,10 +1079,17 @@ said =
             ]
         , Html.ul
             [ Attr.class "said-track"
+            , Attr.id "said-track"
+            , case moved of
+                Just { target, count } ->
+                    Attr.property "scrollLeft" (Encode.float (target + toFloat (modBy 2 count) / 2))
+
+                Nothing ->
+                    Attr.none
             , Attr.tabindex 0
             , Attr.ariaLabel "Testimonials"
             ]
-            (List.map testimonial testimonials)
+            (List.indexedMap testimonial testimonials)
         ]
 
 
@@ -1055,9 +1104,9 @@ nudge direction label glyph =
         [ Element.text glyph ]
 
 
-testimonial : Testimonial -> Element msg
-testimonial t =
-    Html.li [ Attr.class "said-card" ]
+testimonial : Int -> Testimonial -> Element msg
+testimonial index t =
+    Html.li [ Attr.class "said-card", Attr.id ("said-card-" ++ String.fromInt index) ]
         [ Html.blockquote [] [ Html.p [] [ Element.text t.quote ] ]
         , Html.p [ Attr.class "said-who" ]
             [ case t.href of

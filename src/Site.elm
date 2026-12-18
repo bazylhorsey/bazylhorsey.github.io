@@ -14,11 +14,14 @@ port module Site exposing (main)
 `jorn build` adds a hash of each script and stylesheet to the URLs that
 refer to it, so a returning visitor never gets new HTML with an old script.
 
-In the browser, each page starts the app with the same flags its HTML was
-built from, and Jorn adopts the page's HTML: every node that fits the first
-view stays and gets its handlers, so nothing on screen is rebuilt. The theme
-is the one flag the HTML can't know, so only the nodes that show it change
-for a night-mode visitor.
+In the browser, each page starts the app and Jorn adopts the page's HTML:
+every node that fits the first view stays and gets its handlers, so nothing
+on screen is rebuilt. The theme is the one flag the HTML can't know, so only
+the nodes that show it change once the app starts.
+
+The theme and the testimonial strip are Elm. The only JavaScript the site
+writes is what Elm has no API for: reading and writing the saved theme in the
+browser's storage, and the `start` call that hands the page to Jorn.
 
 -}
 
@@ -393,7 +396,8 @@ head page address =
     , og "og:image:height" "630"
     , og "og:image:alt" page.imageAlt
     , named "twitter:card" "summary_large_image"
-    , named "theme-color" "#ebe8df"
+    , chrome "light" "#ebe8df"
+    , chrome "dark" "#141210"
     ]
         ++ robots page
         ++ List.map jsonLd (page.schema address)
@@ -418,6 +422,17 @@ named key value =
     Html.meta [ Attr.name key, Attr.content value ]
 
 
+{-| The browser chrome's color, in the OS's light or dark mode.
+-}
+chrome : String -> String -> Element msg
+chrome scheme color =
+    Html.meta
+        [ Attr.name "theme-color"
+        , Attr.attribute "media" ("(prefers-color-scheme: " ++ scheme ++ ")")
+        , Attr.content color
+        ]
+
+
 {-| Only the not-found page says anything to crawlers: don't index it, but
 follow its links.
 -}
@@ -440,80 +455,49 @@ jsonLd value =
     Html.script [ Attr.type_ "application/ld+json" ] [ Element.text (Encode.encode 2 value) ]
 
 
-{-| What each page's HTML is built from. The only flag is the theme, which
-only the visitor's browser knows, so the HTML is on paper.
+{-| What each page's HTML is built from. The only flags are about the theme,
+which only the visitor's browser knows, so the HTML is `Shell.Unset`.
 -}
 flags : Value
 flags =
     Encode.object []
 
 
-{-| Runs in the head, before anything paints, so the page is already in the
-right theme when the body shows up.
+{-| Runs in the head, before anything paints: put a saved pick on `<html>`,
+so a visitor who chose against their OS never sees the other theme flash by
+before the app starts. The stylesheet does the rest, and follows the OS
+when nothing was saved.
 -}
 themeScript : String
 themeScript =
     """
-// Pick the theme before anything paints, so a dark-mode visitor never
-// sees a flash of paper. A stored choice wins; otherwise follow the OS.
-(function () {
-  var stored = null;
-  try {
-    stored = localStorage.getItem("theme");
-  } catch (e) {}
-  var dark =
-    stored === "night" ||
-    (stored === null &&
-      window.matchMedia &&
-      matchMedia("(prefers-color-scheme: dark)").matches);
-  document.documentElement.dataset.theme = dark ? "night" : "paper";
-})();
+try {
+  var saved = localStorage.getItem("theme");
+  if (saved) document.documentElement.dataset.theme = saved;
+} catch (e) {}
 """
 
 
-{-| Starts the app over the page, and registers the two client effects
-`Shell.update` and `Main.update` send: the theme on `<html>`, and scrolling
-the testimonials.
+{-| Starts the app over the page with what only the browser knows, and
+registers `save`, which `Shell.update` sends to remember the theme.
 -}
 startScript : Page -> String
 startScript page =
     """
-// Client mode: the Elm program runs right here in the page, and the same
-// patcher a server component would use applies the diffs to the DOM.
-// `start` is Jorn's runtime glue: mount, events, one render per frame.
 import { start } from "/jorn.js";
-
-const root = document.documentElement;
-const themeColor = document.querySelector('meta[name="theme-color"]');
-const paintChrome = (theme) => {
-  root.dataset.theme = theme;
-  themeColor.content = theme === "night" ? "#141210" : "#ebe8df";
-};
-paintChrome(root.dataset.theme === "night" ? "night" : "paper");
 
 start(Elm."""
         ++ page.app.program
         ++ """, document.getElementById("app"), {
-  flags: { dark: root.dataset.theme === "night" },
+  flags: {
+    saved: document.documentElement.dataset.theme || null,
+    dark: matchMedia("(prefers-color-scheme: dark)").matches,
+  },
   effects: {
-    // The theme lives in Elm. Mirror it onto <html> so the body
-    // background, overscroll and browser chrome match, and remember
-    // the visitor's choice.
-    theme: (theme) => {
-      paintChrome(theme);
+    save: ({ key, value }) => {
       try {
-        localStorage.setItem("theme", theme);
+        localStorage.setItem(key, value);
       } catch (e) {}
-    },
-    // Scrolling is the browser's job, not the tree's: move the
-    // testimonial strip one card in the direction Elm asked for.
-    nudgeSaid: (direction, { container }) => {
-      const track = container.querySelector(".said-track");
-      const card = track && track.querySelector(".said-card");
-      if (!card) return;
-      const step = card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
-      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      track.scrollBy({ left: direction * step, behavior: still ? "auto" : "smooth" });
     },
   },
 });
