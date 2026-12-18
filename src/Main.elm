@@ -308,9 +308,7 @@ work =
                 ++ "server component mounts, a public boolean_attribute, and tests "
                 ++ "on every push to main."
       , links =
-            [ ( "my prs on lustre", "https://github.com/lustre-labs/lustre/pulls?q=is%3Apr+author%3Abazylhorsey" )
-            , ( "pr #524, in review", "https://github.com/lustre-labs/lustre/pull/524" )
-            ]
+            [ ( "my prs on lustre", "https://github.com/lustre-labs/lustre/pulls?q=is%3Apr+author%3Abazylhorsey" ) ]
       , category = Upstream
       }
     , { name = "Jorn"
