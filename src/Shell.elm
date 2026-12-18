@@ -46,8 +46,13 @@ port toJorn : Value -> Cmd msg
 port fromJorn : (Value -> msg) -> Sub msg
 
 
+{-| `Unset` is the page as `jorn build` writes it, before any browser has
+said which theme it wants. The stylesheet shows it in the visitor's saved
+theme, or their OS's, until the app starts and picks one.
+-}
 type Theme
-    = Paper
+    = Unset
+    | Paper
     | Night
 
 
@@ -85,25 +90,48 @@ static content =
     }
 
 
-{-| The page passes `{ "dark": true }` when the visitor picked night last
-time, or has never picked and their OS is in dark mode. Anything else, or no
-flags at all (the headless check), starts on paper.
+{-| The page passes what only the browser knows: `saved`, the theme the
+visitor picked last time (or `null`), and `dark`, whether their OS is in dark
+mode. A saved pick wins over the OS. With neither, as in the build, the page
+is `Unset`.
 -}
 init : Page page msg -> Value -> Model page
 init page flags =
-    { theme =
-        case Decode.decodeValue (Decode.field "dark" Decode.bool) flags of
-            Ok True ->
-                Night
-
-            _ ->
-                Paper
+    { theme = pick flags
     , page = page.init
     }
 
 
-{-| The theme also lives on `<html>` (body background, browser chrome, the
-stored choice), so toggling it goes out as a client effect the page registers.
+pick : Value -> Theme
+pick flags =
+    let
+        saved =
+            Decode.decodeValue (Decode.field "saved" Decode.string) flags
+
+        dark =
+            Decode.decodeValue (Decode.field "dark" Decode.bool) flags
+    in
+    case ( saved, dark ) of
+        ( Ok "night", _ ) ->
+            Night
+
+        ( Ok "paper", _ ) ->
+            Paper
+
+        ( _, Ok True ) ->
+            Night
+
+        ( _, Ok False ) ->
+            Paper
+
+        _ ->
+            Unset
+
+
+{-| Toggling the theme only changes the view: the stylesheet colors
+`<html>` from the page's class. The pick is saved for the next page through
+`save`, the one thing about the theme Elm can't do itself, since it has no
+way to reach the browser's storage.
 -}
 update : Page page msg -> Msg msg -> Model page -> ( Model page, Effect (Msg msg) )
 update page msg model =
@@ -111,14 +139,19 @@ update page msg model =
         ToggleTheme ->
             let
                 theme =
-                    if model.theme == Paper then
-                        Night
+                    if model.theme == Night then
+                        Paper
 
                     else
-                        Paper
+                        Night
             in
             ( { model | theme = theme }
-            , Effect.client "theme" (Encode.string (themeName theme))
+            , Effect.client "save"
+                (Encode.object
+                    [ ( "key", Encode.string "theme" )
+                    , ( "value", Encode.string (themeName theme) )
+                    ]
+                )
             )
 
         PageMsg pageMsg ->
@@ -155,6 +188,9 @@ program page =
 themeName : Theme -> String
 themeName theme =
     case theme of
+        Unset ->
+            "unset"
+
         Paper ->
             "paper"
 
@@ -196,7 +232,7 @@ topbar home theme =
                 -- The button only shows the theme it switches to, so say
                 -- what pressing it does.
                 , Attr.ariaLabel
-                    (if theme == Paper then
+                    (if theme /= Night then
                         "Switch to the night theme"
 
                      else
@@ -205,7 +241,7 @@ topbar home theme =
                 , Events.onClick ToggleTheme
                 ]
                 [ Element.text
-                    (if theme == Paper then
+                    (if theme /= Night then
                         "night"
 
                      else
