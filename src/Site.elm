@@ -10,6 +10,8 @@ port module Site exposing (main)
   - each page's program, compiled to a script of its own (`/main.js` for
     the home page), next to Jorn's patcher at `/jorn.js`
   - a sitemap, made from the same list as the pages
+  - Trustcore's landing page at `/trustcore/`, with a head of its own and
+    none of the portfolio's frame, unlisted until it's ready to be found
 
 `jorn build` adds a hash of each script and stylesheet to the URLs that
 refer to it, so a returning visitor never gets new HTML with an old script.
@@ -39,6 +41,7 @@ import NotFound
 import PhantomZone
 import Shell
 import StudyPage
+import Trustcore
 import Url
 import Wheel
 import WheelPage
@@ -58,7 +61,7 @@ main : Static.Program
 main =
     Static.site toJorn
         { url = site
-        , pages = List.map render pages
+        , pages = List.map render pages ++ [ trustcore ]
         , assets =
             [ Static.copy "public" "/"
 
@@ -71,6 +74,7 @@ main =
             , Static.compile "src/WheelPage.elm" "/wheel.js"
             , Static.compile "src/WritingIndex.elm" "/writing.js"
             , Static.compile "src/NotFound.elm" "/notfound.js"
+            , Static.compile "src/TrustcorePage.elm" "/trustcore/app.js"
             , Static.file "/sitemap.xml" sitemap
             ]
         }
@@ -498,6 +502,91 @@ start(Elm."""
       try {
         localStorage.setItem(key, value);
       } catch (e) {}
+    },
+  },
+});
+"""
+
+
+
+-- TRUSTCORE
+
+
+{-| Trustcore's landing page. It is the company's page, not a piece of mine,
+so it has its own head, stylesheet, icon and share card, and none of the
+portfolio's frame or theme script.
+
+It is unlisted until it's ready to be found: it isn't one of `pages`, so
+it stays out of the sitemap, it asks search engines not to index it, and
+nothing else on the site links to it (`tests/TrustcoreTest.elm` checks).
+-}
+trustcore : Static.Page
+trustcore =
+    Static.page Trustcore.path
+        (\url ->
+            Html.html [ Attr.lang "en" ]
+                [ Html.head [] (trustcoreHead (Url.toString url))
+                , Html.body []
+                    [ Html.div [ Attr.id "app" ] [ Element.map (\_ -> ()) (Trustcore.view Trustcore.init) ]
+                    , Html.script [ Attr.src "/trustcore/app.js" ] []
+                    , Html.script [ Attr.type_ "module" ] [ Element.text trustcoreStart ]
+                    ]
+                ]
+        )
+
+
+trustcoreHead : String -> List (Element msg)
+trustcoreHead address =
+    [ Html.meta [ Attr.charset "utf-8" ]
+    , named "viewport" "width=device-width, initial-scale=1"
+    , Html.title [] [ Element.text Trustcore.title ]
+    , named "description" Trustcore.description
+    , named "robots" "noindex, nofollow"
+    , named "color-scheme" "light"
+    , named "theme-color" "#0A1F35"
+    , og "og:type" "website"
+    , og "og:site_name" "Trustcore"
+    , og "og:title" Trustcore.title
+    , og "og:description" Trustcore.description
+    , og "og:url" address
+    , og "og:image" (site ++ "/og/trustcore.png")
+    , og "og:image:width" "1200"
+    , og "og:image:height" "630"
+    , og "og:image:alt" "Trustcore. AI that stays in the office. Proof anyone can check."
+    , named "twitter:card" "summary_large_image"
+    , Html.link [ Attr.rel "icon", Attr.href "/trustcore/favicon.svg", Attr.type_ "image/svg+xml" ]
+    , Html.link [ Attr.rel "icon", Attr.href "/trustcore/favicon-48.png", Attr.type_ "image/png", Attr.sizes "48x48" ]
+    , Html.link [ Attr.rel "apple-touch-icon", Attr.href "/trustcore/apple-touch-icon.png" ]
+    , font "/trustcore/fonts/instrument-serif.woff2"
+    , font "/trustcore/fonts/inter-tight.woff2"
+    , Html.link [ Attr.rel "stylesheet", Attr.href "/trustcore/trustcore.css" ]
+    ]
+
+
+font : String -> Element msg
+font href =
+    Html.link
+        [ Attr.rel "preload"
+        , Attr.href href
+        , Attr.as_ "font"
+        , Attr.type_ "font/woff2"
+        , Attr.crossorigin "anonymous"
+        ]
+
+
+{-| Starts the page over its HTML, and registers `copy`, which
+`Trustcore.update` sends when a visitor copies the command that runs the
+demo. The clipboard is the one thing on the page Elm can't reach.
+-}
+trustcoreStart : String
+trustcoreStart =
+    """
+import { start } from "/jorn.js";
+
+start(Elm.TrustcorePage, document.getElementById("app"), {
+  effects: {
+    copy: ({ text }) => {
+      navigator.clipboard?.writeText(text).catch(() => {});
     },
   },
 });

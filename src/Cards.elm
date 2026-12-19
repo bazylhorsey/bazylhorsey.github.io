@@ -20,6 +20,7 @@ import Jorn.Element.Html as Html
 import Jorn.Static as Static
 import Json.Encode exposing (Value)
 import PhantomZone
+import Trustcore
 import Wheel
 
 
@@ -33,10 +34,11 @@ main : Static.Program
 main =
     Static.site toJorn
         { url = "http://localhost:1234"
-        , pages = List.map page cards
+        , pages = List.map page cards ++ [ trustcore ]
         , assets =
             [ Static.copy "og/card.css" "/card.css"
             , Static.copy "public/fonts/bigshoulders.woff2" "/fonts/bigshoulders.woff2"
+            , Static.copy "public/trustcore" "/trustcore/"
             ]
         }
 
@@ -105,3 +107,23 @@ document card =
             ]
         , Html.body [] [ Card.view card ]
         ]
+
+
+{-| Trustcore's card, for its landing page at `/trustcore/`, drawn to
+`public/og/trustcore.png`. It isn't one of `cards`: the page is the
+company's, not a piece of mine, so the card is in Trustcore's brand and
+uses the page's own stylesheet and fonts.
+-}
+trustcore : Static.Page
+trustcore =
+    Static.page "/trustcore.html"
+        (\_ ->
+            Html.html [ Attr.lang "en" ]
+                [ Html.head []
+                    [ Html.meta [ Attr.charset "utf-8" ]
+                    , Html.title [] [ Element.text "Share card: trustcore" ]
+                    , Html.link [ Attr.rel "stylesheet", Attr.href "trustcore/trustcore.css" ]
+                    ]
+                , Html.body [ Attr.class "share-page" ] [ Trustcore.shareCard ]
+                ]
+        )

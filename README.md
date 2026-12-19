@@ -30,10 +30,13 @@ inside it, and `jorn build` writes them all to `build/`.
 │   ├── CaseStudy.elm /writing/escapes-multiply/
 │   ├── PhantomZone.elm /writing/phantom-zone-for-ai/
 │   ├── Wheel.elm     /writing/passion-of-the-wheel/
+│   ├── Trustcore.elm /trustcore/, my company's landing page (unlisted)
+│   ├── TrustcorePage.elm  its program, its own script
 │   ├── Card.elm      a share card as a view
 │   └── Cards.elm     the share cards in use, as a small site of their own
 ├── public/           the stylesheet, font, icons, share cards and crawler
-│                     files, copied as is
+│                     files, copied as is; public/trustcore/ is the
+│                     Trustcore page's own stylesheet, fonts and icons
 ├── og/               how the share cards in public/og/ are drawn, and their
 │                     stylesheet (not deployed)
 ├── tests/            every page, started and clicked in elm-test, and the
@@ -69,8 +72,9 @@ That is `jorn build`, from the same JORN commit as the Elm side. It runs
 - everything in `public/`
 - each page's program, compiled with `elm make --optimize`: `main.js` for
   the home page, `essay.js`, `study.js`, `zone.js` and `wheel.js` for the
-  writing, and `writing.js` and `notfound.js` for the index and the 404. A
-  page loads only its own, so the home page doesn't download every essay
+  writing, `writing.js` and `notfound.js` for the index and the 404, and
+  `trustcore/app.js` for the Trustcore page. A page loads only its own, so
+  the home page doesn't download every essay
 - JORN's `client/jorn.js` as `jorn.js`, so the patcher and the Elm side always
   match
 - with `--minify`, every one of those scripts minified with terser, to about
@@ -116,6 +120,11 @@ the index, the index to each piece, the not-found page back home.
 `Jorn.Dev.Query` finds what to click and what to check, by class, text and
 `aria-label`.
 
+`tests/TrustcoreTest.elm` does the same for the Trustcore page: the request
+in its hero, every step of the demo, the log check passing and failing, the
+kinds of office, and the copy button. It also checks that no page of the
+portfolio links to it.
+
 ## Preview
 
 ```bash
@@ -136,6 +145,23 @@ requests get the same tests and build, without the deploy.
 `build/` is a static folder with no server requirements, so it can also be
 uploaded anywhere by hand. Nothing in it needs API keys or fetches fonts from
 anywhere.
+
+## The Trustcore page
+
+https://bazylhorsey.github.io/trustcore/ is the landing page for Trustcore,
+my company. It is unlisted for now: it isn't in `pages`, so it isn't in the
+sitemap or `llms.txt`, it tells search engines not to index it, and nothing
+on the portfolio links to it (a test checks that). Link it by adding it to
+the top bar or the work list once it should be found.
+
+It wears Trustcore's brand, not the portfolio's, so it is the one exception
+to rules 4 and 9 below: its own stylesheet and three self-hosted typefaces
+(Instrument Serif, Inter Tight, JetBrains Mono, all OFL) in
+`public/trustcore/`, and one more JavaScript effect, `copy`, because Elm
+can't write to the clipboard. Its demo is the output of
+`go run ./examples/demo` in
+[trustcore-open](https://github.com/bazylhorsey/trustcore-open), shortened;
+change it there first. Its share card is `public/og/trustcore.png`.
 
 ## Rules for editing it
 
