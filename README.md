@@ -16,6 +16,7 @@ inside it, and `jorn build` writes them all to `build/`.
 ```
 .
 ├── elm.json          points at the JORN submodule in jorn/src
+├── tsconfig.json     checks the TypeScript against JORN's own types
 ├── jorn/             JORN, as a git submodule pinned to one commit
 ├── src/
 │   ├── Shell.elm     what every page shares: theme, top bar, footer
@@ -32,6 +33,7 @@ inside it, and `jorn build` writes them all to `build/`.
 │   ├── Wheel.elm     /writing/passion-of-the-wheel/
 │   ├── Trustcore.elm /trustcore/, my company's landing page (unlisted)
 │   ├── TrustcorePage.elm  its program, its own script
+│   ├── TrustcorePage.ts   the call that starts it, in TypeScript
 │   ├── Card.elm      a share card as a view
 │   └── Cards.elm     the share cards in use, as a small site of their own
 ├── public/           the stylesheet, font, icons, share cards and crawler
@@ -157,9 +159,13 @@ the top bar or the work list once it should be found.
 It wears Trustcore's brand, not the portfolio's, so it is the one exception
 to rule 4 below: its own stylesheet and three self-hosted typefaces
 (Instrument Serif, Inter Tight, JetBrains Mono, all OFL) in
-`public/trustcore/`. Everything it does is Elm with no effects, so its only
-JavaScript is the one-line `start` call. That's why the command that runs
-the demo has no copy button: one click selects it, in CSS. Its demo is the
+`public/trustcore/`. Everything it does is Elm with no effects. Its only
+script of its own is the `start` call, in TypeScript: `src/TrustcorePage.ts`,
+which `jorn build` compiles to `/trustcore/start.js` by taking its types
+out. `tsconfig.json` points `/jorn.js` at JORN's `client/jorn.ts`, so an
+editor or `tsc` checks it. The command that runs the demo has no copy
+button, since that would need a script of its own: one click selects it,
+in CSS. Its demo is the
 output of `go run ./examples/demo` in
 [trustcore-open](https://github.com/bazylhorsey/trustcore-open), shortened;
 change it there first. Its share card is `public/og/trustcore.png`.

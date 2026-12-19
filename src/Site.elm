@@ -75,6 +75,7 @@ main =
             , Static.compile "src/WritingIndex.elm" "/writing.js"
             , Static.compile "src/NotFound.elm" "/notfound.js"
             , Static.compile "src/TrustcorePage.elm" "/trustcore/app.js"
+            , Static.compile "src/TrustcorePage.ts" "/trustcore/start.js"
             , Static.file "/sitemap.xml" sitemap
             ]
         }
@@ -514,7 +515,9 @@ start(Elm."""
 
 {-| Trustcore's landing page. It is the company's page, not a piece of mine,
 so it has its own head, stylesheet, icon and share card, and none of the
-portfolio's frame or theme script.
+portfolio's frame or theme script. Everything it does is Elm. Its one
+script of its own, the call that starts it, is TypeScript, in
+`src/TrustcorePage.ts`, which `jorn build` compiles to `/trustcore/start.js`.
 
 It is unlisted until it's ready to be found: it isn't one of `pages`, so
 it stays out of the sitemap, it asks search engines not to index it, and
@@ -529,7 +532,7 @@ trustcore =
                 , Html.body []
                     [ Html.div [ Attr.id "app" ] [ Element.map (\_ -> ()) (Trustcore.view Trustcore.init) ]
                     , Html.script [ Attr.src "/trustcore/app.js" ] []
-                    , Html.script [ Attr.type_ "module" ] [ Element.text trustcoreStart ]
+                    , Html.script [ Attr.type_ "module", Attr.src "/trustcore/start.js" ] []
                     ]
                 ]
         )
@@ -572,20 +575,6 @@ font href =
         , Attr.type_ "font/woff2"
         , Attr.crossorigin "anonymous"
         ]
-
-
-{-| Starts the page over its HTML. That is all the JavaScript the page has:
-everything a visitor can do is in `Trustcore`, in Elm, and it needs no
-effects, so there are none to register.
--}
-trustcoreStart : String
-trustcoreStart =
-    """
-import { start } from "/jorn.js";
-
-start(Elm.TrustcorePage, document.getElementById("app"));
-"""
-
 
 
 -- SITEMAP
