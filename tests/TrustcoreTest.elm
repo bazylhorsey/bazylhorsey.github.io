@@ -25,8 +25,8 @@ import ZonePage
 
 start : Simulation Trustcore.Model Trustcore.Msg
 start =
-    Simulate.application
-        { init = \() -> ( Trustcore.init, Effect.none )
+    Simulate.simple
+        { init = Trustcore.init
         , update = Trustcore.update
         , view = Trustcore.view
         }
@@ -220,14 +220,13 @@ suite =
                         |> Simulate.click (button "Put the log back")
                         |> shows "OK"
                         |> Expect.equal True
-            , test "copying says so only where it was pressed" <|
+            , test "the command that runs it is shown in both places" <|
                 \_ ->
                     start
-                        |> Simulate.click (Query.element (Query.aria "label" "Copy the command"))
                         |> Simulate.view
-                        |> Query.findAll (Query.element (Query.class "run-copy"))
-                        |> List.map (\copy -> String.contains ">Copied<" (Element.toString copy))
-                        |> Expect.equal [ True, False ]
+                        |> Query.findAll (Query.element (Query.tag "code" |> Query.and (Query.text Trustcore.dockerCommand)))
+                        |> List.length
+                        |> Expect.equal 2
             ]
         , describe "for your office"
             [ test "starts on law firms" <|

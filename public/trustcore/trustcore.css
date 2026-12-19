@@ -1099,56 +1099,37 @@ button {
 
 .run {
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
+  align-items: baseline;
+  gap: 0.6rem;
   width: 100%;
   min-width: 0;
   max-width: 34rem;
-  padding: 0.45rem 0.45rem 0.45rem 1rem;
+  padding: 0.8rem 1rem;
   border: 1px solid var(--navy-line);
   border-radius: 10px;
   background: var(--term);
   color: var(--on-dark);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
 }
 
+.run-prompt {
+  flex: none;
+  color: var(--amber);
+  user-select: none;
+}
+
+/* One click selects the whole command, ready to copy, with no script. */
 .run code {
   flex: 1;
   min-width: 0;
-  font-family: var(--mono);
-  font-size: 0.8125rem;
+  font-family: inherit;
+  cursor: text;
+  user-select: all;
+  -webkit-user-select: all;
   /* Where the column is too narrow, the command wraps at its spaces
      instead of hiding its end. */
   overflow-wrap: anywhere;
-}
-
-.run-copy {
-  flex: none;
-  min-width: 5rem;
-  padding: 0.5rem 0.8rem;
-  border: 1px solid var(--navy-line);
-  border-radius: 7px;
-  background: var(--navy-2);
-  color: var(--on-dark);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.run-copy:hover {
-  border-color: var(--on-dark-3);
-}
-
-/* On a phone the button goes under the command, so the image name fits on
-   its own line. */
-@media (max-width: 560px) {
-  .run {
-    flex-wrap: wrap;
-    padding: 0.85rem 1rem;
-  }
-
-  .run code {
-    flex-basis: 100%;
-  }
 }
 
 .term {

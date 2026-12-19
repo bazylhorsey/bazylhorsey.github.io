@@ -3,7 +3,6 @@ module Trustcore exposing
     , Choice(..)
     , Model
     , Msg(..)
-    , Spot(..)
     , description
     , dockerCommand
     , init
@@ -42,12 +41,10 @@ Change it there and it changes here.
 -}
 
 import Jorn.Attribute as Attr
-import Jorn.Effect as Effect exposing (Effect)
 import Jorn.Element as Element exposing (Element)
 import Jorn.Element.Html as Html
 import Jorn.Element.Svg as Svg
 import Jorn.Event as Events
-import Json.Encode as Encode
 
 
 
@@ -70,20 +67,11 @@ type Audience
     | Labs
 
 
-{-| Where a copy button is. The command is the same in both places, but
-only the one that was pressed says so.
--}
-type Spot
-    = InProof
-    | ForProviders
-
-
 type alias Model =
     { choice : Choice
     , audience : Audience
     , step : Int
     , tampered : Bool
-    , copied : Maybe Spot
     }
 
 
@@ -92,7 +80,6 @@ type Msg
     | PickAudience Audience
     | GoTo Int
     | Tamper Bool
-    | CopyCommand Spot
 
 
 init : Model
@@ -101,32 +88,26 @@ init =
     , audience = LawFirms
     , step = 0
     , tampered = False
-    , copied = Nothing
     }
 
 
-{-| Copying is the one thing Elm can't do, so it goes to the page's `copy`
-effect, which `Site` registers.
+{-| Everything the page does is here, in Elm, with no effects: nothing a
+visitor can do needs the browser beyond what Jorn already handles.
 -}
-update : Msg -> Model -> ( Model, Effect Msg )
+update : Msg -> Model -> Model
 update msg model =
     case msg of
         Choose choice ->
-            ( { model | choice = choice }, Effect.none )
+            { model | choice = choice }
 
         PickAudience audience ->
-            ( { model | audience = audience }, Effect.none )
+            { model | audience = audience }
 
         GoTo index ->
-            ( { model | step = clamp 0 (List.length steps - 1) index }, Effect.none )
+            { model | step = clamp 0 (List.length steps - 1) index }
 
         Tamper tampered ->
-            ( { model | tampered = tampered }, Effect.none )
-
-        CopyCommand spot ->
-            ( { model | copied = Just spot }
-            , Effect.client "copy" (Encode.object [ ( "text", Encode.string dockerCommand ) ])
-            )
+            { model | tampered = tampered }
 
 
 
@@ -191,7 +172,7 @@ view model =
             , checked
             , options
             , pricing
-            , providers model.copied
+            , providers
             , founder
             , questions
             , closing
@@ -873,7 +854,7 @@ verify model =
                     )
                 ]
             , Html.p [ Attr.class "run-label" ] [ Element.text "Run it on your own machine:" ]
-            , runBox InProof model.copied
+            , runBox
             , Html.p [ Attr.class "fine" ]
                 [ Element.text
                     ("One command plays a whole session in a container with no network: "
@@ -951,24 +932,15 @@ tamperedLog =
     ]
 
 
-runBox : Spot -> Maybe Spot -> Element Msg
-runBox spot copied =
+{-| The command that runs the demo. There's no copy button, since the
+clipboard would need JavaScript of its own: the stylesheet makes one click
+select the whole command instead.
+-}
+runBox : Element msg
+runBox =
     Html.div [ Attr.class "run" ]
-        [ Html.code [] [ Element.text dockerCommand ]
-        , Html.button
-            [ Attr.class "run-copy"
-            , Attr.type_ "button"
-            , Attr.ariaLabel "Copy the command"
-            , Events.onClick (CopyCommand spot)
-            ]
-            [ Element.text
-                (if copied == Just spot then
-                    "Copied"
-
-                 else
-                    "Copy"
-                )
-            ]
+        [ Html.span [ Attr.class "run-prompt", Attr.ariaHidden "true" ] [ Element.text "$" ]
+        , Html.code [] [ Element.text dockerCommand ]
         ]
 
 
@@ -1288,8 +1260,8 @@ price extra figure what words =
 -- IT PROVIDERS
 
 
-providers : Maybe Spot -> Element Msg
-providers copied =
+providers : Element msg
+providers =
     Html.section [ Attr.class "band band--amber", Attr.id "providers" ]
         [ Html.div [ Attr.class "wrap" ]
             [ eyebrow "For IT providers"
@@ -1315,7 +1287,7 @@ providers copied =
                             )
                         ]
                     , Html.p [ Attr.class "run-label" ] [ Element.text "Try it before you call, with one command:" ]
-                    , runBox ForProviders copied
+                    , runBox
                     ]
                 , Html.div [ Attr.class "partner-offer" ]
                     [ Html.p [ Attr.class "label" ] [ Element.text "Founding partners get" ]

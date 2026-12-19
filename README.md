@@ -121,9 +121,9 @@ the index, the index to each piece, the not-found page back home.
 `aria-label`.
 
 `tests/TrustcoreTest.elm` does the same for the Trustcore page: the request
-in its hero, every step of the demo, the log check passing and failing, the
-kinds of office, and the copy button. It also checks that no page of the
-portfolio links to it.
+in its hero, every step of the demo, the log check passing and failing, and
+the kinds of office. It also checks that no page of the portfolio links to
+it.
 
 ## Preview
 
@@ -155,11 +155,12 @@ on the portfolio links to it (a test checks that). Link it by adding it to
 the top bar or the work list once it should be found.
 
 It wears Trustcore's brand, not the portfolio's, so it is the one exception
-to rules 4 and 9 below: its own stylesheet and three self-hosted typefaces
+to rule 4 below: its own stylesheet and three self-hosted typefaces
 (Instrument Serif, Inter Tight, JetBrains Mono, all OFL) in
-`public/trustcore/`, and one more JavaScript effect, `copy`, because Elm
-can't write to the clipboard. Its demo is the output of
-`go run ./examples/demo` in
+`public/trustcore/`. Everything it does is Elm with no effects, so its only
+JavaScript is the one-line `start` call. That's why the command that runs
+the demo has no copy button: one click selects it, in CSS. Its demo is the
+output of `go run ./examples/demo` in
 [trustcore-open](https://github.com/bazylhorsey/trustcore-open), shortened;
 change it there first. Its share card is `public/og/trustcore.png`.
 

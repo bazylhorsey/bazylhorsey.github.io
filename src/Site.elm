@@ -574,22 +574,16 @@ font href =
         ]
 
 
-{-| Starts the page over its HTML, and registers `copy`, which
-`Trustcore.update` sends when a visitor copies the command that runs the
-demo. The clipboard is the one thing on the page Elm can't reach.
+{-| Starts the page over its HTML. That is all the JavaScript the page has:
+everything a visitor can do is in `Trustcore`, in Elm, and it needs no
+effects, so there are none to register.
 -}
 trustcoreStart : String
 trustcoreStart =
     """
 import { start } from "/jorn.js";
 
-start(Elm.TrustcorePage, document.getElementById("app"), {
-  effects: {
-    copy: ({ text }) => {
-      navigator.clipboard?.writeText(text).catch(() => {});
-    },
-  },
-});
+start(Elm.TrustcorePage, document.getElementById("app"));
 """
 
 

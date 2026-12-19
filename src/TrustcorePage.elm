@@ -7,7 +7,6 @@ mine. `Trustcore` has the page itself.
 -}
 
 import Jorn
-import Jorn.Effect as Effect
 import Json.Encode exposing (Value)
 import Trustcore
 
@@ -20,10 +19,9 @@ port fromJorn : (Value -> msg) -> Sub msg
 
 main : Jorn.Program () Trustcore.Model Trustcore.Msg
 main =
-    Jorn.application
-        { init = \() -> ( Trustcore.init, Effect.none )
+    Jorn.simple
+        { init = Trustcore.init
         , update = Trustcore.update
         , view = Trustcore.view
-        , subscriptions = \_ -> Sub.none
         , ports = { toJorn = toJorn, fromJorn = fromJorn }
         }
