@@ -112,7 +112,7 @@ nameCard =
         ]
     , Html.div [ Attr.class "foot" ]
         [ Html.span []
-            ([ "Applied AI", "Agentic systems", "Edge inference" ]
+            ([ "Agentic systems", "Physical AI", "Edge inference" ]
                 |> List.map Element.text
                 |> List.intersperse (Html.i [] [ Element.text "/" ])
             )
