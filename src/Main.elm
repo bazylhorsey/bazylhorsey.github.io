@@ -394,7 +394,21 @@ work =
 
 roles : List Role
 roles =
-    [ { span = "2023→2026"
+    [ { span = "2026→now"
+      , place = "Remote"
+      , org = "Okoboji Glacier"
+      , title = "AI and Business Systems Lead (contract)"
+      , body =
+            [ "The Spirit of Okoboji: a planned nonprofit campus with a hotel, "
+                ++ "sports complex, family entertainment and an academy. Hired by "
+                ++ "the CEO and founder to design the connected systems blueprint, "
+                ++ "with HR, donors and security first. Leading discovery across "
+                ++ "all eight operations toward seven deliverables and a live "
+                ++ "pilot by February 2027."
+            ]
+      , figures = []
+      }
+    , { span = "2023→2026"
       , place = ""
       , org = "Arvist"
       , title = "CTO"
