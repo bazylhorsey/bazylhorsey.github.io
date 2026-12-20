@@ -419,7 +419,8 @@ roles =
                 ++ "and the original CI/CD."
             , "Sole technical lead on a $1M+ DoD-funded MxD ergonomic-safety AI "
                 ++ "project: built the pose prototype, fixed University at "
-                ++ "Buffalo's scoring algorithms and led the paid pilot at PPC Flex."
+                ++ "Buffalo's scoring algorithms and rolled it out at PPC Flex, "
+                ++ "which came back for a paid pilot."
             ]
       , figures = metrics
       }
