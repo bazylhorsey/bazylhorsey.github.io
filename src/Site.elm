@@ -190,11 +190,11 @@ home : Page
 home =
     { app = app "Main" "/main.js" Main.page
     , path = "/"
-    , title = "Bazyl Horsey: applied AI, agentic systems, edge inference"
+    , title = "Bazyl Horsey: applied AI, agentic systems, physical AI, edge inference"
     , description =
         "Bazyl Horsey, hands-on, two-time VC-backed CTO. Production "
             ++ "AI built from zero and deployed on customer sites: agentic "
-            ++ "systems and edge inference."
+            ++ "systems, physical AI and edge inference."
     , preview =
         "Hands-on, two-time VC-backed CTO. I build production AI from zero and "
             ++ "deploy it on customer sites that don't cooperate."
@@ -204,7 +204,7 @@ home =
             ++ "customer sites that don't cooperate."
     , kind = "website"
     , schema = \_ -> [ website, person ]
-    , updated = "2026-12-11"
+    , updated = "2026-12-20"
     , listed = True
     }
 
@@ -317,8 +317,8 @@ person =
         , ( "jobTitle", Encode.string "Startup CTO" )
         , ( "description"
           , Encode.string
-                ("Hands-on, two-time VC-backed CTO. Applied AI: agentic systems "
-                    ++ "and edge inference."
+                ("Hands-on, two-time VC-backed CTO. Applied AI: agentic systems, "
+                    ++ "physical AI and edge inference."
                 )
           )
         , ( "email", Encode.string "mailto:bhorsey16@gmail.com" )
@@ -331,6 +331,7 @@ person =
         , ( "knowsAbout"
           , Encode.list Encode.string
                 [ "Applied AI"
+                , "Physical AI"
                 , "Computer vision"
                 , "Edge inference"
                 , "Agentic systems"

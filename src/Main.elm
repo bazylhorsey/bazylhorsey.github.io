@@ -184,7 +184,7 @@ in the resume, and in the role that earned it further down.
 -}
 proof : List Metric
 proof =
-    [ { figure = "20", caption = "customer deployments, including C.H. Robinson and Nestlé" }
+    [ { figure = "~20", caption = "customer deployments, including C.H. Robinson and Nestlé" }
     , { figure = "$1.5M", caption = "what halving one shipper's error rate was worth" }
     , { figure = "400→26", caption = "ms per inference after a model swap" }
     , { figure = "1→9", caption = "engineers, with throughput tripled" }
@@ -196,7 +196,7 @@ cost to run, then the team that built it.
 -}
 metrics : List Metric
 metrics =
-    [ { figure = "20", caption = "customer deployments, first commit to running on site" }
+    [ { figure = "~20", caption = "customer deployments, first commit to running on site" }
     , { figure = "$1.5M", caption = "what halving one shipper's error rate was worth" }
     , { figure = "~96%", caption = "recall at about one second an item" }
     , { figure = "400→26", caption = "ms per inference after a model swap" }
@@ -407,14 +407,20 @@ roles =
                 ++ "in a day, works with the cameras and systems a site already "
                 ++ "has."
             , "Grew engineering from solo to nine across time zones and tripled "
-                ++ "its throughput, to about 300 merged PRs a quarter. As CISO, "
-                ++ "led ISO 27001:2022 certification and SOC 2 Type I readiness "
-                ++ "from zero."
+                ++ "its throughput, to about 300 merged PRs a quarter, with 131 "
+                ++ "releases in a single quarter. As CISO, led ISO 27001:2022 "
+                ++ "certification and SOC 2 Type I readiness from zero and owned "
+                ++ "every security review. Led validation of a Fortune 500 OEM's "
+                ++ "edge AI platform."
             , "Designed and built the first claims agent (Claude over MCP), "
                 ++ "which grew into Claims Management, its own product line. Still "
                 ++ "hand-built core pieces that shipped: the encrypted edge OS "
-                ++ "installer, direct WMS/ERP integrations and the alerting service. "
-                ++ "Sole technical lead on a $1M+ DoD-funded MxD safety AI project."
+                ++ "installer, direct WMS/ERP integrations, the alerting service "
+                ++ "and the original CI/CD."
+            , "Sole technical lead on a $1M+ DoD-funded MxD ergonomic-safety AI "
+                ++ "project: built the pose prototype, fixed University at "
+                ++ "Buffalo's scoring algorithms and rolled it out at PPC Flex, "
+                ++ "which came back for a paid pilot."
             ]
       , figures = metrics
       }
@@ -424,15 +430,17 @@ roles =
       , title = "Software Manager → Application Manager → CTO"
       , body =
             [ "Smart-locker and mobility IoT, now Accessa, with a $1.3M seed led "
-                ++ "by Jason Calacanis's Launch Fund. Part-time through college, CTO "
-                ++ "from 2021, leading a team of five. Built the BLE SDKs and mobile "
+                ++ "by Jason Calacanis's Launch Fund. Part-time until 2021, then "
+                ++ "CTO, leading a team of five. Built the BLE SDKs and mobile "
                 ++ "integrations behind the 2020 Smart Locker launch, which became "
                 ++ "the core business."
             , "Led the hardware too: our own System on Module with BLE and LTE "
                 ++ "for the lockers, and the APIs that wrapped it. The software "
                 ++ "was the easy half."
-            , "Also built a client's e-bike rental platform end to end: The Hub "
-                ++ "NYC's iOS and Android app and its Stripe billing."
+            , "With the team of five, rebuilt the legacy PHP application as "
+                ++ "FastAPI and React microservices on AWS. Also built a client's "
+                ++ "e-bike rental platform end to end: The Hub NYC's iOS and "
+                ++ "Android app and its Stripe billing."
             ]
       , figures = []
       }
@@ -446,8 +454,8 @@ roles =
                 ++ "contractors to build it, including Immersion Neuroscience's "
                 ++ "customer frontend and the app for "
                 ++ "Match-Learn-Launch, a $175,000 Google.org Impact Challenge "
-                ++ "winner. Wound it down in 2021 and brought two of its engineers "
-                ++ "to Koloni."
+                ++ "winner that launched statewide. Wound it down in 2021 and "
+                ++ "brought two of its engineers to Koloni."
             ]
       , figures = []
       }
@@ -590,8 +598,8 @@ heroCopy =
         ]
     , Html.p [ Attr.class "lede" ]
         [ Element.text
-            ("Hands-on, two-time VC-backed CTO. Applied AI: agentic systems "
-                ++ "and edge inference."
+            ("Hands-on, two-time VC-backed CTO. Applied AI: agentic systems, "
+                ++ "physical AI and edge inference."
             )
         ]
     , Html.p [ Attr.class "claim-line" ]
@@ -980,7 +988,9 @@ claim =
                         ++ "models and one feature's spend dropped 6×. A new "
                         ++ "segmentation model took inference from 400 ms to 26 ms "
                         ++ "and GPU load at five stations from 100% to about 30%. "
-                        ++ "Same accuracy requirement, different bill."
+                        ++ "MLOps on Prefect, DVC and Triton replaced days of "
+                        ++ "manual retraining. Same accuracy requirement, "
+                        ++ "different bill."
                   )
                 , ( "Own the boring parts. They are what procurement reads."
                   , "ISO 27001:2022 certification from a standing start. SOC 2 "
