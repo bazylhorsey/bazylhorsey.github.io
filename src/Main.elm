@@ -409,7 +409,7 @@ roles =
       , figures = []
       }
     , { span = "2023→2026"
-      , place = ""
+      , place = "Chicago, IL"
       , org = "Arvist"
       , title = "CTO"
       , body =
@@ -439,7 +439,7 @@ roles =
       , figures = metrics
       }
     , { span = "2019→2022"
-      , place = ""
+      , place = "Chicago, IL"
       , org = "Koloni"
       , title = "Software Manager → Application Manager → CTO"
       , body =
