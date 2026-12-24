@@ -1066,7 +1066,7 @@ testimonials =
                 ++ "respect that more."
       , name = "Aaron Hatfield"
       , role = "Sales Director, Arvist"
-      , href = Nothing
+      , href = Just "https://www.linkedin.com/in/aaron-hatfield-943981116/"
       }
     , { quote =
             "Bazyl has a habit of making complicated things look suspiciously "
