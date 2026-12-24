@@ -121,7 +121,8 @@ lives in `src/Main.elm`, and the log at the bottom records each change.
 ## Aaron Hatfield
 
 - Role and relationship: Sales Director at Arvist, its first commercial hire;
-  Bazyl was senior to him but didn't manage him directly
+  Bazyl was senior to Aaron but didn't manage Aaron directly
+- LinkedIn: https://www.linkedin.com/in/aaron-hatfield-943981116/
 - Source: LinkedIn recommendation for Bazyl, typed out from a screenshot
 - Date: 2026-12-24
 - OK to quote by name: shown publicly on Bazyl's LinkedIn profile
