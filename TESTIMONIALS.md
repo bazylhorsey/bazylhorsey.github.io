@@ -118,6 +118,28 @@ lives in `src/Main.elm`, and the log at the bottom records each change.
 
 ---
 
+## Aaron Hatfield
+
+- Role and relationship: Sales Director at Arvist, its first commercial hire;
+  Bazyl was senior to him but didn't manage him directly
+- Source: LinkedIn recommendation for Bazyl, typed out from a screenshot
+- Date: 2026-12-24
+- OK to quote by name: shown publicly on Bazyl's LinkedIn profile
+
+> I met Bazyl early as the first commercial/sales hire coming into Arvist.
+> Bazyl has an incredibly analytical mind, deductive and sees things in a
+> perspective and way that is different to mine.
+>
+> Often times folks expect conflict, however I was lucky as a Sales
+> Professional to be able to work with a CTO early on of his caliber and
+> mindset. His healthy “sales skepticism” at time helped me hone my craft & I
+> hope that I’ve been able to share the same in return.
+>
+> To boot, I actually get along with him too. I trust him as an individual.
+> What you see is what you get & I couldn’t respect that more.
+
+---
+
 ## On the site (log)
 
 ### 2026-10-14: "said about working with me" strip, under 01 / the claim
@@ -196,3 +218,21 @@ are unchanged.
 
 Still missing: a quote from a customer or a peer executive. All five are from
 engineers on the team.
+
+### 2026-12-24: Aaron Hatfield added, strip ordered by quality
+
+Order on the page: Matthew, Luís, Aaron, Sherif, Jesse, Oshoke. Ranked on who
+is speaking (seniority, how closely they worked with Bazyl) and how specific
+the quote is. Aaron goes third: the first voice from outside engineering, and
+on a wide screen the third card shows without scrolling. The others keep their
+order, and the originals above are unchanged.
+
+- Aaron, trimmed (cut: the first paragraph, "Often times folks expect conflict,
+  however", "at time", "& I hope that I've been able to share the same in
+  return. To boot, I actually get along with him too."):
+  > I was lucky as a Sales Professional to be able to work with a CTO early on
+  > of his caliber and mindset. His healthy "sales skepticism" … helped me hone
+  > my craft … I trust him as an individual. What you see is what you get & I
+  > couldn't respect that more.
+
+Still missing: a quote from a customer or a peer executive.
