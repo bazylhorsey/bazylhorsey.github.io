@@ -1059,6 +1059,16 @@ testimonials =
       , href = Just "https://www.linkedin.com/in/luis-condados/"
       }
     , { quote =
+            "I was lucky as a Sales Professional to be able to work with a "
+                ++ "CTO early on of his caliber and mindset. His healthy “sales "
+                ++ "skepticism” … helped me hone my craft … I trust him as an "
+                ++ "individual. What you see is what you get & I couldn’t "
+                ++ "respect that more."
+      , name = "Aaron Hatfield"
+      , role = "Sales Director, Arvist"
+      , href = Nothing
+      }
+    , { quote =
             "Bazyl has a habit of making complicated things look suspiciously "
                 ++ "easy. The kind of person you want around when things break, "
                 ++ "ideas get weird, or someone says, “That’s probably "
