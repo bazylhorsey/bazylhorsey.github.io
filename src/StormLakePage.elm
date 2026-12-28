@@ -1,7 +1,7 @@
 module StormLakePage exposing (main, page)
 
-{-| Let Storm Lake decide $35,000, as a page of its own. Its script carries
-only this piece and the shell, not the rest of the site.
+{-| A one-year bridge fund for Storm Lake nonprofits, as a page of its own.
+Its script carries only this piece and the shell, not the rest of the site.
 -}
 
 import Jorn

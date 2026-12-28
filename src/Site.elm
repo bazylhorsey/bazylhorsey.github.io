@@ -178,9 +178,9 @@ pages =
         , published = StormLake.date
         , updated = "2026-12-28"
         , description =
-            "A call for a two-year pilot in Storm Lake, Iowa: set aside $35,000 "
-                ++ "a year and let residents decide what to do with it, including "
-                ++ "whether to spend it at all."
+            "A $35,000 fund to cover the year Storm Lake, Iowa suspended its "
+                ++ "nonprofit grants. Donors would give $25,000, the city would add "
+                ++ "up to $10,000, and five local people would choose the groups."
         }
     , plain (app "WritingIndex" "/writing.js" WritingIndex.page)
         { title = WritingIndex.title

@@ -953,6 +953,52 @@ html[data-theme="night"] .page--unset .diagram .dg-shadow {
   color: var(--ink);
 }
 
+/* A day and what has to happen by then. */
+.essay-dates {
+  width: 100%;
+  margin: 1.4rem 0 1.6rem;
+  border-collapse: collapse;
+  border-top: var(--gap) solid var(--line);
+}
+
+.essay-dates th,
+.essay-dates td {
+  padding: 0.95rem 0;
+  text-align: left;
+  vertical-align: baseline;
+  border-bottom: var(--gap) solid var(--line);
+}
+
+.essay-dates th {
+  padding-right: 1.4rem;
+  font: 600 0.8rem/1.4 var(--mono);
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.essay-dates thead th {
+  padding-block: 0.6rem;
+  color: var(--muted);
+}
+
+@media (max-width: 700px) {
+  /* Each day on its own line, over what has to happen. */
+  .essay-dates tbody th,
+  .essay-dates tbody td {
+    display: block;
+  }
+  .essay-dates tbody th {
+    padding-bottom: 0.2rem;
+    border-bottom: 0;
+  }
+  .essay-dates tbody td {
+    padding-top: 0;
+  }
+  .essay-dates thead {
+    display: none;
+  }
+}
+
 .essay-end {
   margin-top: 3.2rem;
   padding-top: 2rem;

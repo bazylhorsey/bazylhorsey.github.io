@@ -90,9 +90,8 @@ cards =
         , eyebrow = "proposal / " ++ StormLake.dateLabel
         , title = StormLake.title
         , dek =
-            "A call for a two-year pilot: set the money aside and let "
-                ++ "residents decide what to do with it, including whether to "
-                ++ "spend it at all."
+            "Donors would give $25,000, the city would add up to $10,000, and "
+                ++ "five local people would choose the groups."
         }
     ]
 

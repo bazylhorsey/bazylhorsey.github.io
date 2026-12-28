@@ -77,8 +77,8 @@ essays =
       , outlet = "proposal"
       , title = StormLake.title
       , gist =
-            "My hometown suspended its nonprofit grants. A two-year pilot would let "
-                ++ "residents decide what to do with the money."
+            "My hometown suspended its nonprofit grants. A $35,000 fund would cover "
+                ++ "the one year, and five local people would choose the groups."
       , href = StormLake.slug
       }
     ]

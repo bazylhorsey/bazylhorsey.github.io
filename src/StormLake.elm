@@ -1,9 +1,10 @@
-module StormLake exposing (date, dateLabel, dek, slug, title, view)
+module StormLake exposing (date, dateLabel, slug, title, view)
 
-{-| "Let Storm Lake decide $35,000", as its own page.
+{-| "A one-year bridge fund for Storm Lake nonprofits", as its own page.
 
 The words are mine. Only the layout lives here: the proposal is data, the
-view turns it into an article.
+view turns it into an article. The address is from the first version, a
+two-year pilot, and stays so links to it still work.
 
 -}
 
@@ -15,7 +16,7 @@ import Wheel
 
 title : String
 title =
-    "Let Storm Lake decide $35,000"
+    "A one-year bridge fund for Storm Lake nonprofits"
 
 
 slug : String
@@ -33,65 +34,75 @@ dateLabel =
     "2026.12"
 
 
-dek : String
-dek =
-    "A call for a two-year pilot"
-
-
-{-| A step or a bullet is a bold lead and the rest of its sentence. A bullet
-with nothing to lead with leaves it empty.
+{-| A step or a bullet is a bold lead and the rest of its text. A date is
+the day and what has to happen by then.
 -}
 type Block
     = P String
     | Steps (List ( String, String ))
     | Bullets (List ( String, String ))
+    | Dates (List ( String, String ))
 
 
 {-| What comes before the first heading.
 -}
 opening : List Block
 opening =
-    [ P "In November the Storm Lake City Council [suspended all funding for outside nonprofits](https://stormlake.com/stories/city-of-sl-leaves-upper-des-moines-non-profits-out-in-the-cold,221993) for the next budget year. Those cash grants came to [about $35,000 last year](https://citizenportal.ai/articles/10616582/iowa/buena-vista-county/storm-lake/council-considers-pausing-outside-agency-cash-grants-to-shore-up-city-services). The council had a reason. A new state law limits growth in the city’s general fund property tax to 2%, which is worth only [about $61,500](https://stormlakeradio.com/news/storm-lakes-financial-future-in-focus-as-council-examines-budget-options/) next year, so something has to give."
-    , P "I grew up in Storm Lake, and I think residents should make one of these choices themselves, with the real numbers in front of them. I’m asking the council to set aside $35,000 a year for two years and let residents decide what to do with it, including whether to spend it at all. That is about 45 cents of every $1,000 in a [$77.7 million budget](https://www.timesrepublican.com/opinion/columnists/2026/03/the-high-cost-of-being-cheap/)."
+    [ P "In November the Storm Lake City Council [suspended its grants to outside nonprofits](https://stormlake.com/stories/city-of-sl-leaves-upper-des-moines-non-profits-out-in-the-cold,221993) for [the budget year that starts in July 2027](https://stormlake.openiowa.org/meetings/2026-11-02-city-council-nov-2-2026-87203f54-9199-43d2-b8af-9b8b91bd72ea). I grew up in Storm Lake, and I’m proposing a $35,000 fund to cover that one year. Donors would give $25,000, the city would add up to $10,000, and five local people would choose the groups. No one named here has agreed to it yet."
     ]
 
 
 sections : List ( String, List Block )
 sections =
-    [ ( "How it would work"
+    [ ( "The gap"
+      , [ P "The city’s cash grants came to about $35,000 last year, according to [a summary of an October council meeting](https://citizenportal.ai/articles/10616582/iowa/buena-vista-county/storm-lake/council-considers-pausing-outside-agency-cash-grants-to-shore-up-city-services). In the 2025-26 budget, [$15,000 each](https://www.stormlake.com/stories/city-snuffs-funding-requests,141591) went to Upper Des Moines Opportunity, which [runs a food pantry and helps with utility bills](https://stormlakeradio.com/local-news/storm-lake-city-council-hears-outside-agency-funding-requests/), and Storm Lake United, which puts on community events and supports local businesses."
+        , P "The council had a reason to stop. A new state law limits growth in the city’s general fund property tax to 2%, which is worth [about $61,500](https://stormlakeradio.com/news/storm-lakes-financial-future-in-focus-as-council-examines-budget-options/) next year. Restoring all $35,000 would use more than half of that, and [the library is looking for savings too](https://stormlakeradio.com/news/storm-lake-officials-weigh-library-changes-to-balance-future-budget/)."
+        , P "The suspension covers one budget year so far. In October the council talked about two or three, so the gap could outlast this fund."
+        , P "The [Buena Vista County Community Foundation](https://bvcountyfoundation.org/) can’t fill it from its regular grants. Those only pay for permanent, capital-type projects, and its own example of what it won’t fund is food for a pantry."
+        ]
+      )
+    , ( "How it would work"
       , [ Steps
-            [ ( "Twenty-five residents are drawn by lot", ", matched to the city by age, sex, income and neighborhood, and paid for their evenings. They hear from the public and set the goals for the money." )
-            , ( "A jury of twelve decides how to measure results", " before anyone writes a plan, so nobody can pick the yardstick that flatters their own idea." )
-            , ( "Three AI systems with different owners each write a plan", ", showing every price and where it came from. They advise and have no say in the result." )
-            , ( "Registered voters rank the three plans", ", with “none of these” on the ballot. If that wins, the money stays in the general fund." )
-            , ( "The council adopts the winner or explains in public why not.", " Iowa law [leaves the final budget to the council](https://www.legis.iowa.gov/docs/code/2026/384.16.pdf), so this shouldn’t need a change in the law." )
-            , ( "Every dollar is posted online", ", including what the pilot itself costs." )
+            [ ( "The Community Foundation of Greater Des Moines holds the money.", " It [supports the county’s own foundation](https://stormlakeradio.com/news/bv-county-community-foundation-distributes-funds) and has taken donations for [Buena Vista County’s disaster recovery fund](https://www.kcrg.com/2025/12/05/sioux-rapids-launches-fundraising-campaign-rebuild-flood-damaged-american-legion-post/). It offers [committee advised funds](https://www.desmoinesfoundation.org/committee-advised-funds-1.aspx), where a group raises the money and a committee recommends the grants. I wouldn’t hold any of it or have a vote." )
+            , ( "Five local people choose.", " Two would come from the county foundation’s board, one from a service club such as Kiwanis, and two would be residents who apply for a seat. Anyone with a tie to an applicant sits out that vote." )
+            , ( "Groups apply on one short form.", " Any nonprofit serving Storm Lake that could have asked for a city grant can ask here, and food, utility help and events all count. The requests go online for two weeks so anyone in town can comment before the committee decides." )
+            , ( "The city adds its share last.", " Once donors reach $25,000, the city adds up to $10,000 under a written agreement, because [Iowa cities can’t simply donate to a nonprofit](https://marshallcountyia.gov/files/supervisors/advisory_on_public_purpose_funds_going_to_private_nonprofits_72336.pdf). The council approves the awards its money pays for. Ames [handles its human services money this way](https://www.cityofames.org/files/assets/city/v/1/finance/documents/2025-26-asset-budget-wrap-up-report.pdf): volunteers review the requests, and the council approves the city’s share." )
+            , ( "Every award goes online,", " along with a one-page report from each group on what the money did." )
             ]
         ]
       )
-    , ( "What it would cost"
-      , [ P "I estimate $40,000 to $80,000 over the two years, and an independent estimate should replace mine before anything starts. It covers pay for the residents and the jury, a ballot mailed to every household, translation, and an outside scorekeeper. That is about as much as the money being decided, which would be too much for a permanent program. It buys a fair test, and it should come from donors."
-        , P "City staff shouldn’t have to carry it either. When Burnsville, Minnesota, planned something similar in 2024, [staff time and other costs](https://www.startribune.com/it-could-cost-burnsville-300k-to-let-citizens-spend-100k-and-some-council-members-are-concerned/600382149) were put at two to three times the $100,000 residents would be spending. For another comparison, the lawsuit between Storm Lake and Buena Vista County has cost taxpayers [close to $1 million](https://www.stormlake.com/stories/tif-lawyer-fee-dispute-still-not-over,225311) in lawyers so far."
+    , ( "What it costs to run"
+      , [ P "About $350. The Des Moines foundation [charges 1% a year](https://desmoinesfoundation.org/filesimages/2025/PDFs/Committee%20Advised%20Fund-%20Admin%20Fees.pdf) on a fund this size, with a $250 minimum, and investment fees are separate. There are no ballots, paid panels or consultants, so nearly every dollar would reach a group."
+        , P "My first idea was a two-year trial with a citywide vote. Running it would have cost $40,000 to $80,000, about as much as the money being decided. This plan replaces it."
         ]
       )
-    , ( "When to stop"
-      , [ P "The pilot ends if any of these happens:"
-        , Bullets
-            [ ( "", "Fewer than 622 people vote. That is how many votes were cast for [the open council seat in 2025](https://buenavistacounty.iowa.gov/wp-content/uploads/2025/11/MIN-11-12-2025.pdf)." )
-            , ( "", "After two years, trust in city government hasn’t risen more than it has in a similar town that isn’t taking part." )
-            , ( "", "It runs 25% over the independent estimate." )
+    , ( "Dates"
+      , [ Dates
+            [ ( "Jan 22, 2027", "The Des Moines foundation confirms it can hold the fund. The county foundation says whether two board members would serve. The groups that lost grants say whether a shared drive would help them." )
+            , ( "Feb 1, 2027", "The council takes up the match." )
+            , ( "Mar 5, 2027", "The city’s proposed tax figures [are due to the state](https://www.iowaleague.org/resource/approving-and-amending-the-budget/). After the hearing that follows, the levy can go down but not up. The full budget is due April 30." )
+            , ( "May 28, 2027", "The donor drive ends, and the requests go online for comment." )
+            , ( "July 2027", "The committee has decided, and the money goes out." )
+            , ( "October 2027", "The groups report to the council before its next budget talks." )
             ]
-        , P "The scorekeeper can’t work for the city, the AI companies or me, and the results get published whatever they show."
+        ]
+      )
+    , ( "What could stop it"
+      , [ Bullets
+            [ ( "The groups say it would hurt them.", " A shared drive could pull donors away from their own fundraising. If Upper Des Moines Opportunity or Storm Lake United thinks it would, I’ll stop." )
+            , ( "Donors give less than $25,000.", " The city owes nothing, and the committee awards whatever came in." )
+            , ( "No foundation will hold the fund.", " Then donors can give straight to the groups, and the council can match them through [the grant agreements it already uses](https://stormlakeradio.com/news/storm-lake-opens-funding-applications-for-fiscal-year-2027/)." )
+            , ( "Donors become the permanent answer.", " A fund like this could make the cut easier to keep. It closes after one year, so the council has to decide again." )
+            ]
         ]
       )
     , ( "What you can do"
       , [ Bullets
-            [ ( "Council members:", " Put a resolution on the agenda by March. It needs three promises: set the money aside, adopt the winner or explain why not, and publish the results. The mayor’s [Civic Leadership Advisory Committee](https://stormlake.org/CivicAlerts.asp?AID=1368) was created to get more people involved, and it would be a good home for this." )
-            , ( "Residents:", " Tell the council you want it. Regular meetings are at [5 p.m. on the first and third Mondays](https://stormlake.org/161/Council) at City Hall, 620 Erie Street, and the next one should be January 4. If your name is drawn, say yes." )
-            , ( "Nonprofits:", " Write down what your grant paid for and what will stop without it, so the plans start from real numbers." )
-            , ( "Donors:", " Pledge toward the running costs, so the city doesn’t have to." )
+            [ ( "Nonprofits:", " Write down what your grant paid for and what stops in July 2027. If you need something permanent, such as lighting or a repair, the county foundation has [about $60,000](https://bvcountyfoundation.org/) to give this winter. Applications close at 4 p.m. on Jan 13, 2027." )
+            , ( "Council members:", " Put the match on an agenda by February 1. If there’s no cash for it, keep the in-kind help the city already gives." )
+            , ( "Donors:", " Don’t send money yet. Tell me what you’d consider giving, and I’ll write back once the fund is open." )
+            , ( "Residents:", " Tell the council what you think. It meets at [5 p.m. on the first and third Mondays](https://stormlake.org/161/Council) at City Hall, 620 Erie Street, and the next meeting is Jan 4, 2027. If you’d serve on the committee, tell me that too." )
             ]
-        , P "If the council agrees by March, names can be drawn over the summer and residents can vote in January 2028, in time for the [April 30 budget deadline](https://www.legis.iowa.gov/docs/code/2026/24.17.pdf)."
         ]
       )
     ]
@@ -109,7 +120,6 @@ view =
             [ Html.p [ Attr.class "eyebrow" ]
                 [ Element.text ("proposal / " ++ dateLabel) ]
             , Html.h1 [ Attr.class "essay-title" ] [ Element.text title ]
-            , Html.p [ Attr.class "essay-dek" ] [ Element.text dek ]
             , Html.p [ Attr.class "essay-byline" ]
                 [ Html.b [] [ Element.text "Bazyl Horsey" ]
                 , Html.span [] [ Element.text "Dec 28, 2026" ]
@@ -133,11 +143,10 @@ address the way the other pieces' footers have it.
 closing : List (Element msg)
 closing =
     [ Html.p []
-        [ Html.strong [] [ Element.text "Contact:" ]
-        , Element.text " "
+        [ Element.text "Write to me at "
         , Html.a [ Attr.href "mailto:bhorsey16@gmail.com" ] [ Element.text "bhorsey16@gmail.com" ]
+        , Element.text "."
         ]
-    , Html.p [] (Wheel.inline "*This is the first step of a longer proposal, Civitas Volentium. If it doesn’t work here, the rest shouldn’t go ahead.*")
     ]
 
 
@@ -158,16 +167,35 @@ viewBlock block =
         Bullets items ->
             Html.ul [ Attr.class "essay-bullets" ] (List.map item items)
 
+        Dates rows ->
+            dates rows
+
+
+dates : List ( String, String ) -> Element msg
+dates rows =
+    Html.table [ Attr.class "essay-dates" ]
+        [ Html.thead []
+            [ Html.tr []
+                [ Html.th [ Attr.attribute "scope" "col" ] [ Element.text "By" ]
+                , Html.th [ Attr.attribute "scope" "col" ] [ Element.text "What has to happen" ]
+                ]
+            ]
+        , Html.tbody [] (List.map dateRow rows)
+        ]
+
+
+dateRow : ( String, String ) -> Element msg
+dateRow ( by, what ) =
+    Html.tr []
+        [ Html.th [ Attr.attribute "scope" "row" ] [ Element.text by ]
+        , Html.td [] (Wheel.inline what)
+        ]
+
 
 item : ( String, String ) -> Element msg
 item ( lead, rest ) =
     -- One span, so the numbered list's grid sees a single content cell.
     Html.li []
         [ Html.span []
-            (if lead == "" then
-                Wheel.inline rest
-
-             else
-                Html.strong [] [ Element.text lead ] :: Wheel.inline rest
-            )
+            (Html.strong [] [ Element.text lead ] :: Wheel.inline rest)
         ]
