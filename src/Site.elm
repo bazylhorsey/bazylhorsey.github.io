@@ -40,6 +40,8 @@ import Main
 import NotFound
 import PhantomZone
 import Shell
+import StormLake
+import StormLakePage
 import StudyPage
 import Trustcore
 import Url
@@ -72,6 +74,7 @@ main =
             , Static.compile "src/StudyPage.elm" "/study.js"
             , Static.compile "src/ZonePage.elm" "/zone.js"
             , Static.compile "src/WheelPage.elm" "/wheel.js"
+            , Static.compile "src/StormLakePage.elm" "/stormlake.js"
             , Static.compile "src/WritingIndex.elm" "/writing.js"
             , Static.compile "src/NotFound.elm" "/notfound.js"
             , Static.compile "src/TrustcorePage.elm" "/trustcore/app.js"
@@ -169,11 +172,21 @@ pages =
                 ++ "burden off somebody. This one takes something we wanted to "
                 ++ "carry."
         }
+    , article (app "StormLakePage" "/stormlake.js" StormLakePage.page)
+        { title = StormLake.title
+        , path = StormLake.slug
+        , published = StormLake.date
+        , updated = "2026-12-28"
+        , description =
+            "A call for a two-year pilot in Storm Lake, Iowa: set aside $35,000 "
+                ++ "a year and let residents decide what to do with it, including "
+                ++ "whether to spend it at all."
+        }
     , plain (app "WritingIndex" "/writing.js" WritingIndex.page)
         { title = WritingIndex.title
         , path = WritingIndex.slug
         , description = WritingIndex.description
-        , updated = "2026-12-11"
+        , updated = "2026-12-28"
         , listed = True
         }
     , plain (app "NotFound" "/notfound.js" NotFound.page)
@@ -204,7 +217,7 @@ home =
             ++ "customer sites that don't cooperate."
     , kind = "website"
     , schema = \_ -> [ website, person ]
-    , updated = "2026-12-20"
+    , updated = "2026-12-28"
     , listed = True
     }
 

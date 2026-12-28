@@ -14,6 +14,7 @@ import Json.Encode as Encode exposing (Value)
 import Main
 import NotFound
 import Shell
+import StormLakePage
 import StudyPage
 import Test exposing (Test, describe, test)
 import WheelPage
@@ -201,6 +202,7 @@ suite =
                 , everyPage "case study" StudyPage.page
                 , everyPage "phantom zone" ZonePage.page
                 , everyPage "wheel" WheelPage.page
+                , everyPage "storm lake" StormLakePage.page
                 , everyPage "writing index" WritingIndex.page
                 , everyPage "not found" NotFound.page
                 ]
@@ -217,8 +219,9 @@ suite =
                 , linksTo "/writing/" StudyPage.page
                 , linksTo "/writing/" ZonePage.page
                 , linksTo "/writing/" WheelPage.page
+                , linksTo "/writing/" StormLakePage.page
                 ]
-                    |> Expect.equal [ True, True, True, True ]
+                    |> Expect.equal [ True, True, True, True, True ]
         , test "the writing index links to every piece" <|
             \_ ->
                 (Writing.deepDives ++ Writing.essays ++ Writing.elsewhere)

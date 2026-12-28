@@ -1,4 +1,4 @@
-module Wheel exposing (date, dateLabel, slug, title, view)
+module Wheel exposing (date, dateLabel, inline, slug, title, view)
 
 {-| "The Passion of the Wheel", as its own page.
 
