@@ -43,7 +43,7 @@ http://localhost:1234/home.html. They reload on every save.
 node jorn/cli/jorn.ts dev src/Cards.elm --out og/build
 ```
 
-## The seven in use
+## The eight in use
 
 | Image in `public/og/` | Card |
 |---|---|
@@ -52,7 +52,8 @@ node jorn/cli/jorn.ts dev src/Cards.elm --out og/build
 | `phantom-zone-for-ai.png` | A Phantom Zone for AI |
 | `distracted-forward-deployed-officer.png` | The Distracted Forward Deployed Officer |
 | `passion-of-the-wheel.png` | The Passion of the Wheel |
-| `let-storm-lake-decide.png` | A one-year bridge fund for Storm Lake nonprofits |
+| `storm-lake-bridge-fund.png` | A one-year bridge fund for Storm Lake nonprofits |
+| `let-storm-lake-decide.png` | Let Storm Lake decide $35,000 |
 | `trustcore.png` | the Trustcore page, in Trustcore's colors and typefaces (`Trustcore.shareCard`, styled by `public/trustcore/trustcore.css`) |
 
 A new piece of writing needs one entry in `cards` in `src/Cards.elm`: its
@@ -78,7 +79,7 @@ instead of drawing a title at the wrong size.
 ## Fonts and the old card
 
 The sans and the mono are whatever the machine has (`system-ui`,
-`ui-monospace`), as on the site. The portfolio's six were drawn with Inter
+`ui-monospace`), as on the site. The portfolio's seven were drawn with Inter
 and JetBrains Mono. The Trustcore card brings its own fonts, from
 `public/trustcore/fonts/`, so it looks the same on any machine.
 

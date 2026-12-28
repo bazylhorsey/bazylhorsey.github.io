@@ -15,8 +15,8 @@ theme button, and the footer.
 
 Each page is its own small program, compiled to its own script, so a page
 only downloads the code and text it shows. The home page is `Main`, and the
-pieces of writing are `EssayPage`, `StudyPage`, `ZonePage`, `WheelPage` and
-`StormLakePage`.
+pieces of writing are `EssayPage`, `StudyPage`, `ZonePage`, `WheelPage`,
+`BridgeFundPage` and `StormLakePage`.
 Each page module has a `Page` with its own state, messages and content, and
 the shell wraps them in the same frame on every page. The same `Page` runs as
 the page's program, renders its HTML in `Site`, and runs in the tests. A piece

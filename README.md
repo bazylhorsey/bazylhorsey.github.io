@@ -23,7 +23,7 @@ inside it, and `jorn build` writes them all to `build/`.
 │   ├── Main.elm      the home page: model, update, view, content
 │   ├── Writing.elm   every written piece as data, and the list they show in
 │   ├── EssayPage.elm, StudyPage.elm, ZonePage.elm, WheelPage.elm,
-│   │   StormLakePage.elm
+│   │   BridgeFundPage.elm, StormLakePage.elm
 │   │                 one program per piece of writing, each its own script
 │   ├── WritingIndex.elm  /writing/, every piece on one page
 │   ├── NotFound.elm  /404.html, what GitHub Pages serves for a bad address
@@ -32,6 +32,7 @@ inside it, and `jorn build` writes them all to `build/`.
 │   ├── CaseStudy.elm /writing/escapes-multiply/
 │   ├── PhantomZone.elm /writing/phantom-zone-for-ai/
 │   ├── Wheel.elm     /writing/passion-of-the-wheel/
+│   ├── BridgeFund.elm /writing/storm-lake-bridge-fund/
 │   ├── StormLake.elm /writing/let-storm-lake-decide/
 │   ├── Trustcore.elm /trustcore/, my company's landing page (unlisted)
 │   ├── TrustcorePage.elm  its program, its own script
@@ -75,8 +76,8 @@ That is `jorn build`, from the same JORN commit as the Elm side. It runs
   previews that never run JavaScript get the whole page
 - everything in `public/`
 - each page's program, compiled with `elm make --optimize`: `main.js` for
-  the home page, `essay.js`, `study.js`, `zone.js`, `wheel.js` and
-  `stormlake.js` for the writing, `writing.js` and `notfound.js` for the index and the 404, and
+  the home page, `essay.js`, `study.js`, `zone.js`, `wheel.js`,
+  `bridgefund.js` and `stormlake.js` for the writing, `writing.js` and `notfound.js` for the index and the 404, and
   `trustcore/app.js` for the Trustcore page. A page loads only its own, so
   the home page doesn't download every essay
 - JORN's `client/jorn.js` as `jorn.js`, so the patcher and the Elm side always

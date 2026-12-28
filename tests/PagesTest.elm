@@ -4,6 +4,8 @@ module PagesTest exposing (suite)
 click things, and check what it shows. `npx elm-test` runs these.
 -}
 
+import BridgeFund
+import BridgeFundPage
 import EssayPage
 import Expect
 import Jorn.Dev.Query as Query exposing (Query)
@@ -14,6 +16,7 @@ import Json.Encode as Encode exposing (Value)
 import Main
 import NotFound
 import Shell
+import StormLake
 import StormLakePage
 import StudyPage
 import Test exposing (Test, describe, test)
@@ -202,6 +205,7 @@ suite =
                 , everyPage "case study" StudyPage.page
                 , everyPage "phantom zone" ZonePage.page
                 , everyPage "wheel" WheelPage.page
+                , everyPage "bridge fund" BridgeFundPage.page
                 , everyPage "storm lake" StormLakePage.page
                 , everyPage "writing index" WritingIndex.page
                 , everyPage "not found" NotFound.page
@@ -219,9 +223,14 @@ suite =
                 , linksTo "/writing/" StudyPage.page
                 , linksTo "/writing/" ZonePage.page
                 , linksTo "/writing/" WheelPage.page
+                , linksTo "/writing/" BridgeFundPage.page
                 , linksTo "/writing/" StormLakePage.page
                 ]
-                    |> Expect.equal [ True, True, True, True, True ]
+                    |> Expect.equal [ True, True, True, True, True, True ]
+        , test "the two Storm Lake proposals link to each other" <|
+            \_ ->
+                ( linksTo StormLake.slug BridgeFundPage.page, linksTo BridgeFund.slug StormLakePage.page )
+                    |> Expect.equal ( True, True )
         , test "the writing index links to every piece" <|
             \_ ->
                 (Writing.deepDives ++ Writing.essays ++ Writing.elsewhere)

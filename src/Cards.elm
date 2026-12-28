@@ -11,6 +11,7 @@ points each page at its finished image in `public/og/`.
 
 -}
 
+import BridgeFund
 import Card exposing (Card)
 import CaseStudy
 import Essay
@@ -86,12 +87,21 @@ cards =
                 ++ "we wanted to keep."
         }
     , Card.piece
+        { path = BridgeFund.slug
+        , eyebrow = "proposal / " ++ BridgeFund.dateLabel
+        , title = BridgeFund.title
+        , dek =
+            "Donors would give $25,000, the city would add up to $10,000, and "
+                ++ "five local people would choose the groups."
+        }
+    , Card.piece
         { path = StormLake.slug
         , eyebrow = "proposal / " ++ StormLake.dateLabel
         , title = StormLake.title
         , dek =
-            "Donors would give $25,000, the city would add up to $10,000, and "
-                ++ "five local people would choose the groups."
+            "A call for a two-year pilot: set the money aside and let "
+                ++ "residents decide what to do with it, including whether to "
+                ++ "spend it at all."
         }
     ]
 

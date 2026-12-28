@@ -12,6 +12,7 @@ them. Essays next, then what was published on other sites.
 
 -}
 
+import BridgeFund
 import CaseStudy
 import Essay
 import Jorn.Attribute as Attr
@@ -73,12 +74,20 @@ essays =
                 ++ "one takes something we wanted to carry."
       , href = Wheel.slug
       }
+    , { date = BridgeFund.dateLabel
+      , outlet = "proposal"
+      , title = BridgeFund.title
+      , gist =
+            "My hometown suspended its nonprofit grants. A $35,000 fund would cover "
+                ++ "the one year, and five local people would choose the groups."
+      , href = BridgeFund.slug
+      }
     , { date = StormLake.dateLabel
       , outlet = "proposal"
       , title = StormLake.title
       , gist =
-            "My hometown suspended its nonprofit grants. A $35,000 fund would cover "
-                ++ "the one year, and five local people would choose the groups."
+            "My hometown suspended its nonprofit grants. A two-year pilot would let "
+                ++ "residents decide what to do with the money."
       , href = StormLake.slug
       }
     ]

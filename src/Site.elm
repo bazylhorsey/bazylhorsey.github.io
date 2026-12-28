@@ -27,6 +27,8 @@ browser's storage, and the `start` call that hands the page to Jorn.
 
 -}
 
+import BridgeFund
+import BridgeFundPage
 import Card
 import CaseStudy
 import Essay
@@ -74,6 +76,7 @@ main =
             , Static.compile "src/StudyPage.elm" "/study.js"
             , Static.compile "src/ZonePage.elm" "/zone.js"
             , Static.compile "src/WheelPage.elm" "/wheel.js"
+            , Static.compile "src/BridgeFundPage.elm" "/bridgefund.js"
             , Static.compile "src/StormLakePage.elm" "/stormlake.js"
             , Static.compile "src/WritingIndex.elm" "/writing.js"
             , Static.compile "src/NotFound.elm" "/notfound.js"
@@ -172,15 +175,25 @@ pages =
                 ++ "burden off somebody. This one takes something we wanted to "
                 ++ "carry."
         }
+    , article (app "BridgeFundPage" "/bridgefund.js" BridgeFundPage.page)
+        { title = BridgeFund.title
+        , path = BridgeFund.slug
+        , published = BridgeFund.date
+        , updated = "2026-12-28"
+        , description =
+            "A $35,000 fund to cover the year Storm Lake, Iowa suspended its "
+                ++ "nonprofit grants. Donors would give $25,000, the city would add "
+                ++ "up to $10,000, and five local people would choose the groups."
+        }
     , article (app "StormLakePage" "/stormlake.js" StormLakePage.page)
         { title = StormLake.title
         , path = StormLake.slug
         , published = StormLake.date
         , updated = "2026-12-28"
         , description =
-            "A $35,000 fund to cover the year Storm Lake, Iowa suspended its "
-                ++ "nonprofit grants. Donors would give $25,000, the city would add "
-                ++ "up to $10,000, and five local people would choose the groups."
+            "A call for a two-year pilot in Storm Lake, Iowa: set aside $35,000 "
+                ++ "a year and let residents decide what to do with it, including "
+                ++ "whether to spend it at all."
         }
     , plain (app "WritingIndex" "/writing.js" WritingIndex.page)
         { title = WritingIndex.title
