@@ -18,6 +18,7 @@ import Jorn.Attribute as Attr
 import Jorn.Element as Element exposing (Element)
 import Jorn.Element.Html as Html
 import PhantomZone
+import StormLake
 import Wheel
 
 
@@ -71,6 +72,14 @@ essays =
             "Nearly every wheel we built took a burden off somebody. This "
                 ++ "one takes something we wanted to carry."
       , href = Wheel.slug
+      }
+    , { date = StormLake.dateLabel
+      , outlet = "proposal"
+      , title = StormLake.title
+      , gist =
+            "My hometown just cut its grants to nonprofits. Let residents decide "
+                ++ "what happens to that money, with rules for when to stop."
+      , href = StormLake.slug
       }
     ]
 

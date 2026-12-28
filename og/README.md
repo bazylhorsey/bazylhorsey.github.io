@@ -43,7 +43,7 @@ http://localhost:1234/home.html. They reload on every save.
 node jorn/cli/jorn.ts dev src/Cards.elm --out og/build
 ```
 
-## The six in use
+## The seven in use
 
 | Image in `public/og/` | Card |
 |---|---|
@@ -52,6 +52,7 @@ node jorn/cli/jorn.ts dev src/Cards.elm --out og/build
 | `phantom-zone-for-ai.png` | A Phantom Zone for AI |
 | `distracted-forward-deployed-officer.png` | The Distracted Forward Deployed Officer |
 | `passion-of-the-wheel.png` | The Passion of the Wheel |
+| `let-storm-lake-decide.png` | Let Storm Lake decide $35,000 |
 | `trustcore.png` | the Trustcore page, in Trustcore's colors and typefaces (`Trustcore.shareCard`, styled by `public/trustcore/trustcore.css`) |
 
 A new piece of writing needs one entry in `cards` in `src/Cards.elm`: its

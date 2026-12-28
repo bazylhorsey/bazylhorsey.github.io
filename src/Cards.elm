@@ -20,6 +20,7 @@ import Jorn.Element.Html as Html
 import Jorn.Static as Static
 import Json.Encode exposing (Value)
 import PhantomZone
+import StormLake
 import Trustcore
 import Wheel
 
@@ -83,6 +84,14 @@ cards =
         , dek =
             "On mathematicians, musicians, and the machine that took the part "
                 ++ "we wanted to keep."
+        }
+    , Card.piece
+        { path = StormLake.slug
+        , eyebrow = "proposal / " ++ StormLake.dateLabel
+        , title = StormLake.title
+        , dek =
+            "A call for a two-year pilot. Residents choose what happens to the "
+                ++ "money, with rules for when to stop."
         }
     ]
 
