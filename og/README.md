@@ -52,7 +52,7 @@ node jorn/cli/jorn.ts dev src/Cards.elm --out og/build
 | `phantom-zone-for-ai.png` | A Phantom Zone for AI |
 | `distracted-forward-deployed-officer.png` | The Distracted Forward Deployed Officer |
 | `passion-of-the-wheel.png` | The Passion of the Wheel |
-| `storm-lake-bridge-fund.png` | A one-year bridge fund for Storm Lake nonprofits |
+| `storm-lake-bridge-fund.png` | A $10,000 match for Storm Lake nonprofits |
 | `let-storm-lake-decide.png` | Let Storm Lake decide $35,000 |
 | `trustcore.png` | the Trustcore page, in Trustcore's colors and typefaces (`Trustcore.shareCard`, styled by `public/trustcore/trustcore.css`) |
 

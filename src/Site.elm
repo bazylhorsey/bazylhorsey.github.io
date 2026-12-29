@@ -181,9 +181,9 @@ pages =
         , published = BridgeFund.date
         , updated = "2026-12-28"
         , description =
-            "A $35,000 fund to cover the year Storm Lake, Iowa suspended its "
-                ++ "nonprofit grants. Donors would give $25,000, the city would add "
-                ++ "up to $10,000, and five local people would choose the groups."
+            "Storm Lake, Iowa suspended its nonprofit grants for a year. A one-time "
+                ++ "$10,000 match from the city would start a drive for $25,000 from "
+                ++ "donors to cover the gap."
         }
     , article (app "StormLakePage" "/stormlake.js" StormLakePage.page)
         { title = StormLake.title

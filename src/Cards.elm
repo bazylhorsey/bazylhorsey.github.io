@@ -91,8 +91,8 @@ cards =
         , eyebrow = "proposal / " ++ BridgeFund.dateLabel
         , title = BridgeFund.title
         , dek =
-            "Donors would give $25,000, the city would add up to $10,000, and "
-                ++ "five local people would choose the groups."
+            "The city puts in $10,000, donors put in $25,000, and local groups "
+                ++ "get through the year."
         }
     , Card.piece
         { path = StormLake.slug

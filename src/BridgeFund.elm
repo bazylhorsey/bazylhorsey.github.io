@@ -1,6 +1,6 @@
 module BridgeFund exposing (date, dateLabel, slug, title, view)
 
-{-| "A one-year bridge fund for Storm Lake nonprofits", as its own page.
+{-| "A $10,000 match for Storm Lake nonprofits", as its own page.
 
 The words are mine. Only the layout lives here: the proposal is data, the
 view turns it into an article. It goes with `StormLake`, the two-year pilot, and
@@ -16,7 +16,7 @@ import Wheel
 
 title : String
 title =
-    "A one-year bridge fund for Storm Lake nonprofits"
+    "A $10,000 match for Storm Lake nonprofits"
 
 
 slug : String
@@ -48,60 +48,50 @@ type Block
 -}
 opening : List Block
 opening =
-    [ P "In November the Storm Lake City Council [suspended its grants to outside nonprofits](https://stormlake.com/stories/city-of-sl-leaves-upper-des-moines-non-profits-out-in-the-cold,221993) for [the budget year that starts in July 2027](https://stormlake.openiowa.org/meetings/2026-11-02-city-council-nov-2-2026-87203f54-9199-43d2-b8af-9b8b91bd72ea). I grew up in Storm Lake, and I’m proposing a $35,000 fund to cover that one year. Donors would give $25,000, the city would add up to $10,000, and five local people would choose the groups. No one named here has agreed to it yet."
+    [ P "For $10,000, Storm Lake could bring in $25,000 of private money for local groups that are about to lose their city grants."
+    , P "In November the city council [suspended its grants to outside nonprofits](https://stormlake.openiowa.org/meetings/2026-11-02-city-council-nov-2-2026-87203f54-9199-43d2-b8af-9b8b91bd72ea) for the budget year that starts in July 2027. Those grants came to [about $35,000](https://citizenportal.ai/articles/10616582/iowa/buena-vista-county/storm-lake/council-considers-pausing-outside-agency-cash-grants-to-shore-up-city-services) last year. I grew up in Storm Lake, and I’m asking the council to set aside $10,000, one time, to match donations. A yes starts a drive for $25,000 from donors, and together they’d cover the gap for a year."
     ]
 
 
 sections : List ( String, List Block )
 sections =
-    [ ( "The gap"
-      , [ P "The city’s cash grants came to about $35,000 last year, according to [a summary of an October council meeting](https://citizenportal.ai/articles/10616582/iowa/buena-vista-county/storm-lake/council-considers-pausing-outside-agency-cash-grants-to-shore-up-city-services). In the 2025-26 budget, [$15,000 each](https://www.stormlake.com/stories/city-snuffs-funding-requests,141591) went to Upper Des Moines Opportunity, which [runs a food pantry and helps with utility bills](https://stormlakeradio.com/local-news/storm-lake-city-council-hears-outside-agency-funding-requests/), and Storm Lake United, which puts on community events and supports local businesses."
-        , P "The council had a reason to stop. A new state law limits growth in the city’s general fund property tax to 2%, which is worth [about $61,500](https://stormlakeradio.com/news/storm-lakes-financial-future-in-focus-as-council-examines-budget-options/) next year. Restoring all $35,000 would use more than half of that, and [the library is looking for savings too](https://stormlakeradio.com/news/storm-lake-officials-weigh-library-changes-to-balance-future-budget/)."
-        , P "The suspension covers one budget year so far. In October the council talked about two or three, so the gap could outlast this fund."
-        , P "The [Buena Vista County Community Foundation](https://bvcountyfoundation.org/) can’t fill it from its regular grants. Those only pay for permanent, capital-type projects, and its own example of what it won’t fund is food for a pantry."
-        ]
-      )
-    , ( "How it would work"
-      , [ Steps
-            [ ( "The Community Foundation of Greater Des Moines holds the money.", " It [supports the county’s own foundation](https://stormlakeradio.com/news/bv-county-community-foundation-distributes-funds) and has taken donations for [Buena Vista County’s disaster recovery fund](https://www.kcrg.com/2025/12/05/sioux-rapids-launches-fundraising-campaign-rebuild-flood-damaged-american-legion-post/). It offers [committee advised funds](https://www.desmoinesfoundation.org/committee-advised-funds-1.aspx), where a group raises the money and a committee recommends the grants. I wouldn’t hold any of it or have a vote." )
-            , ( "Five local people choose.", " Two would come from the county foundation’s board, one from a service club such as Kiwanis, and two would be residents who apply for a seat. Anyone with a tie to an applicant sits out that vote." )
-            , ( "Groups apply on one short form.", " Any nonprofit serving Storm Lake that could have asked for a city grant can ask here, and food, utility help and events all count. The requests go online for two weeks so anyone in town can comment before the committee decides." )
-            , ( "The city adds its share last.", " Once donors reach $25,000, the city adds up to $10,000 under a written agreement, because [Iowa cities can’t simply donate to a nonprofit](https://marshallcountyia.gov/files/supervisors/advisory_on_public_purpose_funds_going_to_private_nonprofits_72336.pdf). The council approves the awards its money pays for. Ames [handles its human services money this way](https://www.cityofames.org/files/assets/city/v/1/finance/documents/2025-26-asset-budget-wrap-up-report.pdf): volunteers review the requests, and the council approves the city’s share." )
-            , ( "Every award goes online,", " along with a one-page report from each group on what the money did." )
-            ]
-        ]
-      )
-    , ( "What it costs to run"
-      , [ P "About $350. The Des Moines foundation [charges 1% a year](https://desmoinesfoundation.org/filesimages/2025/PDFs/Committee%20Advised%20Fund-%20Admin%20Fees.pdf) on a fund this size, with a $250 minimum, and investment fees are separate. There are no ballots, paid panels or consultants, so nearly every dollar would reach a group."
-        , P "I’ve also proposed [a two-year trial with a citywide vote](/writing/let-storm-lake-decide/). Running it would cost $40,000 to $80,000, about as much as the money being decided. The bridge comes first, because these groups lose their grants in July 2027."
-        ]
-      )
-    , ( "Dates"
-      , [ Dates
-            [ ( "Jan 22, 2027", "The Des Moines foundation confirms it can hold the fund. The county foundation says whether two board members would serve. The groups that lost grants say whether a shared drive would help them." )
-            , ( "Feb 1, 2027", "The council takes up the match." )
-            , ( "Mar 5, 2027", "The city’s proposed tax figures [are due to the state](https://www.iowaleague.org/resource/approving-and-amending-the-budget/). After the hearing that follows, the levy can go down but not up. The full budget is due April 30." )
-            , ( "May 28, 2027", "The donor drive ends, and the requests go online for comment." )
-            , ( "July 2027", "The committee has decided, and the money goes out." )
-            , ( "October 2027", "The groups report to the council before its next budget talks." )
-            ]
-        ]
-      )
-    , ( "What could stop it"
+    [ ( "What the city would get"
       , [ Bullets
-            [ ( "The groups say it would hurt them.", " A shared drive could pull donors away from their own fundraising. If Upper Des Moines Opportunity or Storm Lake United thinks it would, I’ll stop." )
-            , ( "Donors give less than $25,000.", " The city owes nothing, and the committee awards whatever came in." )
-            , ( "No foundation will hold the fund.", " Then donors can give straight to the groups, and the council can match them through [the grant agreements it already uses](https://stormlakeradio.com/news/storm-lake-opens-funding-applications-for-fiscal-year-2027/)." )
-            , ( "Donors become the permanent answer.", " A fund like this could make the cut easier to keep. It closes after one year, so the council has to decide again." )
+            [ ( "$2.50 for every $1.", " The city puts in $10,000 and donors put in $25,000." )
+            , ( "Control of its own money.", " The council decides which groups get the match, how much and on what terms." )
+            , ( "No money up front.", " The city pays only after donors have given." )
+            , ( "Nothing new to run.", " Donors give straight to each group. There’s no new fund, board or staff, and the match ends after one year." )
+            ]
+        , P "Saying no would save $10,000 and pass up the chance at $25,000 for local groups."
+        ]
+      )
+    , ( "The city can cover it"
+      , [ P "The council had a reason to cut these grants. A new state law limits growth in the city’s general fund property tax to 2%, which is worth [about $61,500](https://stormlakeradio.com/news/storm-lakes-financial-future-in-focus-as-council-examines-budget-options/) next year. A one-time match can come from reserves instead. [This year’s budget](https://www.stormlake.org/DocumentCenter/View/5703/2026-2027-Fiscal-Year-Budget) has the general fund ending with about $2.8 million, and $10,000 is less than half of 1% of that."
+        , P "The council has done this before. In 2023 it [matched a $10,000 private gift](https://www.stormlake.com/stories/council-allows-17500-to-witter-gallery-for-mosaics-floor-replacement,53639) for the Witter Gallery."
+        , P "The amount fits, too. The [2025-26 budget](https://www.stormlake.org/DocumentCenter/View/5341/FY-2025-2026-Proposed-Tax-Levy-Presentation) had $4,450 for Breakfast with Santa and $15,000 for Kids Fest, which the council has since [trimmed from next summer’s budget](https://stormlake.openiowa.org/meetings/2026-11-30-city-council-nov-30-2026-670f1fde-6713-4e30-8ef6-cb13487d3112). If there was room for breakfast with Santa, there should be room to help families buy groceries."
+        ]
+      )
+    , ( "Where the money goes"
+      , [ P "Food and energy help for families comes first. The [county foundation](https://bvcountyfoundation.org/) won’t pay for pantry food, so when the city’s money stops, it’s hard to replace."
+        , P "Other groups that lost city money, or were turned down for it, can ask to be part of this, including the arts, local history and community events. I’ll name each group here once it says yes."
+        ]
+      )
+    , ( "How it runs"
+      , [ Dates
+            [ ( "Feb 1, 2027", "The council votes on the match. A yes starts the donor drive." )
+            , ( "Mar 5, 2027", "The city’s proposed tax figures [are due to the state](https://www.iowaleague.org/resource/approving-and-amending-the-budget/), so the match is easier to fit in before then." )
+            , ( "May 28, 2027", "The donor drive ends." )
+            , ( "July 2027", "The city pays its share." )
+            , ( "October 2027", "Each group tells the council what the money did." )
             ]
         ]
       )
     , ( "What you can do"
       , [ Bullets
-            [ ( "Nonprofits:", " Write down what your grant paid for and what stops in July 2027. If you need something permanent, such as lighting or a repair, the county foundation has [about $60,000](https://bvcountyfoundation.org/) to give this winter. Applications close at 4 p.m. on Jan 13, 2027." )
-            , ( "Council members:", " Put the match on an agenda by February 1. If there’s no cash for it, keep the in-kind help the city already gives." )
-            , ( "Donors:", " Don’t send money yet. Tell me what you’d consider giving, and I’ll write back once the fund is open." )
-            , ( "Residents:", " Tell the council what you think. It meets at [5 p.m. on the first and third Mondays](https://stormlake.org/161/Council) at City Hall, 620 Erie Street, and the next meeting is Jan 4, 2027. If you’d serve on the committee, tell me that too." )
+            [ ( "Council members:", " Put the $10,000 match on the February 1 agenda." )
+            , ( "Nonprofits:", " Tell me if you want in, how much you need, what it would pay for and what other funding you have." )
+            , ( "Donors:", " Tell me what you’d consider giving. You’d give straight to the group you choose." )
+            , ( "Residents:", " Tell the council you want the match. It meets at [5 p.m. on the first and third Mondays](https://stormlake.org/161/Council) at City Hall, 620 Erie Street. If you could help run the drive in Storm Lake, tell me that too." )
             ]
         ]
       )

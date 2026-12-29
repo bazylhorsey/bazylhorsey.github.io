@@ -78,8 +78,8 @@ essays =
       , outlet = "proposal"
       , title = BridgeFund.title
       , gist =
-            "My hometown suspended its nonprofit grants. A $35,000 fund would cover "
-                ++ "the one year, and five local people would choose the groups."
+            "My hometown suspended its nonprofit grants. A one-time $10,000 match "
+                ++ "from the city would start a drive for $25,000 from donors."
       , href = BridgeFund.slug
       }
     , { date = StormLake.dateLabel
