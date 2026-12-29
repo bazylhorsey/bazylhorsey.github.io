@@ -33,6 +33,7 @@ import Jorn.Element.Svg as Svg
 import Jorn.Event as Events
 import Json.Encode as Encode exposing (Value)
 import Shell
+import StormLake
 import Task
 import Writing
 
@@ -1334,6 +1335,8 @@ figures items =
         ]
 
 
+{-| Every piece but the Storm Lake pilot, which is on the writing index only.
+-}
 writing : Element msg
 writing =
     section "writing"
@@ -1342,7 +1345,7 @@ writing =
         [ groupLabel "Deep dives"
         , Writing.list Writing.deepDives
         , groupLabel "Essays"
-        , Writing.list Writing.essays
+        , Writing.list (List.filter (\post -> post.href /= StormLake.slug) Writing.essays)
         , groupLabel "Podcasts"
         , Html.div [ Attr.class "writes" ] (List.map piece podcasts)
         , groupLabel "Research"
