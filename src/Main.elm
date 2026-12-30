@@ -469,8 +469,9 @@ roles =
                 ++ "contractors to build it, including Immersion Neuroscience's "
                 ++ "customer frontend and the app for "
                 ++ "Match-Learn-Launch, a $175,000 Google.org Impact Challenge "
-                ++ "winner that launched statewide. Wound it down in 2021 and "
-                ++ "brought two of its engineers to Koloni."
+                ++ "winner that launched statewide. It is now BizBaton, managed "
+                ++ "by the University of Northern Iowa. Wound Levity down in 2021 "
+                ++ "and brought two of its engineers to Koloni."
             ]
       , figures = []
       }
