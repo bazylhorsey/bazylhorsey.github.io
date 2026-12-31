@@ -1071,6 +1071,16 @@ testimonials =
       , href = Just "https://www.linkedin.com/in/aaron-hatfield-943981116/"
       }
     , { quote =
+            "Some people spot problems. Bazyl finds the way through them. As a "
+                ++ "CTO, he pairs strong technical skills with real curiosity. "
+                ++ "When the obvious answer doesn’t work, he keeps digging until "
+                ++ "he finds one that does, and he often starts before anyone "
+                ++ "has to ask."
+      , name = "Alan Neves"
+      , role = "Senior ML and Computer Vision Engineer, Arvist"
+      , href = Just "https://www.linkedin.com/in/alancneves/"
+      }
+    , { quote =
             "Bazyl has a habit of making complicated things look suspiciously "
                 ++ "easy. The kind of person you want around when things break, "
                 ++ "ideas get weird, or someone says, “That’s probably "
