@@ -141,6 +141,31 @@ lives in `src/Main.elm`, and the log at the bottom records each change.
 
 ---
 
+## Alan Neves
+
+- Role and relationship: Senior Machine Learning and Computer Vision Engineer
+  at Arvist; Bazyl was CTO
+- LinkedIn: https://www.linkedin.com/in/alancneves/
+- Source: recommendation text pasted by Bazyl
+- Date: 2026-12-31
+- OK to quote by name: written as a recommendation for Bazyl
+
+> Some people spot problems. Bazyl finds the way through them.
+>
+> As a CTO, he pairs strong technical skills with real curiosity. When the
+> obvious answer doesn't work, he keeps digging until he finds one that does,
+> and he often starts before anyone has to ask.
+>
+> He also sees the whole picture. Bazyl gives the same care to today's urgent
+> issue as to the goals that will matter months or years from now, and he
+> clearly enjoys the challenge of both.
+>
+> Just as important, he's a pleasure to work with: helpful, friendly, and
+> blessed with a great sense of humor that makes hard days lighter. Any team
+> would be lucky to have him, and I'm happy to recommend him.
+
+---
+
 ## On the site (log)
 
 ### 2026-10-14: "said about working with me" strip, under 01 / the claim
@@ -237,3 +262,18 @@ order, and the originals above are unchanged.
   > couldn't respect that more.
 
 Still missing: a quote from a customer or a peer executive.
+
+### 2026-12-31: Alan Neves added, fourth in the strip
+
+Order on the page: Matthew, Luís, Aaron, Alan, Sherif, Jesse, Oshoke, still
+ranked on who is speaking and how specific the quote is. Alan is a senior
+engineer and the quote is about how Bazyl works a problem, so it goes ahead of
+the web team's. Luís stays higher for naming a system and its result, and Aaron
+for being the only voice from outside engineering.
+
+- Alan, trimmed to the first two paragraphs, word for word (cut: everything
+  from "He also sees the whole picture." on):
+  > Some people spot problems. Bazyl finds the way through them. As a CTO, he
+  > pairs strong technical skills with real curiosity. When the obvious answer
+  > doesn't work, he keeps digging until he finds one that does, and he often
+  > starts before anyone has to ask.
