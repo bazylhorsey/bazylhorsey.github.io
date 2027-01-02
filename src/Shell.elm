@@ -217,10 +217,10 @@ topbar home theme =
                     -- In the order of the page. The stylesheet drops "claim"
                     -- on the narrowest phones, where six don't fit a row.
                     [ ( "#work", "work" )
+                    , ( "#writing", "writing" )
                     , ( "#claim", "claim" )
                     , ( "#path", "path" )
                     , ( "#code", "code" )
-                    , ( "#writing", "writing" )
 
                     -- , ( "#band", "off hours" )
                     , ( "#contact", "contact" )

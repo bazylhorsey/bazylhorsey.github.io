@@ -166,7 +166,7 @@ suite =
                         view =
                             Simulate.view (start paper Main.page)
                     in
-                    [ "work", "claim", "path", "code", "writing", "contact" ]
+                    [ "work", "writing", "claim", "path", "code", "contact" ]
                         |> List.filter
                             (\anchor ->
                                 not
@@ -246,15 +246,34 @@ suite =
             \_ ->
                 ( linksTo "/" NotFound.page, linksTo "/writing/" NotFound.page )
                     |> Expect.equal ( True, True )
-        , test "the home page leaves both Storm Lake proposals to the index" <|
+        , test "the writing index links to every podcast and the paper" <|
+            \_ ->
+                talkLinks
+                    |> List.filter (\href -> not (linksTo href WritingIndex.page))
+                    |> Expect.equal []
+        , test "the home page links to every podcast and the paper" <|
+            \_ ->
+                List.map (Writing.summary >> .href) (Writing.podcasts ++ [ Writing.paper ])
+                    |> List.filter (\href -> not (linksTo href Main.page))
+                    |> Expect.equal []
+        , test "the home page shows the match for Storm Lake and leaves the pilot to the index" <|
             \_ ->
                 ( linksTo BridgeFund.slug Main.page, linksTo StormLake.slug Main.page )
-                    |> Expect.equal ( False, False )
+                    |> Expect.equal ( True, False )
         , test "the home page links to the writing index" <|
             \_ ->
                 linksTo "/writing/" Main.page
                     |> Expect.equal True
         ]
+
+
+{-| Every address the podcasts and the paper link to.
+-}
+talkLinks : List String
+talkLinks =
+    (Writing.podcasts ++ [ Writing.paper ])
+        |> List.concatMap .links
+        |> List.map Tuple.second
 
 
 {-| Whether a page, as it starts, has a link to this address.

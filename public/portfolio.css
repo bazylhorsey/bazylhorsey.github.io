@@ -1036,6 +1036,12 @@ html[data-theme="night"] .page--unset .diagram .dg-shadow {
   margin-top: 0;
 }
 
+/* One episode per row: the column is too narrow for two. */
+.essay-index .writes {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
 /* case study page --------------------------------------------------
    Same column as the essay. Figures are the interactive parts: sliders feed
    one Elm model, and every figure reads from it. */
@@ -1885,59 +1891,6 @@ html[data-theme="night"] .page--unset .diagram .dg-shadow {
   color: var(--ink);
 }
 
-/* The two public write-ups under the cases. Each card is a link, so these
-   do lift. */
-.dives {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.4rem;
-}
-
-.dive {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  padding: 1.3rem 1.4rem 1.4rem;
-  border: var(--gap) solid var(--line);
-  border-top: 4px solid var(--accent);
-  background: var(--paper);
-  color: var(--ink);
-  text-decoration: none;
-  transition: transform 0.14s, box-shadow 0.14s;
-}
-
-.dive:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: var(--shadow);
-}
-
-.dive-meta {
-  font: 600 0.75rem/1.4 var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--muted);
-}
-
-.dive-title {
-  font-size: 1.3rem;
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-}
-
-.dive-gist {
-  max-width: 60ch;
-  font-size: 0.98rem;
-  color: var(--ink-2);
-}
-
-.dive-go {
-  margin-top: auto;
-  padding-top: 0.4rem;
-  font: 500 0.8rem/1 var(--mono);
-  color: var(--accent-text);
-}
-
 /* receipts ---------------------------------------------------------- */
 
 .nums {
@@ -1977,7 +1930,7 @@ html[data-theme="night"] .page--unset .diagram .dg-shadow {
   color: var(--muted);
 }
 
-/* Same grid, but living inside a role entry rather than owning a section, so
+/* Same grid, but living inside an article rather than owning a section, so
    it sits closer to the prose and the figures are sized down to match. */
 .nums--inline {
   margin-top: 1.7rem;
@@ -2212,15 +2165,6 @@ html[data-theme="night"] .page--unset .diagram .dg-shadow {
 /* The first group sits right under the heading, not 3rem below it. */
 .h2 + div > .group-label:first-child {
   margin-top: 0;
-}
-
-.write--paper h3 {
-  max-width: 40ch;
-  font-size: 1.3rem;
-}
-
-.write--paper p {
-  max-width: 68ch;
 }
 
 .write-links {
@@ -2571,8 +2515,7 @@ html[data-theme="night"] .page--unset .diagram .dg-shadow {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-  .work,
-  .dives {
+  .work {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -2711,8 +2654,7 @@ html[data-theme="night"] .page--unset .diagram .dg-shadow {
   .proof {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .case,
-  .dive {
+  .case {
     padding-inline: 1.1rem;
   }
   .btn {
