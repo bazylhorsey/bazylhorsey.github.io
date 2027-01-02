@@ -23,6 +23,7 @@ flags the page later starts this program with.
 
 -}
 
+import BridgeFund
 import Browser.Dom as Dom
 import Jorn
 import Jorn.Attribute as Attr
@@ -1345,7 +1346,8 @@ figures items =
         ]
 
 
-{-| Every piece but the Storm Lake pilot, which is on the writing index only.
+{-| Every piece but the two Storm Lake proposals, which are on the writing index
+only.
 -}
 writing : Element msg
 writing =
@@ -1355,7 +1357,7 @@ writing =
         [ groupLabel "Deep dives"
         , Writing.list Writing.deepDives
         , groupLabel "Essays"
-        , Writing.list (List.filter (\post -> post.href /= StormLake.slug) Writing.essays)
+        , Writing.list (List.filter (\post -> not (List.member post.href [ BridgeFund.slug, StormLake.slug ])) Writing.essays)
         , groupLabel "Podcasts"
         , Html.div [ Attr.class "writes" ] (List.map piece podcasts)
         , groupLabel "Research"
