@@ -9,6 +9,7 @@ Contact: bhorsey16@gmail.com
 - [Portfolio](https://bazylhorsey.github.io/): the full site, prerendered HTML
 - [Resume (PDF)](https://bazylhorsey.github.io/Bazyl_Horsey_Resume.pdf): one page
 - [Writing](https://bazylhorsey.github.io/writing/): every piece on one page
+- [RSS feed](https://bazylhorsey.github.io/feed.xml): the pieces published on this site, newest first
 - [GitHub](https://github.com/bazylhorsey)
 - [LinkedIn](https://www.linkedin.com/in/bazyl-horsey-075506139)
 - [ORCID](https://orcid.org/0009-0000-4566-0406)

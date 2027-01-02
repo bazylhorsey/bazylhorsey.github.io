@@ -28,6 +28,7 @@ inside it, and `jorn build` writes them all to `build/`.
 │   ├── WritingIndex.elm  /writing/, every piece on one page
 │   ├── NotFound.elm  /404.html, what GitHub Pages serves for a bad address
 │   ├── Site.elm      the static site: every page's head and HTML, the sitemap
+│   ├── Feed.elm     /feed.xml, the RSS feed
 │   ├── Essay.elm     /writing/distracted-forward-deployed-officer/
 │   ├── CaseStudy.elm /writing/escapes-multiply/
 │   ├── PhantomZone.elm /writing/phantom-zone-for-ai/
@@ -85,6 +86,8 @@ That is `jorn build`, from the same JORN commit as the Elm side. It runs
 - with `--minify`, every one of those scripts minified with terser, to about
   a quarter of its size
 - `sitemap.xml`, made from the same list as the pages
+- `feed.xml`, the RSS feed, made from the list of pieces that live on this site.
+  A piece in `pieces` in `src/Site.elm` gets its page and its feed entry together
 
 Every URL a page loads a script or the stylesheet from gets a hash of that
 file's contents. GitHub Pages caches files for ten minutes, so without it a
@@ -189,8 +192,9 @@ change it there first. Its share card is `public/og/trustcore.png`.
    tags, share card and JSON-LD are in `pages` there, and the sitemap is made
    from the same list. A new page is a module with its own `page` and `main`,
    like `src/WheelPage.elm`, an entry in `pages`, and a `Static.compile` for
-   its script. A new piece of writing also gets a row in `src/Writing.elm`
-   and a share card (see `og/README.md`).
+   its script. A new piece of writing goes in `pieces` instead, which also
+   puts it in the feed, and gets a row in `src/Writing.elm` and a share card
+   (see `og/README.md`).
 4. **One font file, the rest system.** Big Shoulders Display (OFL, self-hosted,
    29 KB) for headlines and big figures only. `system-ui` for prose,
    `ui-monospace` for metadata, dates, statuses and labels.
