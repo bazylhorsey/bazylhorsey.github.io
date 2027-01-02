@@ -8,6 +8,7 @@ import BridgeFund
 import BridgeFundPage
 import EssayPage
 import Expect
+import Feed
 import Jorn.Dev.Query as Query exposing (Query)
 import Jorn.Dev.Simulate as Simulate exposing (Simulation)
 import Jorn.Effect as Effect
@@ -237,6 +238,10 @@ suite =
                     |> List.map (\post -> linksTo post.href WritingIndex.page)
                     |> List.all identity
                     |> Expect.equal True
+        , test "the writing index links to LinkedIn and the feed" <|
+            \_ ->
+                ( linksTo "https://www.linkedin.com/in/bazyl-horsey-075506139" WritingIndex.page, linksTo Feed.path WritingIndex.page )
+                    |> Expect.equal ( True, True )
         , test "the not-found page links home and to the writing" <|
             \_ ->
                 ( linksTo "/" NotFound.page, linksTo "/writing/" NotFound.page )

@@ -1023,6 +1023,11 @@ html[data-theme="night"] .page--unset .diagram .dg-shadow {
   margin-inline: auto;
 }
 
+.essay-follow {
+  margin: 0;
+  color: var(--ink-2);
+}
+
 .essay-index .group-label {
   margin-top: 2.6rem;
 }

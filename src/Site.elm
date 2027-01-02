@@ -9,7 +9,7 @@ port module Site exposing (main)
   - the stylesheet, font, icons and crawler files from `public/`
   - each page's program, compiled to a script of its own (`/main.js` for
     the home page), next to Jorn's patcher at `/jorn.js`
-  - a sitemap, made from the same list as the pages
+  - a sitemap and an RSS feed, made from the same lists as the pages
   - Trustcore's landing page at `/trustcore/`, with a head of its own and
     none of the portfolio's frame, unlisted until it's ready to be found
 
@@ -33,6 +33,7 @@ import Card
 import CaseStudy
 import Essay
 import EssayPage
+import Feed
 import Jorn.Attribute as Attr
 import Jorn.Element as Element exposing (Element)
 import Jorn.Element.Html as Html
@@ -83,6 +84,7 @@ main =
             , Static.compile "src/TrustcorePage.elm" "/trustcore/app.js"
             , Static.compile "src/TrustcorePage.ts" "/trustcore/start.js"
             , Static.file "/sitemap.xml" sitemap
+            , Static.file Feed.path feed
             ]
         }
 
@@ -113,6 +115,19 @@ type alias Page =
     }
 
 
+{-| A piece of writing. `published` is the day it came out, for its JSON-LD and
+the feed.
+-}
+type alias Piece =
+    { app : App
+    , title : String
+    , path : String
+    , published : String
+    , updated : String
+    , description : String
+    }
+
+
 {-| A page's program: what Elm calls it, the script it's compiled to, and
 its first view with the given flags, which is the page's HTML.
 -}
@@ -133,82 +148,91 @@ app program script page =
 
 pages : List Page
 pages =
-    [ home
-    , article (app "EssayPage" "/essay.js" EssayPage.page)
-        { title = Essay.title
-        , path = Essay.slug
-        , published = Essay.date
-        , updated = "2026-12-11"
+    home
+        :: List.map article pieces
+        ++ [ plain (app "WritingIndex" "/writing.js" WritingIndex.page)
+                { title = WritingIndex.title
+                , path = WritingIndex.slug
+                , description = WritingIndex.description
+                , updated = "2027-01-02"
+                , listed = True
+                }
+           , plain (app "NotFound" "/notfound.js" NotFound.page)
+                { title = NotFound.title
+                , path = NotFound.slug
+                , description = NotFound.description
+                , updated = "2026-12-11"
+                , listed = False
+                }
+           ]
 
-        -- Words from the essay itself.
-        , description =
+
+{-| The writing that lives on this site. Each piece gets a page and a place in
+the feed at `/feed.xml`.
+-}
+pieces : List Piece
+pieces =
+    [ { app = app "EssayPage" "/essay.js" EssayPage.page
+      , title = Essay.title
+      , path = Essay.slug
+      , published = Essay.date
+      , updated = "2026-12-11"
+
+      -- Words from the essay itself.
+      , description =
             "A forward deployed engineer isn't defined by where they sit. They're "
                 ++ "defined by where their attention goes when nobody is directing it."
-        }
-    , article (app "StudyPage" "/study.js" StudyPage.page)
-        { title = CaseStudy.title
-        , path = CaseStudy.slug
-        , published = CaseStudy.date
-        , updated = "2026-12-11"
-        , description =
+      }
+    , { app = app "StudyPage" "/study.js" StudyPage.page
+      , title = CaseStudy.title
+      , path = CaseStudy.slug
+      , published = CaseStudy.date
+      , updated = "2026-12-11"
+      , description =
             "How to analyze the ROI of computer vision working next to human "
                 ++ "inspectors in industrial quality control. With a model you can push on."
-        }
-    , article (app "ZonePage" "/zone.js" ZonePage.page)
-        { title = PhantomZone.title
-        , path = PhantomZone.slug
-        , published = PhantomZone.date
-        , updated = "2026-12-11"
-        , description =
+      }
+    , { app = app "ZonePage" "/zone.js" ZonePage.page
+      , title = PhantomZone.title
+      , path = PhantomZone.slug
+      , published = PhantomZone.date
+      , updated = "2026-12-11"
+      , description =
             "How to boot an air-gapped GPU node so the model and the customer's "
                 ++ "data never touch memory until the machine proves what it is."
-        }
-    , article (app "WheelPage" "/wheel.js" WheelPage.page)
-        { title = Wheel.title
-        , path = Wheel.slug
-        , published = Wheel.date
-        , updated = "2026-12-11"
+      }
+    , { app = app "WheelPage" "/wheel.js" WheelPage.page
+      , title = Wheel.title
+      , path = Wheel.slug
+      , published = Wheel.date
+      , updated = "2026-12-11"
 
-        -- Words from the essay itself.
-        , description =
+      -- Words from the essay itself.
+      , description =
             "For about five thousand years nearly every wheel we built took a "
                 ++ "burden off somebody. This one takes something we wanted to "
                 ++ "carry."
-        }
-    , article (app "BridgeFundPage" "/bridgefund.js" BridgeFundPage.page)
-        { title = BridgeFund.title
-        , path = BridgeFund.slug
-        , published = BridgeFund.date
-        , updated = "2026-12-28"
-        , description =
+      }
+    , { app = app "BridgeFundPage" "/bridgefund.js" BridgeFundPage.page
+      , title = BridgeFund.title
+      , path = BridgeFund.slug
+      , published = BridgeFund.date
+      , updated = "2026-12-28"
+      , description =
             "Storm Lake, Iowa suspended its nonprofit grants for a year. A one-time "
                 ++ "$10,000 match from the city would start a drive for $25,000 from "
                 ++ "donors to cover the gap."
-        }
-    , article (app "StormLakePage" "/stormlake.js" StormLakePage.page)
-        { title = StormLake.title
-        , path = StormLake.slug
-        , published = StormLake.date
-        , updated = "2026-12-28"
-        , description =
+      }
+    , { app = app "StormLakePage" "/stormlake.js" StormLakePage.page
+      , title = StormLake.title
+      , path = StormLake.slug
+      , published = StormLake.date
+      , updated = "2026-12-28"
+      , description =
             "A call for a two-year pilot in Storm Lake, Iowa: set aside $35,000 "
                 ++ "a year and let residents decide what to do with it, including "
                 ++ "whether to spend it at all."
-        }
-    , plain (app "WritingIndex" "/writing.js" WritingIndex.page)
-        { title = WritingIndex.title
-        , path = WritingIndex.slug
-        , description = WritingIndex.description
-        , updated = "2026-12-28"
-        , listed = True
-        }
-    , plain (app "NotFound" "/notfound.js" NotFound.page)
-        { title = NotFound.title
-        , path = NotFound.slug
-        , description = NotFound.description
-        , updated = "2026-12-11"
-        , listed = False
-        }
+      }
     ]
 
 
@@ -249,11 +273,8 @@ nameCard =
 {-| A piece of writing gets its own title in front of my name, its words as
 the description, its own share card, and one Article block in JSON-LD.
 -}
-article :
-    App
-    -> { title : String, path : String, published : String, updated : String, description : String }
-    -> Page
-article program piece =
+article : Piece -> Page
+article piece =
     let
         full =
             piece.title ++ " | Bazyl Horsey"
@@ -263,7 +284,7 @@ article program piece =
         card =
             Card.image piece.path
     in
-    { app = program
+    { app = piece.app
     , path = piece.path
     , title = full
     , description = piece.description
@@ -423,6 +444,14 @@ head page address =
     , og "og:description" page.preview
     , og "og:url" address
     , Html.link [ Attr.rel "canonical", Attr.href address ]
+
+    -- How a feed reader finds the feed from any page's address.
+    , Html.link
+        [ Attr.rel "alternate"
+        , Attr.type_ "application/rss+xml"
+        , Attr.title Feed.title
+        , Attr.href Feed.path
+        ]
     , og "og:image" (site ++ page.image)
     , og "og:image:width" "1200"
     , og "og:image:height" "630"
@@ -549,6 +578,7 @@ script of its own, the call that starts it, is TypeScript, in
 It is unlisted until it's ready to be found: it isn't one of `pages`, so
 it stays out of the sitemap, it asks search engines not to index it, and
 nothing else on the site links to it (`tests/TrustcoreTest.elm` checks).
+
 -}
 trustcore : Static.Page
 trustcore =
@@ -604,6 +634,7 @@ font href =
         ]
 
 
+
 -- SITEMAP
 
 
@@ -621,3 +652,23 @@ sitemapEntry page =
         ++ ("    <loc>" ++ site ++ page.path ++ "</loc>\n")
         ++ ("    <lastmod>" ++ page.updated ++ "</lastmod>\n")
         ++ "  </url>\n"
+
+
+
+-- FEED
+
+
+feed : String
+feed =
+    Feed.rss
+        { site = site, home = WritingIndex.slug, description = WritingIndex.description }
+        (List.map
+            (\piece ->
+                { title = piece.title
+                , path = piece.path
+                , description = piece.description
+                , published = piece.published
+                }
+            )
+            pieces
+        )

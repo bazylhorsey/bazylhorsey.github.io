@@ -8,6 +8,7 @@ not-found page.
 
 -}
 
+import Feed
 import Jorn
 import Jorn.Attribute as Attr
 import Jorn.Element as Element exposing (Element)
@@ -56,6 +57,13 @@ view =
                         ++ "people's sites. The podcasts and the paper are on "
                         ++ "the home page."
                     )
+                ]
+            , Html.p [ Attr.class "essay-follow" ]
+                [ Element.text "Follow me on "
+                , Html.a [ Attr.href "https://www.linkedin.com/in/bazyl-horsey-075506139" ] [ Element.text "LinkedIn" ]
+                , Element.text " or by "
+                , Html.a [ Attr.href Feed.path ] [ Element.text "RSS" ]
+                , Element.text "."
                 ]
             ]
         , Html.div [ Attr.class "essay-index" ]
