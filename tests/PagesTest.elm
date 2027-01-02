@@ -246,10 +246,10 @@ suite =
             \_ ->
                 ( linksTo "/" NotFound.page, linksTo "/writing/" NotFound.page )
                     |> Expect.equal ( True, True )
-        , test "the home page lists the bridge fund and leaves the pilot to the index" <|
+        , test "the home page leaves both Storm Lake proposals to the index" <|
             \_ ->
                 ( linksTo BridgeFund.slug Main.page, linksTo StormLake.slug Main.page )
-                    |> Expect.equal ( True, False )
+                    |> Expect.equal ( False, False )
         , test "the home page links to the writing index" <|
             \_ ->
                 linksTo "/writing/" Main.page
