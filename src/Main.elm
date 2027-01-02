@@ -385,8 +385,7 @@ work =
             "An early Lovable, built as a ChatGPT plugin: describe an app and "
                 ++ "it writes the page, hosts it and hands back a URL. Demoed at "
                 ++ "1871's ChatGPT plugin hackathon in May 2023, while "
-                ++ "plugins were still in developer preview. It got to a YC "
-                ++ "interview."
+                ++ "plugins were still in developer preview."
       , links = [ ( "source on github", "https://github.com/bazylhorsey/astonish" ) ]
       , category = Experiment
       }
