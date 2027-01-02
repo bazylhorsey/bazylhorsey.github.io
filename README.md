@@ -21,7 +21,7 @@ inside it, and `jorn build` writes them all to `build/`.
 ├── src/
 │   ├── Shell.elm     what every page shares: theme, top bar, footer
 │   ├── Main.elm      the home page: model, update, view, content
-│   ├── Writing.elm   every written piece as data, and the list they show in
+│   ├── Writing.elm   every written piece and podcast as data, and how they show
 │   ├── EssayPage.elm, StudyPage.elm, ZonePage.elm, WheelPage.elm,
 │   │   BridgeFundPage.elm, StormLakePage.elm
 │   │                 one program per piece of writing, each its own script
@@ -179,15 +179,15 @@ change it there first. Its share card is `public/og/trustcore.png`.
 ## Rules for editing it
 
 1. **Content lives in `src/Main.elm`, not in markup.** The lists at the top of
-   the file (`proof`, `metrics`, `cases`, `work`, `roles`, `podcasts`,
-   `testimonials`, `tracks`) are plain data. Add a project, a role, a song
-   there rather than building nodes by hand. The written pieces are the same
-   kind of list in `src/Writing.elm`, because three pages show them.
+   the file (`proof`, `cases`, `work`, `roles`, `testimonials`, `tracks`) are
+   plain data. Add a project, a role, a song there rather than building nodes
+   by hand. The written pieces and the podcasts are the same kind of list in
+   `src/Writing.elm`, because more than one page shows them. `featured` there
+   picks what the home page lists.
 2. **The page is in the order a reader needs it.** Who and four numbers, what
-   shipped, the claim, who vouches for it, the path, then open source and
-   writing. Proof goes above the thing it proves. Every number in `proof`,
-   `metrics` and `cases` agrees with the resume and with the claim section.
-   Change one and change the others.
+   shipped, the writing, the claim, who vouches for it, then the record: the
+   path and open source. Every number in `proof` and `cases` agrees with the
+   resume, the claim section and `roles`. Change one and change the others.
 3. **Pages live in `src/Site.elm`.** Each page's title, description, Open Graph
    tags, share card and JSON-LD are in `pages` there, and the sitemap is made
    from the same list. A new page is a module with its own `page` and `main`,

@@ -1,6 +1,6 @@
 module WritingIndex exposing (description, main, page, slug, title)
 
-{-| The index at `/writing/`: every piece in one list.
+{-| The index at `/writing/`: every piece, and what each podcast covers.
 
 Each piece lives at `/writing/<name>/`, so this is the address someone lands
 on when they cut the end off one of those. It used to be the host's stock
@@ -30,9 +30,9 @@ slug =
 
 description : String
 description =
-    "Deep dives, essays and older posts by Bazyl Horsey on applied AI in "
-        ++ "production: edge inference, air-gapped deployment, and what it "
-        ++ "takes to keep it running on a customer's site."
+    "Deep dives, essays, podcasts and older posts by Bazyl Horsey on applied "
+        ++ "AI in production: edge inference, air-gapped deployment, and what "
+        ++ "it takes to keep it running on a customer's site."
 
 
 page : Shell.Page () Never
@@ -53,9 +53,8 @@ view =
             , Html.h1 [ Attr.class "essay-title" ] [ Element.text title ]
             , Html.p [ Attr.class "essay-dek" ]
                 [ Element.text
-                    ("Deep dives first, then essays, then what ran on other "
-                        ++ "people's sites. The podcasts and the paper are on "
-                        ++ "the home page."
+                    ("Deep dives first, then essays, podcasts and research, "
+                        ++ "then what ran on other people's sites."
                     )
                 ]
             , Html.p [ Attr.class "essay-follow" ]
@@ -69,12 +68,12 @@ view =
         , Html.div [ Attr.class "essay-index" ]
             [ group "Deep dives" Writing.deepDives
             , group "Essays" Writing.essays
+            , talks "Podcasts" Writing.podcasts
+            , talks "Research" [ Writing.paper ]
             , group "Elsewhere" Writing.elsewhere
             ]
         , Html.footer [ Attr.class "essay-end" ]
-            [ Html.a [ Attr.class "btn", Attr.href "/" ] [ Element.text "Back to the portfolio" ]
-            , Html.a [ Attr.class "btn", Attr.href "/#writing" ] [ Element.text "Podcasts and research" ]
-            ]
+            [ Html.a [ Attr.class "btn", Attr.href "/" ] [ Element.text "Back to the portfolio" ] ]
         ]
 
 
@@ -83,4 +82,12 @@ group label posts =
     Html.section []
         [ Html.h2 [ Attr.class "group-label" ] [ Element.text label ]
         , Writing.list posts
+        ]
+
+
+talks : String -> List Writing.Talk -> Element msg
+talks label items =
+    Html.section []
+        [ Html.h2 [ Attr.class "group-label" ] [ Element.text label ]
+        , Html.div [ Attr.class "writes" ] (List.map Writing.card items)
         ]

@@ -11,8 +11,8 @@ Two pieces of real state so the patch pipeline has something to do: the theme,
 and the filter on the open source list. Both are plain Elm values.
 
 The page is in the order a reader needs it: who I am and four numbers, the
-work that shipped, how I think about it, who vouches for it, where I did it,
-then open source and writing.
+work that shipped, what I've written and said about it, the claim under all
+of it, who vouches for it, then the record: where I did it, and open source.
 
 This is the home page. The theme, the top bar and the footer are in
 `Shell`, which every page shares, and each piece of writing is a program of
@@ -23,7 +23,6 @@ flags the page later starts this program with.
 
 -}
 
-import BridgeFund
 import Browser.Dom as Dom
 import Jorn
 import Jorn.Attribute as Attr
@@ -34,7 +33,6 @@ import Jorn.Element.Svg as Svg
 import Jorn.Event as Events
 import Json.Encode as Encode exposing (Value)
 import Shell
-import StormLake
 import Task
 import Writing
 
@@ -150,16 +148,6 @@ type alias Role =
     , org : String
     , title : String
     , body : List String
-    , figures : List Metric
-    }
-
-
-type alias Piece =
-    { kind : String
-    , heading : String
-    , body : String
-    , href : String
-    , label : String
     }
 
 
@@ -190,22 +178,6 @@ proof =
     , { figure = "$1.5M", caption = "what halving one shipper's error rate was worth" }
     , { figure = "400→26", caption = "ms per inference after a model swap" }
     , { figure = "1→9", caption = "engineers, with throughput tripled" }
-    ]
-
-
-{-| The Arvist receipts, outcomes first: what it did for customers, what it
-cost to run, then the team that built it.
--}
-metrics : List Metric
-metrics =
-    [ { figure = "~20", caption = "customer deployments, first commit to running on site" }
-    , { figure = "$1.5M", caption = "what halving one shipper's error rate was worth" }
-    , { figure = "~96%", caption = "recall at about one second an item" }
-    , { figure = "400→26", caption = "ms per inference after a model swap" }
-    , { figure = "6×", caption = "less GPT spend on one feature, same output" }
-    , { figure = "9", caption = "engineers on the team, grown from solo" }
-    , { figure = "3 min", caption = "median first response to a customer" }
-    , { figure = "10.9→3", caption = "days, median time to close a bug" }
     ]
 
 
@@ -247,16 +219,6 @@ cases =
             "Inference from 400 ms to 26 ms. GPU load at five stations from "
                 ++ "100% to about 30%. One feature's GPT spend down 6×."
       }
-    ]
-
-
-{-| What makes each deep dive more than an article, for its card under the
-cases. In the same order as `Writing.deepDives`.
--}
-diveNotes : List String
-diveNotes =
-    [ "six figures you can drag"
-    , "a boot chain you can tamper with"
     ]
 
 
@@ -407,7 +369,6 @@ roles =
                 ++ "all eight operations toward seven deliverables and a live "
                 ++ "pilot by February 2027."
             ]
-      , figures = []
       }
     , { span = "2023→2026"
       , place = "Chicago, IL"
@@ -423,7 +384,8 @@ roles =
                 ++ "has."
             , "Grew engineering from solo to nine across time zones and tripled "
                 ++ "its throughput, to about 300 merged PRs a quarter, with 131 "
-                ++ "releases in a single quarter. As CISO, led ISO 27001:2022 "
+                ++ "releases in a single quarter. Median time to close a bug "
+                ++ "went from 10.9 days to 3. As CISO, led ISO 27001:2022 "
                 ++ "certification and SOC 2 Type I readiness from zero and owned "
                 ++ "every security review. Led validation of a Fortune 500 OEM's "
                 ++ "edge AI platform."
@@ -437,7 +399,6 @@ roles =
                 ++ "Buffalo's scoring algorithms and rolled it out at PPC Flex, "
                 ++ "which came back for a paid pilot."
             ]
-      , figures = metrics
       }
     , { span = "2019→2022"
       , place = "Chicago, IL"
@@ -457,7 +418,6 @@ roles =
                 ++ "e-bike rental platform end to end: The Hub NYC's iOS and "
                 ++ "Android app and its Stripe billing."
             ]
-      , figures = []
       }
     , { span = "2020→2021"
       , place = "Storm Lake, IA"
@@ -473,7 +433,6 @@ roles =
                 ++ "by the University of Northern Iowa. Wound Levity down in 2021 "
                 ++ "and brought two of its engineers to Koloni."
             ]
-      , figures = []
       }
     , { span = "2016→2020"
       , place = "Storm Lake, IA"
@@ -484,72 +443,6 @@ roles =
                 ++ "which explains more about how I run engineering than any "
                 ++ "conference talk does."
             ]
-      , figures = []
-      }
-    ]
-
-
-paper : Piece
-paper =
-    { kind = "peer reviewed / 2024 / second author"
-    , heading = "Implementing concepts from green logistics in the turkey production supply chain"
-    , body =
-        "Frontiers in Sustainability 5:1416964. Modeled roughly 50% lower "
-            ++ "emissions by rerouting livestock between brooders and "
-            ++ "finishers with a Gurobi optimization over distance, "
-            ++ "exclusivity, and capacity. The notebook is public, which is "
-            ++ "the point of publishing."
-    , href = "https://doi.org/10.3389/frsus.2024.1416964"
-    , label = "read it in frontiers"
-    }
-
-
-podcasts : List Piece
-podcasts =
-    [ { kind = "signature spotlight / with mike whitmire"
-      , heading = "From AI demo to production"
-      , body =
-            "Sonatafy's spotlight series, hosted by their CRO. Why AI pilots "
-                ++ "stall before production, and the three groups that have to "
-                ++ "say yes: executives who need KPIs that mean something, the "
-                ++ "operators who use it every day, and the IT team behind a "
-                ++ "thousand-question security review. Plus keeping edge "
-                ++ "inference online when a forklift cuts the cable."
-      , href = "https://youtu.be/VzDqFiSkzuU"
-      , label = "watch on youtube"
-      }
-    , { kind = "bettertech / with colin mccarthy"
-      , heading = "Are junior developers obsolete?"
-      , body =
-            "Where AI actually pays back, from admin work to writing code, and "
-                ++ "the LLM unit economics most budgets miss. Open-weight and "
-                ++ "on-prem models, why a demo only becomes a product once the "
-                ++ "operators buy in, and what AI does to hiring junior developers "
-                ++ "over the next few years. Plus the bus test I run before "
-                ++ "handing AI more ownership."
-      , href = "https://youtu.be/EaAD5_CzLFk"
-      , label = "watch on youtube"
-      }
-    , { kind = "software leaders uncensored / with steve taplin"
-      , heading = "Doesn't sugarcoat it"
-      , body =
-            "Academic burnout through to running engineering at Arvist. Why "
-                ++ "scrappy beats flashy when you are building a team, and what "
-                ++ "most CTOs get wrong about leadership. The episode title is the "
-                ++ "whole review."
-      , href = "https://youtu.be/mk7CKtatU8U"
-      , label = "watch on youtube"
-      }
-    , { kind = "deep learning leaders / with eric landau"
-      , heading = "Building Arvist, and what AI actually needs in a warehouse"
-      , body =
-            "Encord's show, hosted by their co-founder. Going deep on AI in "
-                ++ "logistics: what it takes to get a model out of a notebook and "
-                ++ "onto a dock, why the old boring methods still win more often "
-                ++ "than the shiny new thing, and where quality assurance in "
-                ++ "warehousing is heading."
-      , href = "https://open.spotify.com/episode/6QmMWWnai1BvhuPMoR4RlV"
-      , label = "listen on spotify"
       }
     ]
 
@@ -573,14 +466,15 @@ view : Model -> List (Element Msg)
 view model =
     [ hero
     , shipped
+    , writing
     , claim
     , said model.said
     , path
     , code model
-    , writing
 
-    -- Off hours is hidden for now. To bring it back, uncomment this and its
-    -- link in the top bar (in Shell), and number contact 07.
+    -- Off hours is hidden. The band has one line at the end of `path`
+    -- instead. To bring the section back, uncomment this and its link in the
+    -- top bar (in Shell), drop `offTheClock`, and number contact 07.
     -- , band
     , contact
     ]
@@ -804,7 +698,7 @@ proofItem item =
 
 
 {-| What shipped, straight after the hero: three cases, each under a small
-figure, then the two public write-ups that go deeper.
+figure.
 -}
 shipped : Element msg
 shipped =
@@ -812,8 +706,6 @@ shipped =
         [ Html.p [ Attr.class "eyebrow" ] [ Element.text "01 / work" ]
         , Html.h2 [ Attr.class "h2" ] [ Element.text "Things that exist and run." ]
         , Html.ul [ Attr.class "cases" ] (List.indexedMap caseCard cases)
-        , groupLabel "Public deep dives"
-        , Html.div [ Attr.class "dives" ] (List.map2 dive Writing.deepDives diveNotes)
         ]
 
 
@@ -825,19 +717,6 @@ caseCard index item =
         , Html.h3 [] [ Element.text item.heading ]
         , Html.p [] [ Element.text item.body ]
         , Html.p [ Attr.class "case-result" ] [ Element.text item.result ]
-        ]
-
-
-{-| A deep dive as a card. The whole card is the link.
--}
-dive : Writing.Post -> String -> Element msg
-dive post note =
-    Html.a [ Attr.class "dive", Attr.href post.href ]
-        [ Html.span [ Attr.class "dive-meta" ]
-            [ Element.text (post.outlet ++ " / " ++ note) ]
-        , Html.b [ Attr.class "dive-title" ] [ Element.text post.title ]
-        , Html.span [ Attr.class "dive-gist" ] [ Element.text post.gist ]
-        , Html.span [ Attr.class "dive-go" ] [ Element.text "read it →" ]
         ]
 
 
@@ -981,7 +860,7 @@ claim : Element msg
 claim =
     Html.section [ Attr.class "section wrap split", Attr.id "claim" ]
         [ Html.div [ Attr.class "split-head" ]
-            [ Html.p [ Attr.class "eyebrow" ] [ Element.text "02 / the claim" ]
+            [ Html.p [ Attr.class "eyebrow" ] [ Element.text "03 / the claim" ]
             , Html.h2 [ Attr.class "h2" ]
                 [ Element.text "Most AI dies in procurement and uptime, not in accuracy." ]
             ]
@@ -1174,21 +1053,13 @@ claimItem ( heading, body ) =
         ]
 
 
-metric : Metric -> Element msg
-metric item =
-    Html.div [ Attr.class "num" ]
-        [ Html.b [] [ Element.text item.figure ]
-        , Html.span [] [ Element.text item.caption ]
-        ]
-
-
 {-| Open source, after the work it supports. The filter is this page's one
 piece of state besides the theme.
 -}
 code : Model -> Element Msg
 code model =
     Html.section [ Attr.class "section wrap", Attr.id "code" ]
-        [ Html.p [ Attr.class "eyebrow" ] [ Element.text "04 / code" ]
+        [ Html.p [ Attr.class "eyebrow" ] [ Element.text "05 / code" ]
         , Html.h2 [ Attr.class "h2" ] [ Element.text "Built in the open." ]
         , Html.p [ Attr.class "code-lede" ]
             [ Element.text
@@ -1299,9 +1170,9 @@ tag label =
 path : Element msg
 path =
     section "path"
-        "03 / path"
+        "04 / path"
         "Where the scar tissue came from."
-        [ Html.ol [ Attr.class "path" ] (List.map roleItem roles) ]
+        [ Html.ol [ Attr.class "path" ] (List.map roleItem roles ++ [ offTheClock ]) ]
 
 
 roleItem : Role -> Element msg
@@ -1326,47 +1197,43 @@ roleItem role =
                 , Html.span [ Attr.class "path-role" ] [ Element.text role.title ]
                 ]
                 :: List.map (\line -> Html.p [] [ Element.text line ]) role.body
-                ++ figures role.figures
             )
         ]
 
 
-{-| The numbers belong to the role that earned them, not to a section of
-their own. Arvist carried the receipts; Koloni gets an empty list and no
-heading.
+{-| The last row of the path, and the only one that isn't a job or a degree.
 -}
-figures : List Metric -> List (Element msg)
-figures items =
-    if List.isEmpty items then
-        []
-
-    else
-        [ Html.div [ Attr.class "nums nums--inline" ]
-            (List.map metric items)
+offTheClock : Element msg
+offTheClock =
+    Html.li []
+        [ Html.div [ Attr.class "path-when" ]
+            [ Html.b [] [ Element.text "off the clock" ] ]
+        , Html.div [ Attr.class "path-what" ]
+            [ Html.p []
+                [ Element.text
+                    ("I front a band, The Comedowns, and I've spent four years "
+                        ++ "as a Big with Big Brothers Big Sisters."
+                    )
+                ]
+            ]
         ]
 
 
-{-| Every piece but the two Storm Lake proposals, which are on the writing index
-only.
+{-| The pieces worth a visitor's first five minutes, then every podcast and
+the paper, all as one-line rows. What each episode covers, the paper's
+summary and the older posts are on the writing index.
 -}
 writing : Element msg
 writing =
     section "writing"
-        "05 / writing & talking"
+        "02 / writing & talking"
         "Said out loud, on the record."
-        [ groupLabel "Deep dives"
-        , Writing.list Writing.deepDives
-        , groupLabel "Essays"
-        , Writing.list (List.filter (\post -> not (List.member post.href [ BridgeFund.slug, StormLake.slug ])) Writing.essays)
-        , groupLabel "Podcasts"
-        , Html.div [ Attr.class "writes" ] (List.map piece podcasts)
-        , groupLabel "Research"
-        , paperCard
-        , groupLabel "Elsewhere"
-        , Writing.list Writing.elsewhere
+        [ Writing.list Writing.featured
+        , groupLabel "Podcasts and research"
+        , Writing.list (List.map Writing.summary (Writing.podcasts ++ [ Writing.paper ]))
         , Html.p [ Attr.class "writes-all" ]
             [ Html.a [ Attr.class "link", Attr.href "/writing/" ]
-                [ Element.text "all the writing on one page" ]
+                [ Element.text "all the writing and talks on one page" ]
             ]
         ]
 
@@ -1374,36 +1241,6 @@ writing =
 groupLabel : String -> Element msg
 groupLabel label =
     Html.p [ Attr.class "group-label" ] [ Element.text label ]
-
-
-{-| The paper gets the full width and two links: the article, and the notebook
-that produced it, because the notebook being public is the point.
--}
-paperCard : Element msg
-paperCard =
-    Html.article [ Attr.class "write write--paper" ]
-        [ Html.p [ Attr.class "write-meta" ] [ Element.text paper.kind ]
-        , Html.h3 [] [ Element.text paper.heading ]
-        , Html.p [] [ Element.text paper.body ]
-        , Html.div [ Attr.class "write-links" ]
-            [ Html.a [ Attr.class "link", Attr.href paper.href ] [ Element.text paper.label ]
-            , Html.a
-                [ Attr.class "link"
-                , Attr.href "https://github.com/bazylhorsey/livestock-logistic-optimizer"
-                ]
-                [ Element.text "the notebook, gurobi MIP" ]
-            ]
-        ]
-
-
-piece : Piece -> Element msg
-piece item =
-    Html.article [ Attr.class "write" ]
-        [ Html.p [ Attr.class "write-meta" ] [ Element.text item.kind ]
-        , Html.h3 [] [ Element.text item.heading ]
-        , Html.p [] [ Element.text item.body ]
-        , Html.a [ Attr.class "link", Attr.href item.href ] [ Element.text item.label ]
-        ]
 
 
 {-| The band, off the clock. Commented out of `view` and the topbar for now,
